@@ -174,7 +174,7 @@ export const INTENT_LABEL = { new_booking: 'New trip', change: 'Change', cancel:
 export const DIRECTION = {
   inbound: { label: 'Inbound', icon: 'in' },
   outbound: { label: 'Outbound', icon: 'out' },
-  browser: { label: 'Browser', icon: 'globe' },
+  browser: { label: 'Web page', icon: 'globe' },
 };
 
 export function outcomeBadge(o) {
@@ -182,6 +182,17 @@ export function outcomeBadge(o) {
   const g = GROUPS[OUTCOME_GROUP[o] ?? 2];
   return html`<span class="badge outline"><span class="sw" style="--c:${raw(g.color)}"></span>${OUTCOME_LABEL[o] || o}</span>`;
 }
+// Delivery of one message to a traveller (traveller_messages.status), and why it was held back or failed.
+const DELIVERY = { sent: ['good', 'Sent'], queued: ['warn', 'Queued'], failed: ['bad', 'Failed'], suppressed: ['bad', 'Not sent'] };
+const DELIVERY_WHY = {
+  not_allowlisted: 'The address is not in DELIVERY_ALLOWLIST', email_not_configured: 'No mail server is configured',
+  telegram_not_configured: 'No Telegram bot is configured', not_verified: 'The contact is no longer confirmed',
+};
+export function deliveryBadge(status, why) {
+  const [tone, label] = DELIVERY[status] || ['outline', status];
+  return html`<span class="badge ${tone}" title="${why ? DELIVERY_WHY[why] || why : ''}">${label}</span>`;
+}
+export const deliveryWhy = (why) => (why ? DELIVERY_WHY[why] || why : '');
 export function directionCell(d) {
   const x = DIRECTION[d] || { label: d, icon: 'phone' };
   return html`<span class="dir">${icon(x.icon)}${x.label}</span>`;

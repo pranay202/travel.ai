@@ -294,6 +294,12 @@ TOOLS: dict[str, Tool] = {
         ContactCode,
         defer_until_eot=True,
     ),
+    "send_trip_email": Tool(
+        "Call this when the caller asks for their booking reference or trip details by email, once their trip is "
+        "verified or just booked. Sends the trip to the email they already confirmed.",
+        NoArgs,
+        defer_until_eot=True,
+    ),
     "lookup_policy": Tool(
         "Call this to retrieve company policy on baggage, check-in, pets, children, disruption and similar.", Question
     ),

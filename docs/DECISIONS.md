@@ -404,3 +404,48 @@ link opened before hang-up still gets the trip summary (before, `booking_referen
 Callers say "john dot smith at gmail dot com". `redact()` masks that pattern (and spelled letters) only when the final
 "dot …" part is a known top-level domain, so "lands at nine dot thirty" stays readable in transcripts. A heuristic:
 turns near contact tools are also kept out of supplier excerpts as a second guard.
+
+### H-038 · 2026-12-26 · "Talk to Dora" web page: its own app, straight to Deepgram
+Owner request: let travellers use the agent without a phone, **as an addition; the Twilio path stays**. Built as
+`apps/traveller` (port 8020), so `apps/voice-gateway` and `packages/travel-core` are unchanged and either can be stopped
+or capped alone. Chosen over the Twilio Voice JS SDK (H-013), which still needs a Twilio account, a token endpoint and
+the tunnel, and adds phone-quality audio; that option stays open. Chosen over the browser talking to Deepgram directly:
+the tools, consent rule and tenant must stay on our server, and so must the API key.
+- **Same rules:** one `VoiceAgentSession` and one `Conversation` (direction `browser`, tenant from `platform_tenant()`,
+  never from the page). A typed message goes in as `InjectUserMessage` and comes back as a user turn, so a typed "yes"
+  passes the same consent check as a spoken one.
+- **Prompt:** the page appends its own short note (cards are visible, typing is possible). Not in core, because a Twilio
+  browser call is also direction `browser` and shows no cards.
+- **Cards** are built field by field from tool results; confirmation ids, offer ids, instructions and contact-tool
+  results never reach the page. A price button only sends a sentence: it cannot book.
+- **Audio:** 16-bit PCM, 24 kHz both ways; the microphone is resampled in an AudioWorklet (Firefox refuses a microphone
+  on a context with another rate).
+- **Abuse:** the page is open to anyone who can reach it and spends credit, so: Origin must match Host, allowed host
+  names, kill switch, 2 at once, 10 minutes each, 20 starts per hour per address (in memory, one process). Before a
+  public launch, review these numbers and note that behind a proxy the address is the proxy's unless uvicorn is told to
+  trust its forwarded headers.
+
+### H-039 · 2026-12-26 · Traveller accounts: sign-in by emailed code, no passwords
+Owner request: travellers "login to the portal, talk to dora, and complete the booking", tracked in the dashboard.
+- **Code instead of password:** it proves the inbox, which is what CONSTRAINTS #14 needs before any trip data is
+  emailed, so the first web booking can be confirmed at once. No reset flow, no new vendor or dependency.
+- **`traveller_auth` role** (migration 006, same split as H-034): codes and sessions are hashes that `travel_app` cannot
+  read, so nothing the agent reaches can forge a sign-in. `traveller_accounts` is readable by `travel_app`, never
+  writable. The browser holds a challenge id, so a stranger asking for codes cannot use up someone's tries.
+- **Who a conversation belongs to** comes only from the session cookie: `start_conversation(customer_ids=…)`. A
+  signed-in traveller opens their own trips without the name check, stays themselves when they open another trip with
+  its reference and a name, and changes to that trip are emailed to its owner.
+- **Joining phone trips is strict:** only records whose first confirmed email is this address and that carry no other.
+  An address merely spoken on a call proves nothing; otherwise anyone could plant an address and read trips.
+- **Contacts of an account cannot be added by phone** (`account_holder`): booking with someone's address links the call
+  to their record (rule 7), which must not let a caller redirect the account's emails.
+- **No foreign key from accounts to customers:** the demo reset deletes customers; the account makes its record again.
+
+### H-040 · 2026-12-26 · Booking confirmation queued at commit, one email per trip version
+Before, the trip email waited for hang-up and only went to a contact verified earlier. `commit_booking` now queues it at
+once (`booking_confirmation`) and tells Dora whether it was sent, so she says so or asks for an address. The dedupe key
+is trip + version + contact, so hang-up repeats nothing but still sends a changed or cancelled trip. A failure to queue
+never turns a made booking into an error. New tool `send_trip_email` sends it again on request (once per call and
+version). The traveller app runs its own email-only courier: web confirmations do not depend on voice-gateway, the outbox
+lease keeps the two apart, and Telegram stays with the one process that polls it. Web conversations send no transcript
+email, because the traveller reads the transcript on the page.

@@ -222,7 +222,7 @@ def test_system_lists_every_tenant(client):
     s = get(client, "/platform/system")
     assert s["gateway"]["ok"] is False and "commit_booking" in s["tools"]
     assert sorted(t["tenant_id"] for t in s["tenants"]) == ["lumen", "platform", "roadway", "skyline"]
-    assert s["database"]["migrations"][-1] == "005_access_delivery.sql"
+    assert s["database"]["migrations"][-1] == "006_traveller_accounts.sql"
 
 
 def test_signed_out_gets_nothing_but_the_page_and_assets(client):
@@ -241,3 +241,67 @@ def test_all_time_has_no_date_filter(client):
     d = get(client, "/platform/overview")
     assert len(d["series"]) >= 60 and d["prev"] == {}  # no previous period to compare with
     assert len(get(client, "/tenant/skyline/overview")["series"]) >= 60
+
+
+# --- travellers with a web account, and what was emailed to them ---
+
+
+@pytest.fixture
+async def web_booking(client, pool):
+    """A traveller who signed up on the web page and booked there, removed afterwards (the history is shared)."""
+    from travel_core import travellers
+    from travel_core.db import tenant_tx
+    from travel_core.tools.gateway import ToolGateway
+    from travel_core.travel.mock import MockTravelBackend
+
+    challenge, code = await travellers.request_code(pool, "platform", "webb@example.com")
+    token = await travellers.verify_code(pool, "platform", challenge, code)
+    account = await travellers.session_account(pool, "platform", token)
+    await travellers.set_name(pool, "platform", account, "Wanda", "Webb")
+    account = await travellers.session_account(pool, "platform", token)
+    call = await ToolGateway(pool, MockTravelBackend(pool)).start_conversation(
+        "platform", "browser", caller_masked="Browser caller", customer_ids=account.customer_ids
+    )
+    found = await call.call("search_flights", json.dumps({"origin": "New York", "destination": "Paris"}))
+    held = await call.call("prepare_trip", json.dumps({
+        "flights": [{"flight_id": found["flights"][0]["flight_id"]}],
+        "travellers": [{"first_name": "Wanda", "last_name": "Webb"}]}))  # fmt: skip
+    call.heard_agent("Shall I book it?")
+    call.heard_caller("Yes.")
+    done = await call.call("commit_booking", json.dumps({"confirmation_id": held["confirmation_id"]}))
+    await call.close()
+    reference = done["trip"]["reference"]
+    yield {"reference": reference, "customer_id": account.customer_ids[0], "call_id": str(call.conversation_id)}
+    async with tenant_tx(pool, "platform") as conn:
+        for table in ("traveller_messages", "traveller_contacts", "travel_trips"):
+            await conn.execute(f"DELETE FROM {table} WHERE customer_id = $1::uuid", account.customer_ids[0])
+        await conn.execute("DELETE FROM pending_confirmations WHERE conversation_id = $1", call.conversation_id)
+        await conn.execute("DELETE FROM travel_customers WHERE customer_id = $1::uuid", account.customer_ids[0])
+    async with travellers._auth_tx(pool, "platform") as conn:
+        await conn.execute("DELETE FROM traveller_accounts")
+
+
+def test_a_web_booking_shows_its_channel_and_email(client, web_booking):
+    ref = web_booking["reference"]
+    (b,) = get(client, f"/platform/bookings?channel=web&q={ref}")["items"]
+    assert (b["channel"], b["call_id"], b["email_status"]) == ("browser", web_booking["call_id"], "queued")
+    assert b["customer_name"] == "Wanda Webb"
+    assert get(client, f"/platform/bookings?channel=phone&q={ref}")["total"] == 0
+    everywhere = get(client, f"/platform/bookings?{RANGE}")["total"]
+    assert everywhere == sum(get(client, f"/platform/bookings?{RANGE}&channel={c}")["total"]
+                             for c in ("web", "phone", "none"))  # fmt: skip
+    (c,) = get(client, f"/platform/calls?direction=browser&q={ref}")["items"]
+    assert c["customer_name"] == "Wanda Webb" and c["outcome"] == "booked"
+
+
+def test_accounts_and_messages_are_shown_without_their_text(client, web_booking):
+    (c,) = get(client, "/platform/customers?account=yes")["items"]
+    assert c["id"] == web_booking["customer_id"] and c["signed_up_at"] and c["last_login_at"]
+    none = get(client, "/platform/customers?account=no")["total"]
+    assert none and none + 1 == get(client, "/platform/customers")["total"]
+    for path in (f"/platform/customers/{c['id']}", f"/platform/calls/{web_booking['call_id']}"):
+        d = get(client, path)
+        (m,) = d["messages"]
+        assert (m["kind"], m["status"], m["address"]) == ("booking_confirmation", "queued", "webb@example.com")
+        assert "body" not in m and "subject" not in m
+        assert d["customer"]["account"]["email"] == "webb@example.com"

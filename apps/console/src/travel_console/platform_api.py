@@ -76,6 +76,23 @@ _CALL_COLS = f"""c.conversation_id AS id, c.direction, c.caller_masked, c.intent
 _CALL_FROM = f"FROM conversations c LEFT JOIN travel_customers cu ON cu.customer_id = c.customer_id {_SERVICES}"
 
 
+# Emails and Telegram messages to travellers: where each went and whether it arrived. Never the text (a queued body can
+# hold a sign-up code or a trip), only what the outbox keeps about it.
+_MAIL_COLS = """m.message_id AS id, m.kind, m.reference, m.status, m.attempts, m.last_error, m.created_at, m.sent_at,
+    tc.channel, tc.address"""
+_MAIL_FROM = "FROM traveller_messages m JOIN traveller_contacts tc ON tc.contact_id = m.contact_id"
+# The email that carried a trip's reference: the newest one, whichever kind it was.
+_TRIP_MAIL = """LEFT JOIN LATERAL (
+    SELECT m.status AS email_status, m.sent_at AS email_sent_at, m.last_error AS email_error
+    FROM traveller_messages m JOIN traveller_contacts tc ON tc.contact_id = m.contact_id
+    WHERE m.reference = t.reference AND tc.channel = 'email' ORDER BY m.created_at DESC LIMIT 1) ml ON true"""
+# The conversation that booked a trip, else the latest one about it: 'browser' is the web page, the rest is the phone.
+_TRIP_CALL = """LEFT JOIN LATERAL (
+    SELECT c.conversation_id AS call_id, c.direction AS channel FROM conversations c
+    WHERE c.booking_reference = t.reference
+    ORDER BY (c.outcome = 'booked') IS TRUE DESC, c.started_at DESC LIMIT 1) bc ON true"""
+
+
 def _kpis(t: dict) -> dict:
     return {k: t.get(k) for k in ("income", "cost", "profit", "margin", "calls", "bookings", "sales", "plan_fees",
                                   "minute_charges", "service_fees")}  # fmt: skip
@@ -170,7 +187,10 @@ async def call_detail(call_id: str, r: Reader = Depends(reader)):
                                  if i["supplier"] == h["tenant"]]}
               for h in hops]  # fmt: skip
     customer = await _customer_panel(r, call["customer_id"]) if call["customer_id"] else None
-    return {"call": call, "turns": turns, "tools": tools, "trip": trip, "tenants": panels, "customer": customer}
+    messages = await r.all(r.platform, f"""SELECT {_MAIL_COLS} {_MAIL_FROM} WHERE m.reference = $1
+                                           ORDER BY m.created_at DESC LIMIT 20""", call["booking_ref"])  # fmt: skip
+    return {"call": call, "turns": turns, "tools": tools, "trip": trip, "tenants": panels, "customer": customer,
+            "messages": messages}  # fmt: skip
 
 
 async def _trip(r: Reader, reference: str) -> dict | None:
@@ -199,6 +219,8 @@ async def _customer_panel(r: Reader, customer_id) -> dict | None:
                                     FROM travel_customers WHERE customer_id = $1""", customer_id)  # fmt: skip
     if cu is None:
         return None
+    cu["account"] = await r.one(r.platform, """SELECT email, created_at, last_login_at FROM traveller_accounts
+                                               WHERE customer_id = $1""", customer_id)  # fmt: skip
     cu["lifetime_value"] = (await r.one(r.platform, f"""SELECT coalesce(sum({_TRIP_ROW_VALUE}), 0) AS v
                                                         FROM travel_trips t WHERE t.customer_id = $1
                                                           AND t.status <> 'cancelled'""",
@@ -267,13 +289,18 @@ async def set_sharing(tenant_id: str, body: Sharing, r: Reader = Depends(reader)
 
 @router.get("/bookings")
 async def bookings(p: Period = Depends(period), pg: Page = Depends(page), q: str = "",
-                   status_: str = Query("", alias="status"), r: Reader = Depends(reader)):  # fmt: skip
-    """Every trip the platform sold, each item labelled with its tenant and that tenant's confirmation."""
+                   status_: str = Query("", alias="status"),
+                   channel: str = Query("", pattern="^(web|phone|none)?$"),
+                   r: Reader = Depends(reader)):  # fmt: skip
+    """Every trip the platform sold, each item labelled with its tenant and that tenant's confirmation; where it was
+    booked (web page or phone) and whether its reference reached the traveller by email."""
     where = f"""{in_range("t.created_at", 1)}
                 AND ($3 = '' OR t.reference ILIKE $4 OR cu.first_name || ' ' || cu.last_name ILIKE $4)
-                AND ($5 = '' OR t.status = $5)"""
-    args = (p.start, p.end, q, f"%{q}%", status_)
-    base = "FROM travel_trips t LEFT JOIN travel_customers cu ON cu.customer_id = t.customer_id"
+                AND ($5 = '' OR t.status = $5)
+                AND ($6 = '' OR $6 = CASE WHEN bc.call_id IS NULL THEN 'none' WHEN bc.channel = 'browser' THEN 'web'
+                                          ELSE 'phone' END)"""
+    args = (p.start, p.end, q, f"%{q}%", status_, channel)
+    base = f"FROM travel_trips t LEFT JOIN travel_customers cu ON cu.customer_id = t.customer_id {_TRIP_CALL}"
     summary = await r.one(r.platform, f"""SELECT count(*) AS n, count(*) FILTER (WHERE t.status <> 'cancelled') AS live,
                                                  count(*) FILTER (WHERE t.status = 'cancelled') AS cancelled,
                                                  coalesce(sum({_TRIP_ROW_VALUE}) FILTER (WHERE t.status <> 'cancelled'),
@@ -284,16 +311,15 @@ async def bookings(p: Period = Depends(period), pg: Page = Depends(page), q: str
         f"""
         SELECT t.reference AS id, t.reference, t.status, t.created_at, t.customer_id,
                cu.first_name || ' ' || cu.last_name AS customer_name, {_TRIP_ROW_VALUE} AS value,
-               t.service_fee / 100.0 AS service_fee,
-               (SELECT c.conversation_id FROM conversations c WHERE c.booking_reference = t.reference
-                ORDER BY c.started_at DESC LIMIT 1) AS call_id,
+               t.service_fee / 100.0 AS service_fee, bc.call_id, bc.channel, ml.email_status, ml.email_sent_at,
+               ml.email_error,
                (SELECT jsonb_agg(jsonb_build_object('item', i.position + 1, 'kind', i.kind,
                                                     'supplier', i.supplier_tenant_id,
                                                     'confirmation', i.supplier_confirmation, 'summary', i.summary,
                                                     'amount', i.amount_paid / 100.0, 'status', i.status)
                                  ORDER BY i.position)
                 FROM travel_trip_items i WHERE i.reference = t.reference) AS items
-        {base} WHERE {where} ORDER BY t.created_at DESC LIMIT $6 OFFSET $7""",
+        {base} {_TRIP_MAIL} WHERE {where} ORDER BY t.created_at DESC LIMIT $7 OFFSET $8""",
         *args,
         pg.limit,
         pg.offset,
@@ -302,16 +328,21 @@ async def bookings(p: Period = Depends(period), pg: Page = Depends(page), q: str
 
 
 @router.get("/customers")
-async def customers(p: Period = Depends(period), pg: Page = Depends(page), q: str = "", r: Reader = Depends(reader)):
-    """Platform customers with a call or a trip in the period (All time: everyone)."""
-    where = f"""($3 = '' OR cu.first_name || ' ' || cu.last_name ILIKE $4 OR cu.email ILIKE $4 OR cu.phone ILIKE $4)
+async def customers(p: Period = Depends(period), pg: Page = Depends(page), q: str = "",
+                    account: str = Query("", pattern="^(yes|no)?$"), r: Reader = Depends(reader)):  # fmt: skip
+    """Platform customers with a call, a trip or a web sign-in in the period (All time: everyone)."""
+    where = f"""($3 = '' OR cu.first_name || ' ' || cu.last_name ILIKE $4 OR cu.email ILIKE $4 OR cu.phone ILIKE $4
+             OR ac.email ILIKE $4)
+        AND ($5 = '' OR ($5 = 'yes') = (ac.account_id IS NOT NULL))
         AND ($1::timestamptz IS NULL
              OR EXISTS (SELECT 1 FROM conversations c WHERE c.customer_id = cu.customer_id
                         AND {in_range("c.started_at", 1)})
              OR EXISTS (SELECT 1 FROM travel_trips t WHERE t.customer_id = cu.customer_id
-                        AND {in_range("t.created_at", 1)}))"""
-    args = (p.start, p.end, q, f"%{q}%")
-    total = await r.one(r.platform, f"SELECT count(*) AS n FROM travel_customers cu WHERE {where}", *args)
+                        AND {in_range("t.created_at", 1)})
+             OR ({in_range("ac.last_login_at", 1)}))"""
+    args = (p.start, p.end, q, f"%{q}%", account)
+    accounts = "LEFT JOIN traveller_accounts ac ON ac.customer_id = cu.customer_id"
+    total = await r.one(r.platform, f"SELECT count(*) AS n FROM travel_customers cu {accounts} WHERE {where}", *args)
     # Aggregate trips and calls once per customer, then join (correlated subqueries were slow at 2k calls).
     items = await r.all(r.platform, f"""
         WITH tr AS (SELECT t.customer_id, count(*) AS trips,
@@ -319,12 +350,14 @@ async def customers(p: Period = Depends(period), pg: Page = Depends(page), q: st
                     FROM travel_trips t GROUP BY 1),
              cl AS (SELECT customer_id, count(*) AS calls, max(started_at) AS last_call
                     FROM conversations WHERE customer_id IS NOT NULL GROUP BY 1)
-        SELECT cu.customer_id AS id, cu.first_name, cu.last_name, cu.email, cu.phone,
+        SELECT cu.customer_id AS id, cu.first_name, cu.last_name, coalesce(cu.email, ac.email) AS email, cu.phone,
+               ac.created_at AS signed_up_at, ac.last_login_at,
                coalesce(tr.trips, 0) AS trips, coalesce(tr.lifetime_value, 0) AS lifetime_value,
                coalesce(cl.calls, 0) AS calls, cl.last_call
-        FROM travel_customers cu LEFT JOIN tr ON tr.customer_id = cu.customer_id
+        FROM travel_customers cu {accounts} LEFT JOIN tr ON tr.customer_id = cu.customer_id
              LEFT JOIN cl ON cl.customer_id = cu.customer_id
-        WHERE {where} ORDER BY cl.last_call DESC NULLS LAST, cu.created_at, cu.customer_id LIMIT $5 OFFSET $6""",
+        WHERE {where} ORDER BY greatest(cl.last_call, ac.last_login_at) DESC NULLS LAST, cu.created_at, cu.customer_id
+        LIMIT $6 OFFSET $7""",
                         *args, pg.limit, pg.offset)  # fmt: skip
     return {"total": total["n"], "items": items}
 
@@ -345,7 +378,9 @@ async def customer_detail(customer_id: str, r: Reader = Depends(reader)):
                                         ORDER BY t.created_at DESC""", cid)  # fmt: skip
     calls_ = await r.all(r.platform, f"SELECT {_CALL_COLS} {_CALL_FROM} WHERE c.customer_id = $1 "
                                      "ORDER BY c.started_at DESC LIMIT 50", cid)  # fmt: skip
-    return {"customer": cu, "trips": trips, "calls": calls_}
+    messages = await r.all(r.platform, f"""SELECT {_MAIL_COLS} {_MAIL_FROM} WHERE m.customer_id = $1
+                                           ORDER BY m.created_at DESC LIMIT 20""", cid)  # fmt: skip
+    return {"customer": cu, "trips": trips, "calls": calls_, "messages": messages}
 
 
 @router.get("/dora")

@@ -2,6 +2,20 @@
 
 ## Where things stand (2026-12-26)
 
+- **Built 2026-12-26 (H-039, H-040): traveller accounts and the booking email.** Sign-in by emailed code on
+  `apps/traveller`, bookings tied to the account, "Your trips"; the booking reference is emailed at commit from web and
+  phone; the console shows channel, web account and email status. Migration 006. Record in
+  [features/FEATURE-traveller-accounts-booking-email.md](features/FEATURE-traveller-accounts-booking-email.md). 423
+  tests pass, lint clean. Not committed yet. `travel_voice` on localhost:5433 is migrated to 006 (before that:
+  `backups/travel_voice-before-006.dump`) and all three servers run on it. `DELIVERY_ALLOWLIST` was emptied on
+  2026-12-26 (owner decision): anyone who can reach the page can sign in, and email goes to any address. The old line is
+  a comment in `.env`.
+
+- **Built 2026-12-26 (H-038): the "Talk to Dora" web page**, `apps/traveller`, `uv run traveller` → :8020. Speech or text
+  to the same agent, no Twilio; the phone path is unchanged. Record in
+  [features/FEATURE-talk-to-dora-web.md](features/FEATURE-talk-to-dora-web.md). Not committed
+  yet. **Next, if wanted:** put it online (https host in `WEB_ALLOWED_HOSTS`, review the caps).
+
 - **Built 2026-12-26 (H-034…H-037): console RBAC + tenant call excerpts + traveller delivery (email/Telegram).**
   Plan steps 1–10 done and committed on `prod` (not pushed); record in
   [features/FEATURE-rbac-traveller-delivery.md](features/FEATURE-rbac-traveller-delivery.md); plan:
@@ -237,7 +251,7 @@
 ### 2026-12-25 — root README (plain-language pipeline guide) + knowledge graph
 1. **Did:** wrote the root `README.md` for non-specialists: the cast of components, one call end to end, how the
    Deepgram Voice Agent listens/thinks/speaks, which models and why (Flux, Claude Haiku 5.5 → GPT-5.4-mini, Aura-2;
-   H-003/H-007), the 13 tools, the safety rails, tenancy, the call record, console pages, repo map, run steps, built vs
+   H-003/H-007), the tools, the safety rails, tenancy, the call record, console pages, repo map, run steps, built vs
    not built, glossary and the "Hackathon history" section (CONSTRAINTS #12); 9 Mermaid diagrams, all render-checked
    with Mermaid 11. Built an Understand-Anything knowledge graph in `.ua/` (322 nodes, 950 edges, 10 layers, 14-step
    tour, code lessons for the 41 tour files) and used it to cross-check the README. Decision H-024.
