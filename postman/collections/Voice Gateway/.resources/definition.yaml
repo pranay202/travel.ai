@@ -1,0 +1,15 @@
+$kind: collection
+name: Voice Gateway
+description: |-
+  Endpoints of the travel.voice.ai voice-gateway (FastAPI). Includes health check and Twilio inbound webhook. The /media WebSocket (Twilio Media Streams) is invoked by Twilio, not directly.
+variables:
+  - key: base_url
+    value: 'http://localhost:8000'
+  - key: public_host
+    value: 'localhost:8000'
+  - key: twilio_signature
+    value: ''
+    description: Valid X-Twilio-Signature computed from TWILIO_AUTH_TOKEN, https://public_host/twiml/inbound and form params
+  - key: to_number
+    value: '+15550100001'
+    description: Dialled number; must exist in seed.PHONE_NUMBERS to resolve a tenant

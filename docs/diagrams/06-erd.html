@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Model ERD</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: #FFFFFF; color: #0F172A; font-family: Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif; }
+  main { padding: 16px; }
+  .frame { overflow-x: auto; }
+  .frame svg { display: block; width: 100%; min-width: 1617px; max-width: 1880px; height: auto; }
+  p { font-size: 14px; color: #334155; margin: 12px 0 0; }
+  a { color: #0369A1; }
+</style>
+</head>
+<body>
+<main>
+<div class="frame">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1880 1760" width="1880" height="1760" role="img" aria-labelledby="t-06-erd d-06-erd">
+<title id="t-06-erd">Data model — tables after migration 004 (Dora build)</title>
+<desc id="d-06-erd">Every table except tenants has tenant_id as its first key column, a foreign key to tenants and an RLS policy (not drawn).</desc>
+<defs></defs>
+<rect width="1880" height="1760" fill="#FFFFFF"/>
+<text x="40.0" y="56.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="28" font-weight="700" fill="#0F172A" text-anchor="start">Data model — tables after migration 004 (Dora build)</text>
+<text x="40.0" y="86.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="16" fill="#334155" text-anchor="start">Every table except tenants has tenant_id as its first key column, a foreign key to tenants and an RLS policy (not drawn).</text>
+<rect x="40" y="150" width="340" height="450" rx="12" fill="#F1F5F9" fill-opacity="0.35" stroke="#475569" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="56.0" y="176.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Tenancy</text>
+<rect x="420" y="150" width="1440" height="720" rx="12" fill="#DCFCE7" fill-opacity="0.35" stroke="#15803D" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="436.0" y="176.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Platform tenant — tenant_id = &#x27;platform&#x27; (agent Dora)</text>
+<rect x="40" y="960" width="1820" height="760" rx="12" fill="#FEF3C7" fill-opacity="0.35" stroke="#B45309" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="56.0" y="1706.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Supplier tenants — each supplier&#x27;s own rows (Skyline: flights · Lumen: hotels · Roadway: cars)</text>
+<path d="M210.0,480.0 L210.0,437.0" fill="none" stroke="#1E293B" stroke-width="2"/>
+<path d="M210.0,464.0 L201.0,480.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M210.0,464.0 L210.0,480.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M210.0,464.0 L219.0,480.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M202.0,445.0 L218.0,445.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M202.0,451.0 L218.0,451.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M820.0,275.0 L760.0,275.0" fill="none" stroke="#1E293B" stroke-width="2"/>
+<path d="M804.0,275.0 L820.0,284.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M804.0,275.0 L820.0,275.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M804.0,275.0 L820.0,266.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M768.0,283.0 L768.0,267.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M774.0,283.0 L774.0,267.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M820.0,445.0 L790.0,445.0 L790.0,275.0 L760.0,275.0" fill="none" stroke="#1E293B" stroke-width="2"/>
+<path d="M804.0,445.0 L820.0,454.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M804.0,445.0 L820.0,445.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M804.0,445.0 L820.0,436.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M768.0,283.0 L768.0,267.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M774.0,283.0 L774.0,267.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M820.0,640.0 L790.0,640.0 L790.0,275.0" fill="none" stroke="#1E293B" stroke-width="2"/>
+<path d="M804.0,640.0 L820.0,649.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M804.0,640.0 L820.0,640.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M804.0,640.0 L820.0,631.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M782.0,283.0 L798.0,283.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M782.0,289.0 L798.0,289.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M600.0,529.0 L600.0,590.0" fill="none" stroke="#1E293B" stroke-width="2"/>
+<path d="M600.0,545.0 L609.0,529.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M600.0,545.0 L600.0,529.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M600.0,545.0 L591.0,529.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M608.0,582.0 L592.0,582.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M608.0,576.0 L592.0,576.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1200.0,285.0 L1170.0,285.0 L1170.0,800.0 L600.0,800.0 L600.0,732.0" fill="none" stroke="#1E293B" stroke-width="2"/>
+<path d="M1184.0,285.0 L1200.0,294.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1184.0,285.0 L1200.0,285.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1184.0,285.0 L1200.0,276.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M592.0,740.0 L608.0,740.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M592.0,746.0 L608.0,746.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1520.0,470.0 L1540.0,470.0 L1540.0,255.0 L1520.0,255.0" fill="none" stroke="#1E293B" stroke-width="2"/>
+<path d="M1536.0,470.0 L1520.0,461.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1536.0,470.0 L1520.0,470.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1536.0,470.0 L1520.0,479.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1528.0,263.0 L1528.0,247.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1534.0,263.0 L1534.0,247.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1520.0,620.0 L1540.0,620.0 L1540.0,470.0" fill="none" stroke="#1E293B" stroke-width="2"/>
+<path d="M1536.0,620.0 L1520.0,611.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1536.0,620.0 L1520.0,620.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1536.0,620.0 L1520.0,629.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1532.0,478.0 L1548.0,478.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1532.0,484.0 L1548.0,484.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M820.0,1065.0 L760.0,1065.0" fill="none" stroke="#1E293B" stroke-width="2"/>
+<path d="M804.0,1065.0 L820.0,1074.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M804.0,1065.0 L820.0,1065.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M804.0,1065.0 L820.0,1056.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M768.0,1073.0 L768.0,1057.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M774.0,1073.0 L774.0,1057.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M820.0,1113.0 L790.0,1113.0 L790.0,1320.0 L760.0,1320.0" fill="none" stroke="#1E293B" stroke-width="2"/>
+<path d="M804.0,1113.0 L820.0,1122.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M804.0,1113.0 L820.0,1113.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M804.0,1113.0 L820.0,1104.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M768.0,1328.0 L768.0,1312.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M774.0,1328.0 L774.0,1312.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M980.0,1260.0 L980.0,1219.0" fill="none" stroke="#1E293B" stroke-width="2"/>
+<path d="M980.0,1244.0 L971.0,1260.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M980.0,1244.0 L980.0,1260.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M980.0,1244.0 L989.0,1260.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M972.0,1227.0 L988.0,1227.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M972.0,1233.0 L988.0,1233.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1140.0,1470.0 L1170.0,1470.0 L1170.0,1065.0 L1140.0,1065.0" fill="none" stroke="#1E293B" stroke-width="2"/>
+<path d="M1156.0,1470.0 L1140.0,1461.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1156.0,1470.0 L1140.0,1470.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1156.0,1470.0 L1140.0,1479.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1148.0,1073.0 L1148.0,1057.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1154.0,1073.0 L1154.0,1057.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1360.0,1280.0 L1360.0,1253.0" fill="none" stroke="#1E293B" stroke-width="2"/>
+<path d="M1360.0,1264.0 L1351.0,1280.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1360.0,1264.0 L1360.0,1280.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1360.0,1264.0 L1369.0,1280.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1352.0,1261.0 L1368.0,1261.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1352.0,1267.0 L1368.0,1267.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1700.0,1405.0 L1700.0,1378.0" fill="none" stroke="#1E293B" stroke-width="2"/>
+<path d="M1700.0,1389.0 L1691.0,1405.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1700.0,1389.0 L1700.0,1405.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1700.0,1389.0 L1709.0,1405.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1692.0,1386.0 L1708.0,1386.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1692.0,1392.0 L1708.0,1392.0" stroke="#1E293B" stroke-width="2"/>
+<path d="M1700.0,460.0 L1700.0,1005.0" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="8 6"/>
+<circle cx="1700" cy="1005" r="4" fill="#B45309"/>
+<path d="M1300.0,812.0 L1300.0,1005.0" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="8 6"/>
+<circle cx="1300" cy="1005" r="4" fill="#B45309"/>
+<path d="M220.0,1005.0 L220.0,930.0 L405.0,930.0 L405.0,420.0 L440.0,420.0" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="8 6"/>
+<circle cx="440" cy="420" r="4" fill="#B45309"/>
+<rect x="40" y="110" width="30" height="20" rx="4" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+<text x="80.0" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">Platform tenant table</text>
+<rect x="274.78" y="110" width="30" height="20" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+<text x="314.8" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">Supplier tenant table</text>
+<path d="M506.48,120 L550.48,120" stroke="#1E293B" stroke-width="2"/>
+<path d="M536.48,120 L550.48,113" stroke="#1E293B" stroke-width="2"/>
+<path d="M536.48,120 L550.48,120" stroke="#1E293B" stroke-width="2"/>
+<path d="M536.48,120 L550.48,127" stroke="#1E293B" stroke-width="2"/>
+<text x="560.5" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">foreign key (crow&#x27;s foot = many)</text>
+<path d="M843.04,120 L887.04,120" stroke="#B45309" stroke-width="2" stroke-dasharray="8 6"/>
+<circle cx="887.04" cy="120" r="4" fill="#B45309"/>
+<text x="897.0" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">logical link across tenants, no FK</text>
+<rect x="1188.84" y="110" width="30" height="20" rx="4" fill="#FFFFFF" stroke="#C2410C" stroke-width="2.5"/>
+<text x="1228.8" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">New in migration 004</text>
+<rect x="60" y="195" width="300" height="238" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="2"/><path d="M61,231 L359,231 L359,201 Q359,196 354,196 L66,196 Q61,196 61,201 Z" fill="#F1F5F9"/><path d="M60,231 L360,231" stroke="#475569" stroke-width="1.5"/>
+<text x="74.0" y="219.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">tenants</text>
+<text x="72.0" y="252.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="126.0" y="252.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">tenant_id</text>
+<text x="126.0" y="276.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">name</text>
+<text x="72.0" y="300.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">NEW</text>
+<text x="126.0" y="300.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#C2410C" text-anchor="start">kind</text>
+<text x="126.0" y="324.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">agent_name · persona</text>
+<text x="126.0" y="348.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">voice</text>
+<text x="72.0" y="372.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#C2410C" text-anchor="start">NEW</text>
+<text x="126.0" y="372.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#C2410C" text-anchor="start">(agent cols nullable)</text>
+<text x="126.0" y="396.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">handoff_number</text>
+<text x="126.0" y="420.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">service_fee_per_traveller</text>
+<rect x="60" y="480" width="300" height="94" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="2"/><path d="M61,516 L359,516 L359,486 Q359,481 354,481 L66,481 Q61,481 61,486 Z" fill="#F1F5F9"/><path d="M60,516 L360,516" stroke="#475569" stroke-width="1.5"/>
+<text x="74.0" y="504.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">tenant_numbers</text>
+<text x="72.0" y="537.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="126.0" y="537.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">e164</text>
+<text x="72.0" y="561.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#0369A1" text-anchor="start">FK</text>
+<text x="126.0" y="561.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">tenant_id</text>
+<rect x="440" y="195" width="320" height="334" rx="6" fill="#FFFFFF" stroke="#15803D" stroke-width="2"/><path d="M441,231 L759,231 L759,201 Q759,196 754,196 L446,196 Q441,196 441,201 Z" fill="#DCFCE7"/><path d="M440,231 L760,231" stroke="#15803D" stroke-width="1.5"/>
+<text x="454.0" y="219.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">conversations</text>
+<text x="452.0" y="252.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="506.0" y="252.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">conversation_id</text>
+<text x="506.0" y="276.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">direction · source</text>
+<text x="506.0" y="300.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">started_at · ended_at</text>
+<text x="506.0" y="324.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">intent · outcome</text>
+<text x="506.0" y="348.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">caller_masked</text>
+<text x="506.0" y="372.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">call_sid</text>
+<text x="452.0" y="396.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#0369A1" text-anchor="start">FK</text>
+<text x="506.0" y="396.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">customer_id</text>
+<text x="506.0" y="420.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">booking_reference</text>
+<text x="506.0" y="444.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">cost_usd</text>
+<text x="506.0" y="468.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">latency_p50 · p95</text>
+<text x="506.0" y="492.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">barge_ins</text>
+<text x="506.0" y="516.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">sentiment · summary</text>
+<rect x="440" y="590" width="320" height="142" rx="6" fill="#FFFFFF" stroke="#15803D" stroke-width="2"/><path d="M441,626 L759,626 L759,596 Q759,591 754,591 L446,591 Q441,591 441,596 Z" fill="#DCFCE7"/><path d="M440,626 L760,626" stroke="#15803D" stroke-width="1.5"/>
+<text x="454.0" y="614.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">travel_customers</text>
+<text x="452.0" y="647.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="506.0" y="647.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">customer_id</text>
+<text x="506.0" y="671.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">first_name · last_name</text>
+<text x="506.0" y="695.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">email · phone</text>
+<text x="506.0" y="719.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">created_at</text>
+<rect x="820" y="195" width="320" height="142" rx="6" fill="#FFFFFF" stroke="#15803D" stroke-width="2"/><path d="M821,231 L1139,231 L1139,201 Q1139,196 1134,196 L826,196 Q821,196 821,201 Z" fill="#DCFCE7"/><path d="M820,231 L1140,231" stroke="#15803D" stroke-width="1.5"/>
+<text x="834.0" y="219.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">call_turns</text>
+<text x="832.0" y="252.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK FK</text>
+<text x="886.0" y="252.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">conversation_id</text>
+<text x="832.0" y="276.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="886.0" y="276.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">seq</text>
+<text x="886.0" y="300.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">role · text</text>
+<text x="886.0" y="324.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">offset_ms · latency_ms</text>
+<rect x="820" y="365" width="320" height="166" rx="6" fill="#FFFFFF" stroke="#15803D" stroke-width="2"/><path d="M821,401 L1139,401 L1139,371 Q1139,366 1134,366 L826,366 Q821,366 821,371 Z" fill="#DCFCE7"/><path d="M820,401 L1140,401" stroke="#15803D" stroke-width="1.5"/>
+<text x="834.0" y="389.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">tool_calls</text>
+<text x="832.0" y="422.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="886.0" y="422.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">seq</text>
+<text x="832.0" y="446.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#0369A1" text-anchor="start">FK</text>
+<text x="886.0" y="446.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">conversation_id</text>
+<text x="886.0" y="470.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">name · args</text>
+<text x="886.0" y="494.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">status · duration_ms</text>
+<text x="886.0" y="518.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">result_summary</text>
+<rect x="820" y="560" width="320" height="166" rx="6" fill="#FFFFFF" stroke="#15803D" stroke-width="2"/><path d="M821,596 L1139,596 L1139,566 Q1139,561 1134,561 L826,561 Q821,561 821,566 Z" fill="#DCFCE7"/><path d="M820,596 L1140,596" stroke="#15803D" stroke-width="1.5"/>
+<text x="834.0" y="584.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">pending_confirmations</text>
+<text x="832.0" y="617.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK FK</text>
+<text x="886.0" y="617.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">conversation_id</text>
+<text x="832.0" y="641.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="886.0" y="641.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">confirmation_id</text>
+<text x="886.0" y="665.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">action · payload</text>
+<text x="886.0" y="689.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">status · result</text>
+<text x="886.0" y="713.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">expires_at</text>
+<rect x="1200" y="195" width="320" height="214" rx="6" fill="#FFFFFF" stroke="#15803D" stroke-width="2"/><path d="M1201,231 L1519,231 L1519,201 Q1519,196 1514,196 L1206,196 Q1201,196 1201,201 Z" fill="#DCFCE7"/><path d="M1200,231 L1520,231" stroke="#15803D" stroke-width="1.5"/>
+<text x="1214.0" y="219.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">travel_trips</text>
+<text x="1212.0" y="252.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="1266.0" y="252.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">reference</text>
+<text x="1212.0" y="276.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#0369A1" text-anchor="start">FK</text>
+<text x="1266.0" y="276.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">customer_id</text>
+<text x="1266.0" y="300.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">status · version</text>
+<text x="1266.0" y="324.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">service_fee</text>
+<text x="1266.0" y="348.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">service_fee_refunded</text>
+<text x="1266.0" y="372.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">idempotency_key</text>
+<text x="1266.0" y="396.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">created_at</text>
+<rect x="1200" y="430" width="320" height="118" rx="6" fill="#FFFFFF" stroke="#15803D" stroke-width="2"/><path d="M1201,466 L1519,466 L1519,436 Q1519,431 1514,431 L1206,431 Q1201,431 1201,436 Z" fill="#DCFCE7"/><path d="M1200,466 L1520,466" stroke="#15803D" stroke-width="1.5"/>
+<text x="1214.0" y="454.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">travel_trip_travellers</text>
+<text x="1212.0" y="487.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK FK</text>
+<text x="1266.0" y="487.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">reference</text>
+<text x="1212.0" y="511.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="1266.0" y="511.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">position</text>
+<text x="1266.0" y="535.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">first_name · last_name</text>
+<rect x="1200" y="580" width="320" height="214" rx="6" fill="#FFFFFF" stroke="#15803D" stroke-width="2"/><path d="M1201,616 L1519,616 L1519,586 Q1519,581 1514,581 L1206,581 Q1201,581 1201,586 Z" fill="#DCFCE7"/><path d="M1200,616 L1520,616" stroke="#15803D" stroke-width="1.5"/>
+<text x="1214.0" y="604.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">travel_trip_items</text>
+<text x="1212.0" y="637.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK FK</text>
+<text x="1266.0" y="637.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">reference</text>
+<text x="1212.0" y="661.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="1266.0" y="661.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">position</text>
+<text x="1266.0" y="685.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">kind</text>
+<text x="1266.0" y="709.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">supplier_tenant_id</text>
+<text x="1266.0" y="733.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">supplier_confirmation</text>
+<text x="1266.0" y="757.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">summary · amount_paid</text>
+<text x="1266.0" y="781.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">status</text>
+<rect x="1560" y="195" width="280" height="166" rx="6" fill="#FFFFFF" stroke="#15803D" stroke-width="2"/><path d="M1561,231 L1839,231 L1839,201 Q1839,196 1834,196 L1566,196 Q1561,196 1561,201 Z" fill="#DCFCE7"/><path d="M1560,231 L1840,231" stroke="#15803D" stroke-width="1.5"/>
+<text x="1574.0" y="219.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">supplier_calls</text>
+<text x="1572.0" y="252.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="1626.0" y="252.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">seq</text>
+<text x="1626.0" y="276.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">conversation_id</text>
+<text x="1626.0" y="300.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">supplier_tenant_id</text>
+<text x="1626.0" y="324.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">action · status</text>
+<text x="1626.0" y="348.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">at</text>
+<rect x="1560" y="400" width="280" height="94" rx="6" fill="#FFFFFF" stroke="#15803D" stroke-width="2"/><path d="M1561,436 L1839,436 L1839,406 Q1839,401 1834,401 L1566,401 Q1561,401 1561,406 Z" fill="#DCFCE7"/><path d="M1560,436 L1840,436" stroke="#15803D" stroke-width="1.5"/>
+<text x="1574.0" y="424.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">travel_suppliers</text>
+<text x="1572.0" y="457.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="1626.0" y="457.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">supplier_tenant_id</text>
+<text x="1572.0" y="481.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="1626.0" y="481.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">kind</text>
+<rect x="60" y="1005" width="320" height="262" rx="6" fill="#FFFFFF" stroke="#C2410C" stroke-width="2.5"/><path d="M61,1041 L379,1041 L379,1011 Q379,1006 374,1006 L66,1006 Q61,1006 61,1011 Z" fill="#FEF3C7"/><path d="M60,1041 L380,1041" stroke="#C2410C" stroke-width="1.5"/>
+<text x="74.0" y="1029.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">partner_calls</text>
+<rect x="326" y="994" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="349.0" y="1010.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<text x="72.0" y="1062.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="126.0" y="1062.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">conversation_id</text>
+<text x="126.0" y="1086.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">seller_tenant_id</text>
+<text x="126.0" y="1110.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">started_at · ended_at</text>
+<text x="126.0" y="1134.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">outcome · intent</text>
+<text x="126.0" y="1158.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">actions[]</text>
+<text x="126.0" y="1182.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">confirmations[]</text>
+<text x="126.0" y="1206.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">travellers[]</text>
+<text x="126.0" y="1230.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">billable</text>
+<text x="126.0" y="1254.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">source (live | demo)</text>
+<rect x="60" y="1300" width="320" height="118" rx="6" fill="#FFFFFF" stroke="#C2410C" stroke-width="2.5"/><path d="M61,1336 L379,1336 L379,1306 Q379,1301 374,1301 L66,1301 Q61,1301 61,1306 Z" fill="#FEF3C7"/><path d="M60,1336 L380,1336" stroke="#C2410C" stroke-width="1.5"/>
+<text x="74.0" y="1324.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">platform_reads</text>
+<rect x="326" y="1289" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="349.0" y="1305.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<text x="72.0" y="1357.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="126.0" y="1357.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">seq</text>
+<text x="126.0" y="1381.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">at</text>
+<text x="126.0" y="1405.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">endpoint</text>
+<rect x="440" y="1005" width="320" height="214" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/><path d="M441,1041 L759,1041 L759,1011 Q759,1006 754,1006 L446,1006 Q441,1006 441,1011 Z" fill="#FEF3C7"/><path d="M440,1041 L760,1041" stroke="#B45309" stroke-width="1.5"/>
+<text x="454.0" y="1029.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">travel_flights</text>
+<text x="452.0" y="1062.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="506.0" y="1062.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">flight_id</text>
+<text x="506.0" y="1086.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">flight_number</text>
+<text x="506.0" y="1110.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">origin · destination</text>
+<text x="506.0" y="1134.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">departs_at · arrives_at</text>
+<text x="506.0" y="1158.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">status · status_reason</text>
+<text x="506.0" y="1182.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">seats_left</text>
+<text x="506.0" y="1206.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">fare</text>
+<rect x="440" y="1260" width="320" height="190" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/><path d="M441,1296 L759,1296 L759,1266 Q759,1261 754,1261 L446,1261 Q441,1261 441,1266 Z" fill="#FEF3C7"/><path d="M440,1296 L760,1296" stroke="#B45309" stroke-width="1.5"/>
+<text x="454.0" y="1284.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">travel_fare_rules</text>
+<text x="452.0" y="1317.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="506.0" y="1317.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">fare_class</text>
+<text x="506.0" y="1341.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">currency · supplement</text>
+<text x="506.0" y="1365.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">changeable · change_fee</text>
+<text x="506.0" y="1389.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">refundable · cancel_fee</text>
+<text x="506.0" y="1413.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">free_if_disrupted</text>
+<text x="506.0" y="1437.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">baggage</text>
+<rect x="440" y="1490" width="320" height="118" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/><path d="M441,1526 L759,1526 L759,1496 Q759,1491 754,1491 L446,1491 Q441,1491 441,1496 Z" fill="#FEF3C7"/><path d="M440,1526 L760,1526" stroke="#B45309" stroke-width="1.5"/>
+<text x="454.0" y="1514.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">travel_policies</text>
+<text x="452.0" y="1547.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="506.0" y="1547.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">topic</text>
+<text x="506.0" y="1571.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">body</text>
+<text x="506.0" y="1595.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">search (tsvector)</text>
+<rect x="820" y="1005" width="320" height="214" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/><path d="M821,1041 L1139,1041 L1139,1011 Q1139,1006 1134,1006 L826,1006 Q821,1006 821,1011 Z" fill="#FEF3C7"/><path d="M820,1041 L1140,1041" stroke="#B45309" stroke-width="1.5"/>
+<text x="834.0" y="1029.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">travel_bookings</text>
+<text x="832.0" y="1062.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="886.0" y="1062.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">reference</text>
+<text x="832.0" y="1086.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#0369A1" text-anchor="start">FK</text>
+<text x="886.0" y="1086.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">flight_id</text>
+<text x="832.0" y="1110.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#0369A1" text-anchor="start">FK</text>
+<text x="886.0" y="1110.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">fare_class</text>
+<text x="886.0" y="1134.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">customer_id</text>
+<text x="886.0" y="1158.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">fare_paid · status</text>
+<text x="886.0" y="1182.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">seller_tenant_id</text>
+<text x="886.0" y="1206.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">seller_reference</text>
+<rect x="820" y="1260" width="320" height="118" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/><path d="M821,1296 L1139,1296 L1139,1266 Q1139,1261 1134,1261 L826,1261 Q821,1261 821,1266 Z" fill="#FEF3C7"/><path d="M820,1296 L1140,1296" stroke="#B45309" stroke-width="1.5"/>
+<text x="834.0" y="1284.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">travel_passengers</text>
+<text x="832.0" y="1317.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK FK</text>
+<text x="886.0" y="1317.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">reference</text>
+<text x="832.0" y="1341.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="886.0" y="1341.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">position</text>
+<text x="886.0" y="1365.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">first_name · last_name</text>
+<rect x="820" y="1410" width="320" height="118" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/><path d="M821,1446 L1139,1446 L1139,1416 Q1139,1411 1134,1411 L826,1411 Q821,1411 821,1416 Z" fill="#FEF3C7"/><path d="M820,1446 L1140,1446" stroke="#B45309" stroke-width="1.5"/>
+<text x="834.0" y="1434.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">travel_writes</text>
+<text x="832.0" y="1467.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="886.0" y="1467.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">idempotency_key</text>
+<text x="832.0" y="1491.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#0369A1" text-anchor="start">FK</text>
+<text x="886.0" y="1491.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">reference</text>
+<text x="886.0" y="1515.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">result · created_at</text>
+<rect x="1200" y="1005" width="320" height="238" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/><path d="M1201,1041 L1519,1041 L1519,1011 Q1519,1006 1514,1006 L1206,1006 Q1201,1006 1201,1011 Z" fill="#FEF3C7"/><path d="M1200,1041 L1520,1041" stroke="#B45309" stroke-width="1.5"/>
+<text x="1214.0" y="1029.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">travel_hotel_stays</text>
+<text x="1212.0" y="1062.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="1266.0" y="1062.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">confirmation</text>
+<text x="1212.0" y="1086.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#0369A1" text-anchor="start">FK</text>
+<text x="1266.0" y="1086.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">hotel_id</text>
+<text x="1266.0" y="1110.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">rate_plan</text>
+<text x="1266.0" y="1134.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">check_in · nights</text>
+<text x="1266.0" y="1158.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">guests · amount</text>
+<text x="1266.0" y="1182.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">status · version</text>
+<text x="1266.0" y="1206.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">seller_tenant_id</text>
+<text x="1266.0" y="1230.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">seller_reference</text>
+<rect x="1200" y="1280" width="320" height="142" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/><path d="M1201,1316 L1519,1316 L1519,1286 Q1519,1281 1514,1281 L1206,1281 Q1201,1281 1201,1286 Z" fill="#FEF3C7"/><path d="M1200,1316 L1520,1316" stroke="#B45309" stroke-width="1.5"/>
+<text x="1214.0" y="1304.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">travel_hotels</text>
+<text x="1212.0" y="1337.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="1266.0" y="1337.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">hotel_id</text>
+<text x="1266.0" y="1361.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">name · city · tz</text>
+<text x="1266.0" y="1385.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">stars · rooms</text>
+<text x="1266.0" y="1409.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">nightly_rate</text>
+<rect x="1200" y="1470" width="320" height="190" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/><path d="M1201,1506 L1519,1506 L1519,1476 Q1519,1471 1514,1471 L1206,1471 Q1201,1471 1201,1476 Z" fill="#FEF3C7"/><path d="M1200,1506 L1520,1506" stroke="#B45309" stroke-width="1.5"/>
+<text x="1214.0" y="1494.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">travel_rate_plans</text>
+<text x="1212.0" y="1527.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="1266.0" y="1527.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">kind</text>
+<text x="1212.0" y="1551.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="1266.0" y="1551.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">plan</text>
+<text x="1266.0" y="1575.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">price_pct</text>
+<text x="1266.0" y="1599.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">changeable · change_fee</text>
+<text x="1266.0" y="1623.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">refundable · cutoff_hours</text>
+<text x="1266.0" y="1647.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">cancel / late units</text>
+<rect x="1560" y="1005" width="280" height="94" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/><path d="M1561,1041 L1839,1041 L1839,1011 Q1839,1006 1834,1006 L1566,1006 Q1561,1006 1561,1011 Z" fill="#FEF3C7"/><path d="M1560,1041 L1840,1041" stroke="#B45309" stroke-width="1.5"/>
+<text x="1574.0" y="1029.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">partner_grants</text>
+<text x="1572.0" y="1062.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="1626.0" y="1062.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">seller_tenant_id</text>
+<text x="1572.0" y="1086.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="1626.0" y="1086.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">kind</text>
+<rect x="1560" y="1130" width="280" height="238" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/><path d="M1561,1166 L1839,1166 L1839,1136 Q1839,1131 1834,1131 L1566,1131 Q1561,1131 1561,1136 Z" fill="#FEF3C7"/><path d="M1560,1166 L1840,1166" stroke="#B45309" stroke-width="1.5"/>
+<text x="1574.0" y="1154.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">travel_car_rentals</text>
+<text x="1572.0" y="1187.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="1626.0" y="1187.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">confirmation</text>
+<text x="1572.0" y="1211.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#0369A1" text-anchor="start">FK</text>
+<text x="1626.0" y="1211.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">car_id</text>
+<text x="1626.0" y="1235.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">rate_plan</text>
+<text x="1626.0" y="1259.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">pickup · return date</text>
+<text x="1626.0" y="1283.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">driver · amount</text>
+<text x="1626.0" y="1307.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">status · version</text>
+<text x="1626.0" y="1331.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">seller_tenant_id</text>
+<text x="1626.0" y="1355.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">seller_reference</text>
+<rect x="1560" y="1405" width="280" height="142" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/><path d="M1561,1441 L1839,1441 L1839,1411 Q1839,1406 1834,1406 L1566,1406 Q1561,1406 1561,1411 Z" fill="#FEF3C7"/><path d="M1560,1441 L1840,1441" stroke="#B45309" stroke-width="1.5"/>
+<text x="1574.0" y="1429.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">travel_cars</text>
+<text x="1572.0" y="1462.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="1626.0" y="1462.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">car_id</text>
+<text x="1626.0" y="1486.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">brand · city · tz</text>
+<text x="1626.0" y="1510.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">category · fleet</text>
+<text x="1626.0" y="1534.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">daily_rate</text>
+<rect x="1560" y="1580" width="280" height="118" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/><path d="M1561,1616 L1839,1616 L1839,1586 Q1839,1581 1834,1581 L1566,1581 Q1561,1581 1561,1586 Z" fill="#FEF3C7"/><path d="M1560,1616 L1840,1616" stroke="#B45309" stroke-width="1.5"/>
+<text x="1574.0" y="1604.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">travel_item_writes</text>
+<text x="1572.0" y="1637.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" fill="#B45309" text-anchor="start">PK</text>
+<text x="1626.0" y="1637.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">idempotency_key</text>
+<text x="1626.0" y="1661.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">kind · confirmation</text>
+<text x="1626.0" y="1685.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">result · created_at</text>
+<rect x="1448.9" y="905.0" width="244.1" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="1688.0" y="921.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#B45309" text-anchor="end">same pair + kind on both sides</text>
+<rect x="817.9" y="905.0" width="475.1" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="1288.0" y="921.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#B45309" text-anchor="end">supplier_confirmation → reservation in the supplier&#x27;s tenant</text>
+<rect x="55.0" y="893.0" width="298.0" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="60.0" y="909.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#B45309" text-anchor="start">conversation_id → the platform&#x27;s call</text>
+<text x="40.0" y="1742.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#334155" text-anchor="start">Source plan: docs/superpowers/specs/2026-12-26-dora-platform-console-design.md · updated 2026-12-26</text>
+</svg>
+</div>
+<p>Open <a href="06-erd.svg">06-erd.svg</a> on its own for full-size viewing or printing.
+Regenerate with <code>python3 docs/diagrams/build_diagrams.py</code>.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/twiml/inbound'
+order: 2000
+headers:
+  X-Twilio-Signature: '{{twilio_signature}}'
+body:
+  type: urlencoded
+  content:
+    - key: To
+      value: '{{to_number}}'
+    - key: From
+      value: '+15550199999'
+    - key: CallSid
+      value: CA00000000000000000000000000000000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // 403 = bad signature; 200 returns TwiML (stream, or say+hangup)
+      pm.test('Status is 200 or 403', () => pm.expect([200, 403]).to.include(pm.response.code));
+      if (pm.response.code === 200) {
+        pm.test('Returns XML TwiML', () => {
+          pm.expect(pm.response.headers.get('Content-Type')).to.include('xml');
+          pm.expect(pm.response.text()).to.include('<Response>');
+        });
+      }

@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Local database dumps — may hold traveller PII (CONSTRAINTS #4, #14). Never commit.
+backups/
+*.dump
+*.sql.gz
+
+# Agent and local tooling working files, not project work
+.claude/
+.ua/
+.superpowers/
