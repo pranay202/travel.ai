@@ -28,7 +28,8 @@
   call).
 - **D6. Transcripts** go only for calls that end after the contact was confirmed. Trip info may go at once.
 - **D7. Send safety:** `DELIVERY_ALLOWLIST` (owner's address only while testing); any other address is recorded as
-  `suppressed` and never sent.
+  `suppressed` and never sent. **Opened to everyone 2026-12-26 (owner decision):** the list is empty on the owner's
+  machine, so any address can sign in on the web page and get email.
 
 ## Traveller delivery rules (owner-approved 2026-12-26)
 1. A contact is saved only for a caller verified on the call (trip or booking, or a booking just made) and only after a
@@ -40,6 +41,12 @@
 4. Adding a contact to a customer who already has a verified one sends a notice (masked address) to the old ones.
 5. Delivered message bodies are not kept (`[sent]`); each message is sent at most once per dedupe key (at-least-once
    only if the courier dies mid-send).
+6. **The booking reference is emailed as soon as a trip is booked, on the web page or on a call** (owner request
+   2026-12-26), to every verified email of the trip's customer; on a call with no verified email yet, as soon as the
+   code is read back. It is not sent again at hang-up unless the trip changed. On request it can be sent again.
+7. **Web accounts** (owner request 2026-12-26): a traveller signs in on the web page with a code sent to their email (6
+   characters, 10 minutes, one use, 5 tries). That address is then a verified contact, and everything they book on the
+   page belongs to the account. Earlier phone trips join it only if the address was confirmed on a call.
 
 ## Platform money rules (owner decision 2026-12-26)
 All amounts INR; day buckets in IST (`ADMIN_TZ`); constants in `travel_core/billing.py`.

@@ -204,3 +204,28 @@ contact_offsets)` (caller turn before + agent turn after each hop, skip turns ne
 cap) → the hop writes the supplier's `partner_calls` row (with `excerpt`) in the supplier's own tx →
 `tenant_api.calls` selects `excerpt` only while `Reader.shares_excerpts` is true → tenant Calls drawer
 (`views/tenant.js excerptBlock`, escaped through `html```).
+
+## H13. "Talk to Dora" web page (built 2026-12-26, H-038)
+1. `GET /` → `traveller_web/main.py index()` → `static/index.html` + `js/app.js`. Start button → `start()` → `Speaker`,
+   (voice) `Mic.start()` → WebSocket `/talk`.
+2. `main.talk()`: `_same_origin()` → `Limits.refusal()` (kill switch, key, concurrency, hourly) → `Talk.run()`.
+3. `Talk.run()` → `ToolGateway.start_conversation(platform, "browser")` → `VoiceAgentSession.start()` → `ready`.
+4. Microphone → `mic-worklet.js` → binary frames → `session.send_audio`. Typed text or a card button → `sendText()` →
+   `{"type":"text"}` → `session.send_text` (`InjectUserMessage`).
+5. Deepgram audio → `Handlers.on_audio` → binary frames → `Speaker.play()`; barge-in → `interrupt` → `Speaker.stop()`.
+6. Tool call → `_Watched.call()` → `Conversation.call()` (H8, unchanged) → `cards.card_for()` → `card` → `showCard()`.
+7. End button, closed tab, time cap or Deepgram error → `_converse()` closes the session (a write in flight lands) →
+   `Conversation.close()` → the call shows in the console (H9).
+
+## H14. Traveller sign-in and the booking email (built 2026-12-26, H-039, H-040)
+1. Email form → `POST /api/auth/code` → `account.send_code()` (allowlist, limits) → `travellers.request_code()` → SMTP.
+2. Code form → `POST /api/auth/verify` → `travellers.verify_code()` → `_check_code()` → `_provide_customer()` → cookie
+   `tv_traveller`. First time: `POST /api/me/name` → `travellers.set_name()` → customer + verified contact.
+3. `/talk` → `account.current()` → `Talk(account, trips)` → `start_conversation(customer_ids=…)`; the prompt names the
+   traveller and lists their trips.
+4. `commit_booking` → `_commit_trip_result()` → `delivery.email_trip(booked=True)` → `traveller_messages`
+   (`booking_confirmation`) → `Courier.send_due()` in the traveller app or voice-gateway → SMTP.
+5. On a call with no verified email: `save_contact` → yes → `commit_contact` (code email) → `confirm_contact_code` →
+   `store.confirm_code(just_booked=True)` → the same confirmation.
+6. Dashboard: `/admin/api/platform/bookings` (channel, email status), `/customers` (web account), and the call and
+   customer drawers (`messages`, `account`).

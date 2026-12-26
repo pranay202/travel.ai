@@ -1,0 +1,28 @@
+[project]
+name = "traveller-web"
+version = "0.1.0"
+description = "Traveller web page of travel.voice.ai: talk or type to the travel-core voice agent from a browser, no phone needed"
+readme = "README.md"
+authors = [
+    { name = "pranay202", email = "pranaykharabe.work@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "travel-core",
+    "fastapi>=0.168.4",
+    "pydantic-settings>=2.16.4",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[project.scripts]
+traveller = "traveller_web:main"
+
+[tool.uv.sources]
+travel-core = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "traveller_web"

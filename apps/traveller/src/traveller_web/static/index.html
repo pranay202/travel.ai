@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Talk to Dora · travel.voice.ai</title>
+  <meta name="description" content="Plan, book or change a trip by talking to Dora, your travel assistant.">
+  <meta name="theme-color" content="#0B6F6B">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script type="module" src="/static/js/app.js"></script>
+</head>
+<!-- data-state: idle (start screen) → connecting → live → ended (app.js). data-auth: loading → out or in (account.js).
+     app.css shows what fits both. -->
+<body data-state="idle" data-auth="loading">
+  <svg class="defs" aria-hidden="true">
+    <symbol id="dora" viewBox="0 0 64 64">
+      <circle class="dora-bg" cx="32" cy="32" r="32"/>
+      <circle cx="32" cy="12.5" r="5.5" fill="#2B2D42"/>
+      <circle cx="32" cy="33" r="14" fill="#F4C9A3"/>
+      <path d="M18.4 30.5c1-6.8 6.6-11.6 13.6-11.6s12.6 4.8 13.6 11.6c-3-3.4-7.8-5.4-13.6-5.4s-10.6 2-13.6 5.4z" fill="#2B2D42"/>
+      <circle cx="26.8" cy="33.5" r="1.7" fill="#1D2433"/><circle cx="37.2" cy="33.5" r="1.7" fill="#1D2433"/>
+      <circle cx="24.2" cy="38" r="2" fill="#F08A7E" opacity=".55"/><circle cx="39.8" cy="38" r="2" fill="#F08A7E" opacity=".55"/>
+      <path d="M27.6 39.4c2.6 2.4 6.2 2.4 8.8 0" fill="none" stroke="#1D2433" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M16.6 34a15.4 15.4 0 0 1 30.8 0" fill="none" stroke="#1D2433" stroke-width="2.4"/>
+      <rect x="13.6" y="31" width="5.4" height="9" rx="2.4" fill="#1D2433"/>
+      <rect x="45" y="31" width="5.4" height="9" rx="2.4" fill="#1D2433"/>
+      <path d="M47.6 40c0 5.2-3.6 8.2-9.4 8.4" fill="none" stroke="#1D2433" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="37.4" cy="48.4" r="2.1" fill="#1D2433"/>
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M9 9v2a3 3 0 0 0 4.6 2.5M15 11V6a3 3 0 0 0-5.7-1.3M5 11a7 7 0 0 0 11 5.7M19 11a7 7 0 0 1-.6 2.8M12 18v3M4 3l16 18"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  </svg>
+
+  <header class="top">
+    <span class="wordmark">travel<span>.</span>voice<span>.</span>ai</span>
+    <div class="me only-in"><span id="me"></span><button class="btn btn-quiet" id="sign-out" type="button">Sign out</button></div>
+  </header>
+
+  <main>
+    <section class="start" aria-labelledby="start-title">
+      <svg class="dora-big" aria-hidden="true"><use href="#dora"/></svg>
+      <h1 id="start-title">Tell Dora where you’re going</h1>
+      <p class="lead">Dora finds flights, hotels and cars, books them as one trip, and changes or cancels a trip you already have.</p>
+
+      <div class="signin only-out">
+        <form id="email-form" novalidate>
+          <label for="email">Your email</label>
+          <div class="field-row">
+            <input id="email" type="email" autocomplete="email" maxlength="254" required>
+            <button class="btn btn-primary" type="submit">Email me a code</button>
+          </div>
+          <p class="hint">Sign in or sign up with the code. There is no password. Your booking references go to this address.</p>
+        </form>
+        <form id="code-form" novalidate hidden>
+          <p class="sent">We sent a six-character code to <strong id="code-to"></strong>. It works for 10 minutes.</p>
+          <label for="code">Code from the email</label>
+          <div class="field-row">
+            <input id="code" type="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="20" required>
+            <button class="btn btn-primary" type="submit">Sign in</button>
+          </div>
+          <button class="link" id="other-email" type="button">Use another email or get a new code</button>
+        </form>
+        <form id="name-form" novalidate hidden>
+          <p class="sent">You’re in. What should Dora call you?</p>
+          <div class="field-row names">
+            <div><label for="first">First name</label><input id="first" type="text" autocomplete="given-name" maxlength="40" required></div>
+            <div><label for="last">Last name</label><input id="last" type="text" autocomplete="family-name" maxlength="40" required></div>
+          </div>
+          <button class="btn btn-primary" type="submit">Continue</button>
+        </form>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </div>
+
+      <div class="start-actions only-in">
+        <button class="btn btn-primary" id="start-voice" type="button"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg>Start talking</button>
+        <button class="btn" id="start-text" type="button">Type instead</button>
+      </div>
+      <section class="trips only-in" id="trips" aria-labelledby="trips-title" hidden>
+        <h2 id="trips-title">Your trips</h2>
+        <ul id="trip-list"></ul>
+      </section>
+      <div class="ideas only-in">
+        <h2>Or start with one of these</h2>
+        <ul>
+          <li><button type="button" data-say="I'd like to fly from New York to Paris next week. What do you have?">Fly from New York to Paris next week</button></li>
+          <li><button type="button" data-say="Plan me a trip from Paris to Rome with a hotel for three nights.">Paris to Rome with a hotel for three nights</button></li>
+          <li><button type="button" data-say="I already have a booking and I need to change it.">Change a trip I already booked</button></li>
+        </ul>
+      </div>
+      <p class="fine">This is a demo with sample flights and prices, so nothing real is booked. A written transcript of each conversation is kept.</p>
+    </section>
+
+    <section class="chat" aria-label="Conversation with Dora">
+      <div class="status">
+        <svg class="dora-small" aria-hidden="true"><use href="#dora"/></svg>
+        <div><strong>Dora</strong><span id="status" role="status">Connecting…</span></div>
+        <button class="btn btn-quiet only-live" id="end" type="button">End conversation</button>
+      </div>
+      <p class="notice" id="notice" role="alert" hidden></p>
+      <ol class="log" id="log" aria-live="polite"></ol>
+      <div class="over" id="over" hidden>
+        <p id="over-text"></p>
+        <button class="btn btn-primary" id="again" type="button">Start a new conversation</button>
+      </div>
+    </section>
+  </main>
+
+  <form class="dock" id="dock" autocomplete="off">
+    <button class="round" id="mic" type="button" aria-pressed="false" aria-label="Turn microphone on" title="Turn microphone on"><svg class="i" aria-hidden="true"><use href="#i-mic-off"/></svg></button>
+    <label class="sr" for="text">Message to Dora</label>
+    <input id="text" type="text" maxlength="500" placeholder="Type a message" enterkeyhint="send">
+    <button class="round" id="sound" type="button" aria-pressed="true" aria-label="Mute Dora's voice" title="Mute Dora's voice"><svg class="i" aria-hidden="true"><use href="#i-sound"/></svg></button>
+    <button class="round round-send" id="send" type="submit" aria-label="Send" title="Send"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></button>
+  </form>
+</body>
+</html>

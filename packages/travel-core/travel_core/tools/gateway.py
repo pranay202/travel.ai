@@ -92,8 +92,12 @@ class ToolGateway:
         conversation_id: UUID | None = None,
         call_sid: str | None = None,
         caller_masked: str | None = None,
+        customer_ids: tuple[str, ...] = (),
     ) -> "Conversation":
         """Open a call. tenant_id must come from the dialled number or a server-side job, never the caller.
+
+        customer_ids: a traveller signed in on the web (travellers.Account), their account's own record first. Never
+        from anything said or typed: these trips open without the name check, and new bookings belong to the first.
 
         conversation_id: the id the voice-gateway signed into the Media Stream; None lets the database pick one.
         """
@@ -104,15 +108,17 @@ class ToolGateway:
             if row["agent_name"] is None:  # a supplier: no calls reach it (spec 2026-12-26, owner decision 3)
                 raise NoAgent(f"no_agent: tenant {tenant_id!r} has no agent")
             conversation_id = await conn.fetchval(
-                """INSERT INTO conversations (tenant_id, conversation_id, direction, call_sid, caller_masked)
-                   VALUES ($1, coalesce($2, gen_random_uuid()), $3, $4, $5) RETURNING conversation_id""",
+                """INSERT INTO conversations (tenant_id, conversation_id, direction, call_sid, caller_masked,
+                                              customer_id)
+                   VALUES ($1, coalesce($2, gen_random_uuid()), $3, $4, $5, $6::uuid) RETURNING conversation_id""",
                 tenant_id,
                 conversation_id,
                 direction,
                 call_sid,
                 caller_masked,
+                customer_ids[0] if customer_ids else None,
             )
-        return Conversation(self, Tenant(**row), conversation_id, on_handoff)
+        return Conversation(self, Tenant(**row), conversation_id, on_handoff, customer_ids)
 
 
 class Conversation(TripTools):
@@ -122,6 +128,7 @@ class Conversation(TripTools):
         tenant: Tenant,
         conversation_id: UUID,
         on_handoff: Callable[[Handoff], Awaitable[None]] | None,
+        customer_ids: tuple[str, ...] = (),
     ):
         self.tenant = tenant
         self.conversation_id = conversation_id
@@ -130,7 +137,8 @@ class Conversation(TripTools):
         self._backend = gateway.backend
         self._on_handoff = on_handoff
         self._verified_reference: str | None = None
-        self._customer_id: str | None = None
+        self._signed_in = customer_ids  # a web traveller's own customer records; empty on a phone call
+        self._customer_id: str | None = customer_ids[0] if customer_ids else None
         self._verification_failures = 0
         self._tool_failures = 0
         self._offered: dict[str, Flight] = {}  # flights search_flights returned on this call, by flight_id
@@ -296,7 +304,8 @@ class Conversation(TripTools):
         people = trip.travellers if trip else booking.passengers if booking else ()
         first, last = normalize_name(args.first_name), normalize_name(args.last_name)
         on_booking = {(normalize_name(p.first_name), normalize_name(p.last_name)) for p in people}
-        if not first or not last or (first, last) not in on_booking:
+        own = trip is not None and trip.customer_id in self._signed_in  # signing in already proved who they are
+        if not own and (not first or not last or (first, last) not in on_booking):
             self._verification_failures += 1
             if self._verification_failures >= MAX_VERIFICATION_FAILURES:
                 raise TravelError("verification_locked", f"Verification failed too many times. {OFFER_HUMAN}")
@@ -307,7 +316,8 @@ class Conversation(TripTools):
             )
         self._verification_failures = 0
         if trip:
-            self._verified_trip, self._verified_reference, self._customer_id = trip.reference, None, trip.customer_id
+            self._verified_trip, self._verified_reference = trip.reference, None
+            self._belongs_to(trip.customer_id)
             return {"verified": True, "trip": trip_dict(trip)}
         self._verified(booking)
         return {"verified": True, "booking": _booking(booking)}
@@ -482,6 +492,14 @@ class Conversation(TripTools):
             raise TravelError("nothing_to_save", "Ask for an email address, a Telegram phone number, or both.")
         email = contact_rules.normalize_email(args.email) if args.email else None
         phone = contact_rules.normalize_phone(args.telegram_phone) if args.telegram_phone else None
+        if not self._signed_in:
+            # Booking with an address on file links the caller to that customer (BUSINESS rule 7) without proving the
+            # address is theirs. Adding a contact there would redirect an account holder's trip emails.
+            async with self._tx() as conn:
+                if await delivery.has_account(conn, self._customer_id):
+                    raise TravelError("account_holder", "This traveller has an online account: trip emails go to its "
+                                      "email (use send_trip_email). Contacts can be changed after signing in on the "
+                                      "website. Tell the caller.")  # fmt: skip
         details: dict = {}
         if email:
             details["email_spelled"] = contact_rules.spell(email)
@@ -525,16 +543,30 @@ class Conversation(TripTools):
             raise TravelError("not_verified", "Verify the caller with find_booking first.")
         async with self._tx() as conn:
             outcome = await delivery.confirm_code(conn, self.tenant.tenant_id, self._customer_id, args.code,
-                                                  self._verified_trip)  # fmt: skip
+                                                  self._verified_trip, self._outcome == "booked")  # fmt: skip
         if outcome == "verified":
-            return {"confirmed": True, "instruction": "Tell the caller the email is confirmed: trip details are on "
-                    "their way, and transcripts of their calls from now on. If they gave a Telegram number, a "
-                    "link to connect Telegram is in their email."}  # fmt: skip
+            return {"confirmed": True, "instruction": "Tell the caller the email is confirmed: the booking reference "
+                    "and trip details are on their way, and transcripts of their calls from now on. If they gave "
+                    "a Telegram number, a link to connect Telegram is in their email."}  # fmt: skip
         if outcome == "wrong":
             raise TravelError("wrong_code", "That code does not match. Ask the caller to read it again slowly.")
         if outcome == "locked":
             raise TravelError("code_locked", "Too many wrong codes. Offer to send a new code with save_contact.")
         raise TravelError("no_code", "No code is waiting for this caller. Offer to send one with save_contact.")
+
+    async def _send_trip_email(self, args: d.NoArgs) -> dict:
+        if self._verified_trip is None:
+            raise TravelError("not_verified", "Verify the caller with find_booking first, or finish their booking.")
+        if not await self._email_trip(self._verified_trip, again=str(self.conversation_id)):
+            raise TravelError("no_confirmed_email", "No confirmed email is on file for this trip. Ask for an email "
+                              "address and use save_contact.")  # fmt: skip
+        return {"sent": True, "instruction": "Tell the caller the booking reference and trip details are on their way "
+                "to their confirmed email."}  # fmt: skip
+
+    async def _email_trip(self, reference: str, *, booked: bool = False, again: str | None = None) -> int:
+        """Queue the trip for its customer's confirmed emails. Returns how many addresses it goes to."""
+        async with self._tx() as conn:
+            return await delivery.email_trip(conn, self.tenant.tenant_id, reference, booked=booked, again=again)
 
     # --- confirmation guard ---
 
@@ -620,7 +652,8 @@ class Conversation(TripTools):
 
     async def _commit_trip_result(self, held: dict, key: str) -> tuple[dict, str, str | None]:
         trip, charged = await self._commit_trip(held, key)
-        self._verified_trip, self._verified_reference, self._customer_id = trip.reference, None, trip.customer_id
+        self._verified_trip, self._verified_reference = trip.reference, None
+        self._belongs_to(trip.customer_id)
         self._outcome = "booked"
         n = len(held["items"])
         self._summary = f"Booked trip {trip.reference}: {n} item{'s' if n != 1 else ''}"
@@ -629,8 +662,19 @@ class Conversation(TripTools):
             "trip": trip_dict(trip),
             "charged": money(charged, "INR"),
             "instruction": "Tell the caller the trip is booked and read the trip reference letter by letter, using "
-            "the phonetic alphabet for letters. Say a payment link follows.",
+            "the phonetic alphabet for letters. Say a payment link follows. ",
         }
+        try:
+            emailed = await self._email_trip(trip.reference, booked=True) > 0
+        except Exception:  # the trip is booked; an email that could not be queued must not say otherwise
+            log.exception("could not queue the confirmation of trip %s", trip.reference)
+            emailed = False
+        result["confirmation_email"] = "sent" if emailed else "no_confirmed_email"
+        result["instruction"] += (
+            "Say the booking reference was also sent to their email."
+            if emailed
+            else "Then ask which email address to send the booking reference to, and use save_contact."
+        )
         return result, trip.reference, trip.customer_id
 
     async def _retire(self, confirmation_id: str) -> None:
@@ -659,7 +703,7 @@ class Conversation(TripTools):
                 self.conversation_id,
                 self._outcome,
                 reference,
-                customer_id,
+                self._customer_id if self._signed_in else customer_id,
             )
         return result
 
@@ -670,7 +714,13 @@ class Conversation(TripTools):
 
     def _verified(self, booking: Booking) -> None:
         self._verified_reference = booking.reference
-        self._customer_id = booking.customer_id
+        self._belongs_to(booking.customer_id)
+
+    def _belongs_to(self, customer_id: str | None) -> None:
+        """Whose call this is. A signed-in traveller stays themselves, even after opening someone else's trip with its
+        reference and name; on the phone the verified trip's customer is the caller."""
+        if not self._signed_in:
+            self._customer_id = customer_id
 
     async def _flight_target(self, number: int | None) -> tuple[str | None, Booking, TripItem | None]:
         """The flight booking a flight tool acts on, and where it lives.

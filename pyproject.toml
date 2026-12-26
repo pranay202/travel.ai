@@ -2,12 +2,13 @@
 #   packages/travel-core   shared library: the one Postgres schema, tool gateway, mock airline, Deepgram session
 #   apps/voice-gateway     Twilio edge: webhooks, signed Media Streams, the audio bridge
 #   apps/console           admin console: read-only API + static UI over the same database
+#   apps/traveller         "Talk to Dora" page for travellers: browser audio or text, no Twilio
 #
 #   uv sync                                   install everything
 #   uv run pytest                             every test suite (needs Postgres `initdb` on PATH or TEST_DATABASE_URL)
 #   uv run travel-core migrate|seed|chat      database and demo tools (see packages/travel-core/README.md)
 [tool.uv.workspace]
-members = ["packages/travel-core", "apps/voice-gateway", "apps/console"]
+members = ["packages/travel-core", "apps/voice-gateway", "apps/console", "apps/traveller"]
 
 [dependency-groups]
 dev = ["pytest>=9.2.0", "pytest-asyncio>=1.5.0", "httpx>=0.29.0", "ruff>=0.9"]
@@ -17,7 +18,8 @@ asyncio_mode = "auto"
 # One event loop for the whole run: the Postgres pool fixture is session-scoped and must stay on one loop.
 asyncio_default_fixture_loop_scope = "session"
 asyncio_default_test_loop_scope = "session"
-testpaths = ["packages/travel-core/tests", "apps/voice-gateway/tests", "apps/console/tests"]
+testpaths = ["packages/travel-core/tests", "apps/voice-gateway/tests", "apps/console/tests",
+             "apps/traveller/tests"]
 # Test files share names across packages (test_settings.py etc.); importlib mode keeps them apart.
 addopts = "--import-mode=importlib"
 
@@ -30,7 +32,7 @@ extend-exclude = ["docs"]  # diagram generators are one-off scripts, not product
 select = ["E", "F", "I", "B", "UP", "ASYNC"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["travel_core", "voice_gateway", "travel_console"]
+known-first-party = ["travel_core", "voice_gateway", "travel_console", "traveller_web"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/__init__.py" = ["F401"]  # re-exports
