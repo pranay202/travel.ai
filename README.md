@@ -19,8 +19,10 @@ language model it uses and why, and how a phone call goes from a ringing phone t
 
 > **Status (2026-12-26):** the inbound phone call path with Dora, trip packages across three tenants, the tool
 > gateway and supplier hop, and the platform console (Platform and Tenant workspaces, P&L, date range, paging) are
-> built and tested (238 tests). Outbound "your flight was cancelled" calls, warm hand-off to a human and the
-> browser-call page are designed but not wired up yet. See [What is built and what is not](#what-is-built-and-what-is-not).
+> built and tested, and so is the "Talk to Dora" web page, where a traveller signs in, speaks or types to the same
+> agent without a phone, books, and sees their trips (423 tests in all). The booking reference is emailed after a web
+> or phone booking. Outbound "your flight was cancelled" calls and warm hand-off to a human are designed but
+> not wired up yet. See [What is built and what is not](#what-is-built-and-what-is-not).
 
 ---
 
@@ -218,7 +220,7 @@ flowchart TB
     audio["Caller's voice<br/>(μ-law 8 kHz)"] --> listen
     listen["👂 LISTEN · Deepgram Flux<br/>turns speech into text<br/>and spots when the caller<br/>has finished their turn"]
     listen --> think
-    think{"🧠 THINK · LLM<br/>reads: rules + persona +<br/>conversation so far +<br/>list of 13 tools"}
+    think{"🧠 THINK · LLM<br/>reads: rules + persona +<br/>conversation so far +<br/>list of 22 tools"}
     think -->|"just answer"| speak
     think -->|"needs data"| fc["FunctionCallRequest<br/>e.g. find_booking(...)"]
     fc --> ours["Our code runs the tool<br/>(tool gateway → mock airline)"]
@@ -312,7 +314,7 @@ These are unconfirmed list prices ([`calls.py`](packages/travel-core/travel_core
 
 ## 7. The agent's tools
 
-The language model can't read the database. It can only call these 13 tools. Each tool's fields are defined once as
+The language model can't read the database. It can only call these 22 tools. Each tool's fields are defined once as
 a Python (pydantic) class in [`definitions.py`](packages/travel-core/travel_core/tools/definitions.py). The same class
 produces the JSON description sent to the model *and* validates whatever the model sends back. Anything malformed is
 rejected with an explanation the model can act on.
@@ -532,17 +534,24 @@ travel.voice.ai/
 │   │       ├── stream_auth.py      HMAC token that binds a stream to its call and company
 │   │       ├── bridge.py           one call: Twilio audio ⇄ Deepgram session, barge-in, time cap
 │   │       └── config.py           kill switch, call caps, keys (from the root .env)
-│   └── console/                    admin console (FastAPI, port 8765)
-│       └── src/travel_console/
-│           ├── server.py           serves /admin/ and its static files
-│           ├── admin_api.py        read-only JSON API (/admin/api/*)
-│           └── admin_static/       the browser UI (vanilla JS, charts, views)
+│   ├── console/                    admin console (FastAPI, port 8765)
+│   │   └── src/travel_console/
+│   │       ├── server.py           serves /admin/ and its static files
+│   │       ├── admin_api.py        read-only JSON API (/admin/api/*)
+│   │       └── admin_static/       the browser UI (vanilla JS, charts, views)
+│   └── traveller/                  "Talk to Dora" web page for travellers (FastAPI, port 8020, no Twilio)
+│       └── src/traveller_web/
+│           ├── main.py             the page, /talk WebSocket, origin check, caps, email courier
+│           ├── account.py          sign-in by email code, the traveller's own trips
+│           ├── talk.py             one conversation: browser audio or text ⇄ Deepgram session
+│           ├── cards.py            tool results → the cards the page shows
+│           └── static/             the page (vanilla JS, microphone and playback)
 ├── packages/
-│   └── travel-core/                the shared core both apps use
+│   └── travel-core/                the shared core all three apps use
 │       └── travel_core/
 │           ├── voice/session.py    the Deepgram Voice Agent connection
 │           ├── voice/settings.py   prompt, rules, models, voice, greeting
-│           ├── tools/definitions.py  the 13 tools and their fields
+│           ├── tools/definitions.py  the 22 tools and their fields
 │           ├── tools/gateway.py    the rule-keeper: verification, prepare/commit, audit, call record
 │           ├── tools/text.py       spoken-reference parsing, yes-detection, redaction
 │           ├── travel/backend.py   the contract any airline system must meet
@@ -627,6 +636,16 @@ Expose port 8010 publicly (for example with `cloudflared tunnel --url http://loc
 `PUBLIC_HOST`, and set the Twilio number's Voice webhook to `https://<host>/twiml/inbound`. Phone test scripts are in
 [docs/E2E-VOICE-SCENARIOS.md](docs/E2E-VOICE-SCENARIOS.md).
 
+**Talk to Dora in a browser** (speak or type; no phone or Twilio account needed; uses Deepgram credit):
+
+```bash
+uv run traveller
+```
+
+Then visit `http://127.0.0.1:8020/` and sign in with a code sent to your email (the `SMTP_*` settings are needed; while
+`DELIVERY_ALLOWLIST` is set, only those addresses can sign in). It runs beside the phone line, not instead of it. Limits and the kill switch are
+the `WEB_*` settings in `.env.example`; details in [apps/traveller/README.md](apps/traveller/README.md).
+
 **Open the admin console:**
 
 ```bash
@@ -655,7 +674,9 @@ uv run pytest -q
 | Type-to-the-agent CLI (`travel-core chat`) | ✅ built |
 | Outbound "your flight was cancelled" call | 🟡 prompt and `cancel-flight` command exist; placing the Twilio call is not built |
 | Warm hand-off to a human | 🟡 `request_human` tool exists; the phone transfer is not wired, so on a real call the agent apologises that nobody is available |
-| Browser call page (Twilio Voice JS SDK) | 🟡 the gateway recognises browser calls; the token endpoint and page are not built |
+| "Talk to Dora" web page (`apps/traveller`): sign-in by email code, speech or text, live transcript, cards, own trips | ✅ built; sign-up, booking and cancelling by typing, and a spoken question, checked live with Deepgram |
+| Booking reference by email, from the web page or a call | ✅ built; checked live with a stand-in mail server and typed turns on the phone prompt, not yet on a real phone call |
+| Browser call through Twilio (Voice JS SDK) | 🟡 the gateway recognises browser calls; the token endpoint and page are not built (the web page above does not need them) |
 | Language switching | ⬜ planned stretch goal |
 
 Known limits: one flight per booking, one-way, all passengers move together; the yes-check understands English plus
@@ -718,7 +739,8 @@ console RBAC, tenant call excerpts and traveller delivery were written before 14
 
 **Built inside the window (from 2026-12-26 14:00 IST):** the console sign-in screen, the per-tenant sharing switches
 and the tenant call-excerpt drawer; the fix that still delivers a trip summary when a Telegram link is opened before
-hang-up; and the regression tests for the RBAC and traveller-delivery dangers. More to be added as the window runs.
+hang-up; the regression tests for the RBAC and traveller-delivery dangers; and the "Talk to Dora" web page
+(`apps/traveller`), its traveller accounts, and the booking confirmation email. More to be added as the window runs.
 
 **If either event requires that no code predate its window, this entry does not
 meet that requirement.** We would rather state it here than have a judge discover it.

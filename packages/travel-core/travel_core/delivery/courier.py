@@ -1,9 +1,10 @@
 """The sender: takes due messages from the outbox and delivers them by email (SMTP) or Telegram (Bot API).
 
 Runs as background tasks inside the voice-gateway process (voice_gateway.main lifespan) when SMTP_HOST or
-TELEGRAM_BOT_TOKEN is set, or standalone with `travel-core courier`. It never runs on the audio path: SMTP runs in a
-worker thread (asyncio.to_thread) and Telegram calls are plain async HTTP, so a slow mail server cannot stall a call
-(CONSTRAINTS #5).
+TELEGRAM_BOT_TOKEN is set, or standalone with `travel-core courier`. The traveller web app runs a second one for email
+only, so web bookings are confirmed even while the phone gateway is down (claim_due shares the outbox safely). It
+never runs on the audio path: SMTP runs in a worker thread (asyncio.to_thread) and Telegram calls are plain async
+HTTP, so a slow mail server cannot stall a call (CONSTRAINTS #5).
 
 Delivery is at-least-once: a message is leased (store.claim_due) before sending and marked sent after; if the process
 dies in between, the lease expires and it is sent again. Every send re-checks scope (store.check_scope) and the
@@ -114,10 +115,13 @@ class Allowlist:
 
 class Courier:
     def __init__(self, pool: asyncpg.Pool, tenant_id: str, email: EmailSender | None, telegram: TelegramApi | None,
-                 allowlist: Allowlist | None = None):  # fmt: skip
+                 allowlist: Allowlist | None = None, only: str | None = None):  # fmt: skip
+        """only: 'email' makes this courier leave Telegram messages for the one that polls Telegram (the Bot API
+        allows a single poller, so just one process may have it)."""
         self.pool, self.tenant_id = pool, tenant_id
         self.email, self.telegram = email, telegram
         self.allowlist = allowlist or Allowlist()
+        self._only = only
         self._offset: int | None = None
 
     # --- outbox ---
@@ -125,7 +129,7 @@ class Courier:
     async def send_due(self) -> int:
         """One pass over due messages. Returns how many were delivered."""
         async with tenant_tx(self.pool, self.tenant_id) as conn:
-            batch = await store.claim_due(conn)
+            batch = await store.claim_due(conn, channel=self._only)
         sent = 0
         for item in batch:
             message, contact = item["message"], item["contact"]
@@ -228,15 +232,19 @@ class Courier:
                 await asyncio.sleep(5)
 
 
+def smtp_from_env() -> SmtpSender | None:
+    if not (host := os.environ.get("SMTP_HOST")):
+        return None
+    sender = os.environ.get("SMTP_FROM") or os.environ.get("SMTP_USER", "")
+    if not parseaddr(sender)[1]:
+        raise ValueError("SMTP_FROM must be an address, e.g. 'Dora <dora@example.com>'")
+    return SmtpSender(host, int(os.environ.get("SMTP_PORT", "465")), os.environ.get("SMTP_USER", ""),
+                      os.environ.get("SMTP_PASS", ""), sender)  # fmt: skip
+
+
 def from_env(pool: asyncpg.Pool, tenant_id: str) -> Courier | None:
     """None when neither SMTP nor Telegram is configured (nothing to deliver with; messages stay queued)."""
-    email = None
-    if host := os.environ.get("SMTP_HOST"):
-        sender = os.environ.get("SMTP_FROM") or os.environ.get("SMTP_USER", "")
-        if not parseaddr(sender)[1]:
-            raise ValueError("SMTP_FROM must be an address, e.g. 'Dora <dora@example.com>'")
-        email = SmtpSender(host, int(os.environ.get("SMTP_PORT", "465")), os.environ.get("SMTP_USER", ""),
-                           os.environ.get("SMTP_PASS", ""), sender)  # fmt: skip
+    email = smtp_from_env()
     telegram = TelegramApi(token) if (token := os.environ.get("TELEGRAM_BOT_TOKEN")) else None
     if email is None and telegram is None:
         return None

@@ -3,7 +3,7 @@
 // only). All on list.js: date range, filters and page in the URL. Data: /admin/api/platform/bookings | /customers,
 // /admin/api/tenant/<id>/reservations | /flights.
 import {
-  WS, html, icon, n0, money, moneyShort, dayTime, weekday, time, ago, person, maskPhone, supplier, rangeText,
+  WS, html, icon, n0, money, moneyShort, dayTime, weekday, time, ago, person, maskPhone, supplier, rangeText, deliveryBadge,
 } from '../util.js';
 import { listPage } from '../list.js';
 
@@ -29,38 +29,45 @@ export const bookings = {
   sub: () => `Every trip the platform sold, ${rangeText()}`,
   render: (el, ctx) => listPage(el, ctx, {
     endpoint: '/platform/bookings', noun: 'trips', search: 'Trip ref or customer name',
-    filters: [{ key: 'status', label: 'Status', options: [['', 'All'], ['confirmed', 'Confirmed'], ['partly_cancelled', 'Partly cancelled'], ['cancelled', 'Cancelled']] }],
+    filters: [
+      { key: 'channel', label: 'Booked', options: [['', 'Anywhere'], ['web', 'On the web page'], ['phone', 'By phone'], ['none', 'Without a call']] },
+      { key: 'status', label: 'Status', options: [['', 'All'], ['confirmed', 'Confirmed'], ['partly_cancelled', 'Partly cancelled'], ['cancelled', 'Cancelled']] },
+    ],
     summary: (d) => html`<dl class="stat-row"><div><dt>Trips</dt><dd>${n0(d.summary.n)}</dd></div>
       <div><dt>Live</dt><dd>${n0(d.summary.live)}</dd></div><div><dt>Cancelled</dt><dd>${n0(d.summary.cancelled)}</dd></div>
       <div><dt>Value of live trips</dt><dd>${moneyShort(d.summary.value)}</dd></div></dl>`,
-    columns: [['Trip'], ['Customer'], ['Items, by tenant'], ['Value', 'num'], ['Status'], ['Channel'], ['Booked']],
+    columns: [['Trip'], ['Customer'], ['Items, by tenant'], ['Value', 'num'], ['Status'], ['Channel'], ['Reference email'], ['Booked']],
     row: (b) => html`<tr>
       <td class="mono">${b.reference}</td>
       <td>${b.customer_id ? html`<a href="#/p/customers/${b.customer_id}">${b.customer_name}</a>` : '–'}</td>
       <td class="wrap">${(b.items || []).map(itemLine)}</td>
       <td class="num">${money(b.value)}</td><td>${status(b.status)}</td>
-      <td>${b.call_id ? html`<a class="badge brand" href="#/p/calls/${b.call_id}">${icon('wave')}${WS.agent} call</a>` : html`<span class="badge">Web</span>`}</td>
+      <td>${b.call_id ? html`<a class="badge brand" href="#/p/calls/${b.call_id}">${icon(b.channel === 'browser' ? 'globe' : 'phone')}${b.channel === 'browser' ? 'Web page' : 'Phone'}</a>` : html`<span class="badge">No call</span>`}</td>
+      <td>${b.email_status ? deliveryBadge(b.email_status, b.email_error) : html`<span class="muted">None</span>`}</td>
       <td class="nowrap muted">${dayTime(b.created_at)}</td></tr>`,
     empty: ['No trips match', 'Try a wider date range or clear a filter.', 'ticket'],
     csv: { file: 'trips.csv', cols: [['reference', (r) => r.reference], ['customer', (r) => r.customer_name],
       ['items', (r) => (r.items || []).map((i) => `${i.supplier}:${i.confirmation}`).join(' ')], ['value_inr', (r) => r.value],
-      ['status', (r) => r.status], ['created_at', (r) => r.created_at]].map(([label, get]) => ({ label, get })) },
+      ['status', (r) => r.status], ['channel', (r) => (r.call_id ? (r.channel === 'browser' ? 'web' : 'phone') : '')],
+      ['email_status', (r) => r.email_status], ['created_at', (r) => r.created_at]].map(([label, get]) => ({ label, get })) },
   }),
 };
 
 export const customers = {
   title: 'Customers',
-  sub: () => `Platform customers with a call or a trip, ${rangeText()}`,
+  sub: () => `Platform customers with a call, a trip or a web sign-in, ${rangeText()}`,
   render: (el, ctx) => listPage(el, ctx, {
     endpoint: '/platform/customers', noun: 'customers', search: 'Name, email or phone',
-    columns: [['Customer'], ['Email'], ['Trips', 'num'], ['Lifetime value', 'num'], ['Calls', 'num'], ['Last call']],
+    filters: [{ key: 'account', label: 'Web account', options: [['', 'Any'], ['yes', 'Signed up'], ['no', 'No account']] }],
+    columns: [['Customer'], ['Email'], ['Web account'], ['Trips', 'num'], ['Lifetime value', 'num'], ['Calls', 'num'], ['Last call']],
     row: (c) => html`<tr class="clickable" tabindex="0" data-id="${c.id}">
       <td>${person(`${c.first_name} ${c.last_name}`, maskPhone(c.phone))}</td><td class="muted">${c.email || '–'}</td>
+      <td class="nowrap">${c.signed_up_at ? html`<span class="badge good">Signed up</span><span class="sub">last in ${ago(c.last_login_at)}</span>` : html`<span class="muted">–</span>`}</td>
       <td class="num">${n0(c.trips)}</td><td class="num">${money(c.lifetime_value)}</td><td class="num">${n0(c.calls)}</td>
       <td class="nowrap muted">${c.last_call ? ago(c.last_call) : 'Never'}</td></tr>`,
     open: (id) => ctx.openCustomer(id),
     empty: ['No customers match', 'Try a wider date range or another name.', 'users'],
-    csv: { file: 'customers.csv', cols: ['first_name', 'last_name', 'email', 'trips', 'lifetime_value', 'calls', 'last_call']
+    csv: { file: 'customers.csv', cols: ['first_name', 'last_name', 'email', 'signed_up_at', 'last_login_at', 'trips', 'lifetime_value', 'calls', 'last_call']
       .map((k) => ({ label: k, get: (r) => r[k] })) },
   }),
 };

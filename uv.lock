@@ -6,6 +6,7 @@ requires-python = ">=3.12"
 members = [
     "travel-console",
     "travel-core",
+    "traveller-web",
     "voice-gateway",
 ]
 
@@ -1339,6 +1340,25 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.10" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "websockets", specifier = ">=15" },
+]
+
+[[package]]
+name = "traveller-web"
+version = "0.1.0"
+source = { editable = "apps/traveller" }
+dependencies = [
+    { name = "fastapi" },
+    { name = "pydantic-settings" },
+    { name = "travel-core" },
+    { name = "uvicorn", extra = ["standard"] },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "fastapi", specifier = ">=0.168.4" },
+    { name = "pydantic-settings", specifier = ">=2.16.4" },
+    { name = "travel-core", editable = "packages/travel-core" },
+    { name = "uvicorn", extras = ["standard"], specifier = ">=0.58.0" },
 ]
 
 [[package]]

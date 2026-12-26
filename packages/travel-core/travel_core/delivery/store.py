@@ -4,6 +4,8 @@ platform's own tenant transaction (db.tenant_tx), so RLS keeps each one to the p
 Who calls what:
   gateway commit_contact        -> save()            pending contacts + a code email (+ a notice to old contacts)
   gateway confirm_contact_code  -> confirm_code()    email verified -> trip summary + Telegram link emails
+  gateway commit_booking        -> email_trip()      booking confirmation, to the customer's verified emails at once
+  gateway send_trip_email       -> email_trip()      the caller asked for it (also the web page's "Email me this")
   gateway Conversation.close()  -> after_call()      this call's transcript (+ trip summary after a write)
   courier (Telegram /start)     -> link_chat()       Telegram contact verified with its chat id
   courier (Telegram /stop)      -> revoke_chat()
@@ -89,8 +91,9 @@ async def save(conn: asyncpg.Connection, tenant_id: str, customer_id: str, conve
 
 
 async def confirm_code(conn: asyncpg.Connection, tenant_id: str, customer_id: str, spoken: str,
-                       trip_reference: str | None) -> str:  # fmt: skip
-    """'verified', 'wrong', 'locked' (too many tries), or 'none' (no live code for this customer).
+                       trip_reference: str | None, just_booked: bool = False) -> str:  # fmt: skip
+    """'verified', 'wrong', 'locked' (too many tries), or 'none' (no live code for this customer). just_booked: the
+    trip was booked on this call, so what follows is its booking confirmation rather than a trip summary.
 
     A wrong code counts a try on every live code of this customer, so a guesser cannot spread guesses across
     several pending addresses."""
@@ -119,7 +122,7 @@ async def confirm_code(conn: asyncpg.Connection, tenant_id: str, customer_id: st
     )
     if trip_reference:
         await enqueue_trip_summary(conn, tenant_id, match["contact_id"], customer_id, trip_reference,
-                                   f"trip:verified:{match['contact_id']}")  # fmt: skip
+                                   booked=just_booked)  # fmt: skip
     await issue_telegram_links(conn, tenant_id, customer_id)
     return "verified"
 
@@ -158,7 +161,7 @@ async def after_call(conn: asyncpg.Connection, tenant_id: str, conversation_id) 
     """At hang-up: this call's transcript to every contact of the caller's customer that was verified before the
     call ended, and the trip summary too when the call booked, changed or cancelled. Returns messages queued."""
     call = await conn.fetchrow(
-        """SELECT conversation_id, customer_id, booking_reference, outcome, started_at, ended_at, summary
+        """SELECT conversation_id, direction, customer_id, booking_reference, outcome, started_at, ended_at, summary
            FROM conversations WHERE conversation_id = $1""",
         conversation_id,
     )
@@ -169,40 +172,74 @@ async def after_call(conn: asyncpg.Connection, tenant_id: str, conversation_id) 
            WHERE customer_id = $1 AND status = 'verified' AND verified_at <= $2""",
         call["customer_id"], call["ended_at"],
     )  # fmt: skip
-    if not verified:
-        return 0
-    turns = await conn.fetch(
-        "SELECT role, text FROM call_turns WHERE conversation_id = $1 ORDER BY seq", conversation_id
-    )
     queued = 0
-    for v in verified:
-        queued += await enqueue(conn, tenant_id, v["contact_id"], call["customer_id"], "call_transcript",
-                                f"transcript:{conversation_id}:{v['contact_id']}", "Your call with Dora",
-                                _transcript_body(call, turns))  # fmt: skip
-        if call["outcome"] in WRITE_OUTCOMES and call["booking_reference"]:
-            queued += await enqueue_trip_summary(conn, tenant_id, v["contact_id"], call["customer_id"],
-                                                 call["booking_reference"],
-                                                 f"trip:{conversation_id}:{v['contact_id']}")  # fmt: skip
+    if verified and call["direction"] != "browser":  # on the web page they read the transcript as it happened
+        turns = await conn.fetch(
+            "SELECT role, text FROM call_turns WHERE conversation_id = $1 ORDER BY seq", conversation_id
+        )
+        for v in verified:
+            queued += await enqueue(conn, tenant_id, v["contact_id"], call["customer_id"], "call_transcript",
+                                    f"transcript:{conversation_id}:{v['contact_id']}", "Your call with Dora",
+                                    _transcript_body(call, turns))  # fmt: skip
+    if call["outcome"] in WRITE_OUTCOMES and call["booking_reference"]:
+        # To the trip's own customer, who on the web may not be the person who made the change (they can open a trip
+        # with its reference and a traveller's name, as on the phone).
+        for v in await conn.fetch(
+            """SELECT t.contact_id, t.customer_id FROM traveller_contacts t JOIN travel_trips p USING (customer_id)
+               WHERE p.reference = $1 AND t.status = 'verified' AND t.verified_at <= $2""",
+            call["booking_reference"], call["ended_at"],
+        ):  # fmt: skip
+            queued += await enqueue_trip_summary(conn, tenant_id, v["contact_id"], v["customer_id"],
+                                                 call["booking_reference"])  # fmt: skip
     return queued
 
 
+async def email_trip(conn: asyncpg.Connection, tenant_id: str, reference: str, *, booked: bool = False,
+                     again: str | None = None) -> int:  # fmt: skip
+    """Email a trip to every verified email of the customer it belongs to, now. Returns how many addresses that is
+    (0 = none is verified), whether or not the same email was queued before.
+
+    again: a key for an explicit request, which may repeat an email already sent, once per key."""
+    trip = await _load(conn, reference)
+    if trip is None:
+        return 0
+    contacts = await conn.fetch(
+        """SELECT contact_id FROM traveller_contacts
+           WHERE customer_id = $1::uuid AND channel = 'email' AND status = 'verified'""",
+        trip.customer_id,
+    )
+    for r in contacts:
+        key = f"trip:again:{again}:{reference}:v{trip.version}:{r['contact_id']}" if again else None
+        await enqueue_trip_summary(conn, tenant_id, r["contact_id"], trip.customer_id, reference, key, booked=booked)
+    return len(contacts)
+
+
 async def enqueue_trip_summary(conn: asyncpg.Connection, tenant_id: str, contact_id, customer_id, reference: str,
-                               dedupe_key: str) -> int:  # fmt: skip
+                               dedupe_key: str | None = None, *, booked: bool = False) -> int:  # fmt: skip
+    """By default each version of a trip goes to a contact once, so the confirmation sent when it was booked is not
+    followed by the same details at hang-up."""
     trip = await _load(conn, reference)
     # Only the customer's own trip: a stale reference or another customer's trip is never summarised to them.
     if trip is None or str(trip.customer_id) != str(customer_id):
         return 0
-    return await enqueue(conn, tenant_id, contact_id, customer_id, "trip_summary", dedupe_key,
-                         f"Your trip {trip.reference}", _trip_body(trip))  # fmt: skip
+    kind, subject = ("booking_confirmation", "Booking confirmed") if booked else ("trip_summary", "Your trip")
+    return await enqueue(conn, tenant_id, contact_id, customer_id, kind,
+                         dedupe_key or f"trip:{reference}:v{trip.version}:{contact_id}",
+                         f"{subject} {trip.reference}", _trip_body(trip, booked), reference)  # fmt: skip
+
+
+async def has_account(conn: asyncpg.Connection, customer_id: str) -> bool:
+    return bool(await conn.fetchval("SELECT 1 FROM traveller_accounts WHERE customer_id = $1", customer_id))
 
 
 async def enqueue(conn: asyncpg.Connection, tenant_id: str, contact_id, customer_id, kind: str, dedupe_key: str,
-                  subject: str, body: str) -> int:  # fmt: skip
+                  subject: str, body: str, reference: str | None = None) -> int:  # fmt: skip
     """1 if queued, 0 if a message with this dedupe key exists already (a retried close, a repeated tool call)."""
     status = await conn.execute(
-        """INSERT INTO traveller_messages (tenant_id, contact_id, customer_id, kind, dedupe_key, subject, body)
-           VALUES ($1, $2, $3, $4, $5, $6, $7) ON CONFLICT (tenant_id, dedupe_key) DO NOTHING""",
-        tenant_id, contact_id, customer_id, kind, dedupe_key[:200], subject[:200], body,
+        """INSERT INTO traveller_messages (tenant_id, contact_id, customer_id, kind, dedupe_key, subject, body,
+               reference)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8) ON CONFLICT (tenant_id, dedupe_key) DO NOTHING""",
+        tenant_id, contact_id, customer_id, kind, dedupe_key[:200], subject[:200], body, reference,
     )  # fmt: skip
     return int(status.split()[-1])
 
@@ -244,17 +281,19 @@ async def trip_of_conversation(conn: asyncpg.Connection, conversation_id) -> str
 # --- courier side ---
 
 
-async def claim_due(conn: asyncpg.Connection, limit: int = 10) -> list[dict]:
+async def claim_due(conn: asyncpg.Connection, limit: int = 10, channel: str | None = None) -> list[dict]:
     """Lease due messages (attempts + 1, retry after LEASE) and return them with their contact. SKIP LOCKED lets two
-    couriers run without sending the same message twice in parallel."""
+    couriers run without sending the same message twice in parallel. channel: only messages for that kind of contact,
+    leaving the others to a courier that can send them."""
     rows = await conn.fetch(
         """UPDATE traveller_messages m SET attempts = m.attempts + 1, next_attempt_at = now() + $2::interval
            WHERE (m.tenant_id, m.message_id) IN (
                SELECT tenant_id, message_id FROM traveller_messages
                WHERE status = 'queued' AND next_attempt_at <= now()
+                 AND ($3::text IS NULL OR contact_id IN (SELECT contact_id FROM traveller_contacts WHERE channel = $3))
                ORDER BY created_at LIMIT $1 FOR UPDATE SKIP LOCKED)
            RETURNING m.*""",
-        limit, LEASE,
+        limit, LEASE, channel,
     )  # fmt: skip
     out = []
     for m in rows:
@@ -376,8 +415,11 @@ def _link_body(url: str) -> str:
     )
 
 
-def _trip_body(trip) -> str:
-    lines = [f"Trip {trip.reference} · {trip.status.replace('_', ' ')}",
+def _trip_body(trip, booked: bool = False) -> str:
+    lines = ["You're booked.", ""] if booked else []
+    lines += [f"Booking reference: {trip.reference}",
+              "Keep it: on the phone, Dora asks for it and a traveller's full name.", ""]  # fmt: skip
+    lines += [f"Trip {trip.reference} · {trip.status.replace('_', ' ')}",
              "Travellers: " + ", ".join(f"{t.first_name} {t.last_name}" for t in trip.travellers), ""]  # fmt: skip
     total = 0
     for i in trip.items:

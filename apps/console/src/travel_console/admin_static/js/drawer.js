@@ -5,7 +5,7 @@
 // /admin/api/platform/customers/<id>.
 import {
   WS, api, html, raw, icon, n0, dur, ms, money, full, dayTime, clock, INTENT_LABEL, outcomeBadge,
-  directionCell, initials, personColor, maskPhone, emptyState, supplier, $,
+  directionCell, deliveryBadge, deliveryWhy, initials, personColor, maskPhone, emptyState, supplier, $,
 } from './util.js';
 
 const wrap = () => $('#drawer-wrap');
@@ -104,6 +104,18 @@ function tripCard(t) {
       <td class="num">${money(i.amount)}</td><td>${statusBadge(i.status)}</td></tr>`)}</tbody></table></div>`;
 }
 
+const MESSAGE = { booking_confirmation: 'Booking confirmation', trip_summary: 'Trip details', call_transcript: 'Call transcript',
+  verify_code: 'Confirmation code', telegram_link: 'Telegram link', contact_added: 'New contact notice' };
+
+/** What was sent to the traveller, where to, and whether it arrived. */
+function messagesTable(messages) {
+  return html`<div class="table-wrap"><table><thead><tr><th>Message</th><th>To</th><th>Status</th><th>When</th></tr></thead><tbody>
+    ${messages.map((m) => html`<tr><td>${MESSAGE[m.kind] || m.kind}${m.reference ? html`<span class="sub mono">${m.reference}</span>` : ''}</td>
+      <td>${m.channel === 'telegram' ? maskPhone(m.address) : m.address}<span class="sub">${m.channel === 'telegram' ? 'Telegram' : 'Email'}</span></td>
+      <td>${deliveryBadge(m.status, m.last_error)}${m.last_error && m.status !== 'sent' ? html`<span class="sub">${deliveryWhy(m.last_error)}</span>` : ''}</td>
+      <td class="nowrap muted">${dayTime(m.sent_at || m.created_at)}</td></tr>`)}</tbody></table></div>`;
+}
+
 export async function openCall(id, { fromRoute = false } = {}) {
   const key = `call:${id}`;
   if (openKey === key) return;
@@ -143,6 +155,7 @@ export async function openCall(id, { fromRoute = false } = {}) {
         </dl>
         ${d.tenants.length ? html`<section><h3>Tenants on this call</h3>${tenantsPanel(d.tenants)}</section>` : ''}
         ${d.trip ? html`<section><h3>Trip on this call</h3>${tripCard(d.trip)}</section>` : ''}
+        ${d.messages.length ? html`<section><h3>Sent to the traveller about this trip</h3>${messagesTable(d.messages)}</section>` : ''}
         ${d.customer ? html`<section><h3>Customer</h3>${customerPanel(d.customer)}</section>` : ''}
         <section><h3>Transcript and tools</h3>${d.turns.length ? timeline(d.turns, d.tools) : emptyState('No transcript', 'This call has no recorded turns.', 'wave')}</section>
         <section><h3>Identifiers</h3><dl class="kv">
@@ -176,6 +189,9 @@ export async function openCustomer(id, { fromRoute = false } = {}) {
           <div><dt>Trips</dt><dd>${n0(d.trips.length)}</dd></div>
           <div><dt>Calls</dt><dd>${n0(cu.calls)}</dd></div>
         </dl>
+        <section><h3>Web account</h3>${cu.account ? html`<dl class="kv"><dt>Signs in as</dt><dd>${cu.account.email}</dd>
+          <dt>Signed up</dt><dd>${dayTime(cu.account.created_at)}</dd><dt>Last sign-in</dt><dd>${dayTime(cu.account.last_login_at)}</dd></dl>`
+          : html`<p class="muted">This customer has not signed up on the web page.</p>`}</section>
         <section class="card"><div class="card-h"><h2>Trips</h2></div><div class="card-b flush">
           ${d.trips.length ? html`<div class="table-wrap"><table><thead><tr><th>Trip</th><th class="num">Items</th><th class="num">Value</th><th>Status</th><th>Booked</th></tr></thead><tbody>
           ${d.trips.map((t) => html`<tr><td class="mono">${t.reference}${t.via_agent ? html`<span class="sub">via ${WS.agent}</span>` : ''}</td>
@@ -183,6 +199,7 @@ export async function openCustomer(id, { fromRoute = false } = {}) {
             <td>${t.status === 'confirmed' ? html`<span class="badge good">Confirmed</span>` : t.status === 'cancelled' ? html`<span class="badge bad">Cancelled</span>` : html`<span class="badge warn">Partly cancelled</span>`}</td>
             <td class="nowrap muted">${dayTime(t.created_at)}</td></tr>`)}
           </tbody></table></div>` : emptyState('No trips', 'This customer has not booked yet.', 'ticket')}</div></section>
+        ${d.messages.length ? html`<section class="card"><div class="card-h"><h2>Emails and messages</h2></div><div class="card-b flush">${messagesTable(d.messages)}</div></section>` : ''}
         <section class="card"><div class="card-h"><h2>Call history</h2></div>
           <ul class="list card-b flush">${d.calls.length ? d.calls.map((c) => html`<li><a class="item" href="#/p/calls/${c.id}">
             <span class="grow"><span class="t1">${c.summary || INTENT_LABEL[c.intent]}</span><span class="t2">${dayTime(c.started_at)} · ${dur(c.duration_s)}</span></span>
