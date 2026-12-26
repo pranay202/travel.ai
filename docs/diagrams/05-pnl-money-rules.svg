@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1010" width="1680" height="1010" role="img" aria-labelledby="t-05-pnl-money-rules d-05-pnl-money-rules">
+<title id="t-05-pnl-money-rules">Platform and tenant P&amp;L — how each number is computed</title>
+<desc id="d-05-pnl-money-rules">Owner-approved rules (BUSINESS.md, 2026-12-26). All amounts in ₹ INR; days bucketed in ADMIN_TZ; computed on read.</desc>
+<defs><marker id="ah1E293B" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#1E293B"/></marker></defs>
+<rect width="1680" height="1010" fill="#FFFFFF"/>
+<text x="40.0" y="56.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="28" font-weight="700" fill="#0F172A" text-anchor="start">Platform and tenant P&amp;L — how each number is computed</text>
+<text x="40.0" y="86.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="16" fill="#334155" text-anchor="start">Owner-approved rules (BUSINESS.md, 2026-12-26). All amounts in ₹ INR; days bucketed in ADMIN_TZ; computed on read.</text>
+<rect x="40" y="150" width="380" height="690" rx="12" fill="#DCFCE7" fill-opacity="0.35" stroke="#15803D" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="56.0" y="176.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Inputs — rows read</text>
+<rect x="480" y="150" width="500" height="570" rx="12" fill="#EDE9FE" fill-opacity="0.35" stroke="#6D28D9" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="496.0" y="176.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Rules — billing.py constants</text>
+<rect x="1060" y="150" width="560" height="340" rx="12" fill="#E0F2FE" fill-opacity="0.35" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="1076.0" y="176.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Platform P&amp;L</text>
+<rect x="1060" y="530" width="560" height="290" rx="12" fill="#FEF3C7" fill-opacity="0.35" stroke="#B45309" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="1076.0" y="556.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Tenant P&amp;L — each supplier tenant</text>
+<path d="M400.0,235.0 L500.0,235.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M400.0,350.0 L500.0,350.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M400.0,467.0 L500.0,467.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M400.0,581.0 L500.0,581.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M400.0,666.0 L500.0,666.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M960.0,235.0 L1080.0,235.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M960.0,380.0 L1080.0,380.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M960.0,470.0 L1010.0,470.0 L1010.0,600.0 L1080.0,600.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M960.0,640.0 L1080.0,640.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M400.0,790.0 L1040.0,790.0 L1040.0,722.0 L1080.0,722.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M1600.0,618.0 L1640.0,618.0 L1640.0,290.0 L1600.0,290.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M1340.0,820.0 L1340.0,860.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<rect x="40" y="110" width="30" height="20" rx="4" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+<text x="80.0" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">Rows read</text>
+<rect x="182.38" y="110" width="30" height="20" rx="4" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+<text x="222.4" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">Rule in billing.py</text>
+<rect x="390.98" y="110" width="30" height="20" rx="4" fill="#E0F2FE" stroke="#0369A1" stroke-width="2"/>
+<text x="431.0" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">P&amp;L shown in the console</text>
+<rect x="648.86" y="110" width="30" height="20" rx="4" fill="#FFFFFF" stroke="#C2410C" stroke-width="2.5"/>
+<text x="688.9" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">New in the Dora build</text>
+<rect x="60" y="190" width="340" height="84" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+<text x="230.0" y="214.4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">travel_trips</text>
+<text x="230.0" y="238.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">platform rows · service_fee,</text>
+<text x="230.0" y="258.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">service_fee_refunded</text>
+<rect x="60" y="305" width="340" height="84" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+<text x="230.0" y="339.4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">conversations.cost_usd</text>
+<text x="230.0" y="363.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">platform rows · recorded in USD</text>
+<rect x="60" y="425" width="340" height="84" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+<text x="230.0" y="459.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">tenants + calendar</text>
+<text x="230.0" y="483.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">kind = supplier · days in month</text>
+<rect x="60" y="545" width="340" height="72" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+<text x="230.0" y="573.4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">conversations.duration</text>
+<text x="230.0" y="597.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">seconds per call</text>
+<rect x="60" y="630" width="340" height="72" rx="8" fill="#DCFCE7" stroke="#C2410C" stroke-width="2.5"/>
+<text x="230.0" y="658.4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">partner_calls.billable</text>
+<text x="230.0" y="682.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">a write succeeded there</text>
+<rect x="346" y="619" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="369.0" y="635.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<rect x="60" y="725" width="340" height="100" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+<text x="230.0" y="747.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">supplier reservations</text>
+<text x="230.0" y="771.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">bookings (fare × passengers),</text>
+<text x="230.0" y="791.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">hotel stays, car rentals;</text>
+<text x="230.0" y="811.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">not void, net of refunds</text>
+<rect x="500" y="190" width="460" height="90" rx="8" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+<text x="730.0" y="217.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Service fee</text>
+<text x="730.0" y="241.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">₹999 per traveller on new trips</text>
+<text x="730.0" y="261.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">not counted when refunded</text>
+<rect x="500" y="305" width="460" height="90" rx="8" fill="#EDE9FE" stroke="#C2410C" stroke-width="2.5"/>
+<text x="730.0" y="332.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Voice cost</text>
+<text x="730.0" y="356.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">cost_usd × ₹85 (USD_INR = 85)</text>
+<text x="730.0" y="376.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">the platform carries every call</text>
+<rect x="906" y="294" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="929.0" y="310.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<rect x="500" y="425" width="460" height="90" rx="8" fill="#EDE9FE" stroke="#C2410C" stroke-width="2.5"/>
+<text x="730.0" y="452.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Plan fee</text>
+<text x="730.0" y="476.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">₹999 per supplier per month</text>
+<text x="730.0" y="496.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">accrued daily: 999 ÷ days in month</text>
+<rect x="906" y="414" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="929.0" y="430.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<rect x="500" y="545" width="460" height="160" rx="8" fill="#EDE9FE" stroke="#C2410C" stroke-width="2.5"/>
+<text x="730.0" y="587.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Per-minute charge</text>
+<text x="730.0" y="611.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">seconds ÷ 60 × ₹12, prorated by the second</text>
+<text x="730.0" y="631.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">only if the call made ≥ 1 successful</text>
+<text x="730.0" y="651.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">book / change / cancel at a supplier;</text>
+<text x="730.0" y="671.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">split evenly across those suppliers</text>
+<rect x="906" y="534" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="929.0" y="550.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<rect x="418.1" y="556.0" width="63.9" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="450.0" y="572.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">seconds</text>
+<rect x="431.9" y="641.0" width="36.2" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="450.0" y="657.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">who</text>
+<rect x="1080" y="190" width="520" height="150" rx="8" fill="#E0F2FE" stroke="#0369A1" stroke-width="2"/>
+<text x="1096.0" y="237.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">Income</text>
+<text x="1096.0" y="261.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">service fees</text>
+<text x="1096.0" y="281.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">+ plan fees (paid by tenants)</text>
+<text x="1096.0" y="301.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">+ per-minute charges (paid by tenants)</text>
+<rect x="1080" y="355" width="520" height="70" rx="8" fill="#E0F2FE" stroke="#0369A1" stroke-width="2"/>
+<text x="1096.0" y="382.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">Cost</text>
+<text x="1096.0" y="406.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">voice cost of every call</text>
+<text x="1096.0" y="465.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">profit = income − cost · margin = profit ÷ income</text>
+<rect x="1080" y="570" width="520" height="96" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+<text x="1096.0" y="600.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">Cost</text>
+<text x="1096.0" y="624.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">its plan fee</text>
+<text x="1096.0" y="644.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">+ its share of per-minute charges</text>
+<rect x="1080" y="680" width="520" height="84" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+<text x="1096.0" y="704.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">Income</text>
+<text x="1096.0" y="728.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">its reservations created in the period,</text>
+<text x="1096.0" y="748.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">net of refunds</text>
+<text x="1096.0" y="800.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">profit = income − cost</text>
+<rect x="1060" y="860" width="560" height="80" rx="8" fill="#E0F2FE" stroke="#C2410C" stroke-width="2.5"/>
+<text x="1340.0" y="892.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Average tenant P&amp;L</text>
+<text x="1340.0" y="916.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">per day: mean over supplier tenants of income, cost, profit</text>
+<rect x="1566" y="849" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="1589.0" y="865.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<rect x="1476.5" y="505.0" width="167.1" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="1560.0" y="521.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">paid to the platform</text>
+<text x="40.0" y="880.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">Calls that book nothing are charged to no one;</text>
+<text x="40.0" y="904.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">the platform carries their voice cost.</text>
+<text x="40.0" y="936.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">Money collected on a trip for suppliers passes</text>
+<text x="40.0" y="960.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">through and is not platform income.</text>
+<text x="40.0" y="992.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#334155" text-anchor="start">Source plan: docs/specs/2026-12-26-dora-platform-console-design.md · updated 2026-12-26</text>
+</svg>
