@@ -33,7 +33,7 @@ async def test_seed_builds_four_tenants_with_trip_inventory(backend, pool):
         async with tenant_tx(pool, tid) as conn:
             counts[tid] = await conn.fetchval(f"SELECT count(*) FROM {table}")
     assert counts["skyline"] >= 9 * 60  # daily schedule + the past flights the departed scenario needs
-    assert (counts["lumen"], counts["roadway"], counts["platform"]) == (6, 6, 15)
+    assert (counts["lumen"], counts["roadway"], counts["platform"]) == (10, 11, 15)  # + Bangkok, Delhi, Nagpur
 
 
 async def test_platform_owns_the_real_number(backend, pool):
@@ -228,3 +228,42 @@ async def test_scenario_full_trip_new_york_paris_rome(call):
     agree(call)
     done = await use(call, "commit_booking", confirmation_id=held["confirmation_id"])
     assert done["done"] and len(done["trip"]["reference"]) == 6 and done["charged"] == "721,558 INR"
+
+
+async def test_scenario_new_traveller_books_nagpur_to_bangkok_via_delhi(call):
+    """A first-time caller with no history buys a whole trip: four legs through Delhi, a Bangkok hotel and car.
+
+    Nagpur has no direct Bangkok service, so each direction is a feeder plus a long leg; the connection in Delhi is
+    over two hours each way, which is what makes these four legs sellable as one trip.
+    """
+    out, back = (str(TODAY + timedelta(n)) for n in (21, 25))
+
+    async def leg(origin, destination, on, number):
+        offered = (await use(call, "search_flights", origin=origin, destination=destination, departure_date=on,
+                             passengers=1))["flights"]  # fmt: skip
+        return next(f for f in offered if f["flight_number"] == number)
+
+    legs = [await leg("Nagpur", "Delhi", out, "SK401"), await leg("Delhi", "Bangkok", out, "SK411"),
+            await leg("Bangkok", "Delhi", back, "SK412"), await leg("Delhi", "Nagpur", back, "SK402")]  # fmt: skip
+    hotels = (await use(call, "search_hotels", city="Bangkok", check_in=out, nights=4, guests=1))["hotels"]
+    cars = (await use(call, "search_cars", city="Bangkok", pickup_date=out, return_date=back))["cars"]
+    assert [h["name"] for h in hotels] == ["Lumen Silom", "Lumen Sukhumvit", "Lumen Riverside"]  # cheapest stars first
+    assert cars[0]["category"] == "Economy"
+    held = await use(
+        call, "prepare_trip",
+        flights=[{"flight_id": f["flight_id"], "fare_class": "Standard"} for f in legs],
+        hotels=[{"offer_id": hotels[1]["offer_id"], "rate_plan": "Flexible"}],
+        cars=[{"offer_id": cars[0]["offer_id"], "rate_plan": "Flexible"}],
+        travellers=[{"first_name": "Aarav", "last_name": "Deshmukh"}],
+    )  # fmt: skip
+    assert (len(held["items"]), held["service_fee"], held["total_to_pay"]) == (6, "999 INR", "94,999 INR")
+    agree(call)
+    done = await use(call, "commit_booking", confirmation_id=held["confirmation_id"])
+    assert done["done"] and len(done["trip"]["reference"]) == 6 and done["charged"] == "94,999 INR"
+
+
+async def test_nagpur_airport_car_can_be_added_at_home(call):
+    """The cab to Nagpur airport: Roadway holds Nagpur cars, so it goes on the same trip as the flights."""
+    pickup, drop = (str(TODAY + timedelta(n)) for n in (21, 25))
+    cars = (await use(call, "search_cars", city="Nagpur", pickup_date=pickup, return_date=drop))["cars"]
+    assert [c["category"] for c in cars] == ["Economy", "Midsize"]

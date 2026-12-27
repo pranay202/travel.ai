@@ -140,6 +140,54 @@ New York, tomorrow 13:30 (Dora asks Skyline through the hop).
 airline's booking numbers, including `SRV4KA`, the leg of trip `BRV4K2`), then call in as Ananya Sharma with
 `BRV4K2`: free options SK103 17:30 that day or SK105 22:15 the evening before, or cancel the trip for **44,999** back.
 
+## Nagpur ⇄ Bangkok, through Delhi (new traveller, no booking to verify)
+
+Nagpur has no direct Bangkok service, so each direction is a feeder to Delhi plus the long leg. Every connection in
+Delhi is over two hours, so all four legs sell as one trip. Days 1–60, every day:
+
+| Flight | Leg | Departs | Arrives | Standard fare | Seats |
+|---|---|---|---|---|---|
+| SK401 / SK403 / SK405 | Nagpur → Delhi | 05:40 / 12:15 / 18:30 | 07:30 / 14:05 / 20:20 | 5,400 / 6,200 / 4,900 | 9 / 6 / 7 |
+| SK411 / SK413 / SK415 | Delhi → Bangkok | 09:35 / 16:20 / 23:45 | 15:25 / 22:10 / 05:35 (+1) | 21,500 / 24,800 / 19,400 | 9 / 5 / 7 |
+| SK412 / SK414 | Bangkok → Delhi | 08:10 / 17:45 | 11:15 / 20:50 | 22,300 / 20,600 | 8 / 6 |
+| SK402 / SK404 | Delhi → Nagpur | 14:25 / 22:50 | 16:15 / 00:40 (+1) | 5,600 / 5,100 | 9 / 7 |
+
+Bangkok stays: Lumen Silom (3★, 4,300 a night), Lumen Sukhumvit (4★, 7,200), Lumen Riverside (5★, 12,400). Delhi has
+Lumen Aerocity (4★, 6,800) for an overnight layover. Cars: Bangkok Economy 2,600 / Midsize 3,900 / SUV 6,100 a day,
+and Nagpur Economy 2,200 / Midsize 3,100 for the run to the airport at home.
+
+**N1. Book the whole trip, Nagpur → Bangkok and back.** Call as a first-time traveller — Dora must never ask for a
+reference. Say you want to fly Nagpur to Bangkok on **day 21** and home on **day 25**, one traveller, Aarav Deshmukh,
+with a hotel and a car in Bangkok. Choose the morning connection (SK401 then SK411), SK412 then SK402 coming back, all
+**Standard**; Lumen Sukhumvit 4 nights **Flexible**; Roadway Economy 4 days **Flexible**. Expect **one** read-back,
+itemised:
+
+| Item | Price |
+|---|---|
+| SK401 Nagpur → Delhi, day 21 05:40, Standard | 5,400 |
+| SK411 Delhi → Bangkok, day 21 09:35, Standard | 21,500 |
+| SK412 Bangkok → Delhi, day 25 08:10, Standard | 22,300 |
+| SK402 Delhi → Nagpur, day 25 14:25, Standard | 5,600 |
+| Lumen Sukhumvit, Bangkok, 4 nights from day 21, Flexible | 28,800 |
+| Roadway Economy car, Bangkok, day 21 → 25, Flexible | 10,400 |
+| Platform service fee, 1 traveller | 999 |
+| **Total** | **94,999** |
+
+One clear yes, then a new 6-character trip reference. Console (Platform → Calls): outcome `booked`, chips for all
+three tenants, one trip with 6 items; Skyline's workspace shows four bookings, Lumen's one stay, Roadway's one
+rental, each sold by the platform, plus a billable partner call row.
+
+**N2. The afternoon connection is nearly full.** On **day 22** SK413 has only 2 seats. Ask for the afternoon
+connection for three people: SK413 must not be offered, only SK411 or SK415.
+
+**N3. Thailand policy questions.** "Do I need a visa?" → Indian passport holders may enter Thailand without a visa
+for up to 30 days, passport valid six months (Skyline, through the hop). "Anything to pay at the hotel?" → Bangkok
+service charge and VAT on the folio (Lumen). "What do I need to drive there?" → an International Driving Permit
+alongside the Indian licence, and they drive on the left (Roadway).
+
+**N4. Add the cab at home.** On a verified trip, ask for a car in **Nagpur** for the same dates: Economy 2,200 or
+Midsize 3,100 a day, added to the existing trip with **no** service fee.
+
 ## Any call
 
 **G1. Verification lockout.** Two wrong names in a row: the agent stops and offers a person, without saying which part

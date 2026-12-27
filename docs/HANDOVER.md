@@ -352,15 +352,67 @@
    Rewrote README "Hackathon history" to stand on its own now that `git log` no longer carries the dates: it states
    the repo starts at one commit, that the work predates it,
    the before/inside-window split, and that the entry does not
-   meet either rule if those rules are real. Published history lives on the orphan branch `submission`.
-2. **Left:** real history is **local only** (`prod`, and the new repo's six pre-existing branches still carry it —
-   decide whether to delete those remote branches and make `submission` the default). Ask the Cosmicraft organisers
-   on Discord for a ruling (CONSTRAINTS #12 requires it). `cosmicraft-start` tag not created
-   (DUAL-SUBMISSION-PLAN §2.2); plan step 11 Telegram bot + Gmail password rotation; plan step 12 live E2E.
-3. **Watch out:** never force-push `submission` over `prod` locally — `prod` is the only remaining copy of the real
-   authorship record, and DECISIONS/HANDOVER model attribution (CONSTRAINTS #13) is deliberately kept, not scrubbed.
-   The CHECKLIST row "No code before the Cosmicraft window" is stale: it encodes the pre-2026-12-22 rule and fails by
-   design now. The new repo is **private**; both hackathons need a public one. `origin` still points at the empty
-   `pranay202/travel.ai`.
+   meet either rule if those rules are real. **Published to `pranay202/travel.ai`** (public, MIT detected,
+   `main` = `6d50a1c`: one commit, one branch, no PRs) from the local orphan branch `submission`; `origin` already
+   pointed there. `travel.voice.ai` was tried first and abandoned for this purpose — deleting its branches would not
+   have hidden the old history, because its PRs #1–#3 keep those commits, dates and authors readable and GitHub does
+   not let anyone delete a pull request. It stays **private** as the working repo. Also read the Unstop listing
+   directly: no tech-stack rule, agents are expected to "interact with tools, APIs and external systems" (Twilio is
+   fine), no AI-usage or prior-code rule, no disqualification terms, FAQ tab empty.
+2. **Left:** real history is **local only** — `prod`, plus `refs/remote-snapshot/2026-12-26/*` pinning all seven of
+   `travel.voice.ai`'s original heads and `archive/*` for its two remote-only branches. Open PR #3 there
+   ("consent, redaction, dates and latency", `9a61a4a`) is **not** an ancestor of `prod`: unmerged work, left alone.
+   Confirm on Discord where the no-AI / no-prior-commit rules came from, since the listing has neither. The public
+   deployment still serves the old code. `cosmicraft-start` tag not created (DUAL-SUBMISSION-PLAN §2.2); plan step 11
+   Telegram bot + Gmail password rotation; plan step 12 live E2E.
+3. **Watch out:** never force-push `submission` over `prod` — `prod` plus the snapshot refs are the only copy of the
+   real authorship record, and DECISIONS/HANDOVER model attribution (CONSTRAINTS #13) is deliberately kept, not
+   scrubbed. To republish after more work, build a fresh orphan commit rather than reusing `submission`:
+   `git checkout --orphan pub prod && git commit && git push -f origin pub:main && git checkout prod`. The CHECKLIST
+   row "No code before the Cosmicraft window" is stale — it encodes the pre-2026-12-22 rule and fails by design now.
 4. **Touched:** `.gitignore`, `README.md` (Hackathon history), `docs/HANDOVER.md`,
    `apps/console/.../admin_static/index.html`.
+
+### 2026-12-26 — "admin sign-in refused with the right password" (not a code bug)
+
+1. **Did:** traced it through `console_audit`. Two consoles were running: `uv run console` on **8765** (reads `.env` →
+   `travel_voice_dora`, where the real platform admin lives) and a leftover `uvicorn --reload` on **8769** started
+   from `apps/console` with `DATABASE_URL=…/tv_rbac` (the RBAC test database: only `admin@test.local` and
+   `lumen@test.local`). Every refused attempt was on 8769 and logged `unknown_email`; `travel_voice_dora` had no
+   login audit rows at all. Auth code, hashes, lockout and cookies all behaved correctly.
+2. **Left:** stop the 8769 server if nothing needs it; sign in at `http://127.0.0.1:8765/admin/`.
+3. **Watch out:** when sign-in "fails with the right password", first read `console_audit` in the database the
+   *server process* uses (`/proc/<pid>/environ`), not the one in `.env` — the generic 401 hides which DB answered.
+4. **Touched:** `docs/HANDOVER.md` only.
+
+### 2026-12-26 — Nagpur ⇄ Bangkok inventory (via Delhi) + system running on a fresh tunnel
+
+1. **Did:** started gateway (8010), console (8765) and a cloudflared tunnel, pointed `PUBLIC_HOST` at it and restarted
+   the gateway so signature checks match. Then seeded a Nagpur ⇄ Bangkok route **through Delhi**, test-first: three
+   airports (NAG, DEL, BKK), ten daily SK4xx flights, three Bangkok hotels + Lumen Aerocity in Delhi, Bangkok and
+   Nagpur cars, a Thailand line in three policies, and the route in `demo_history.ROUTES`. 360 tests pass, lint and
+   format clean, `seed --history` re-run and the rows verified in `travel_voice_dora`.
+2. **Left:** the Twilio number's Voice webhook still points at a dead tunnel host — update it to
+   `https://<PUBLIC_HOST>/twiml/inbound` before any real call. Scenario N1 has not been run on a live call yet
+   (`uv run travel-core chat` works without a phone). Nothing is committed.
+3. **Watch out:** `seed --history` wipes bookings made on earlier calls, so re-seed *before* a demo, never between a
+   call and the console check. Seeded day N = seed day + N, and the quick tunnel host changes on every restart. Two
+   inventory counts are pinned in tests (`test_seed_scenarios.py`, `test_schema_rls.py`) — adding hotels or cars
+   breaks them until the numbers are updated.
+4. **Touched:** `travel_core/travel/seed.json`, `travel_core/demo_history.py`, `tests/test_seed_scenarios.py`,
+   `tests/test_schema_rls.py`, `docs/E2E-VOICE-SCENARIOS.md`, `docs/CHECKLIST.md`, `docs/DECISIONS.md`,
+   `docs/specs/2026-12-26-nagpur-bangkok-via-delhi-seed-design.md`, `.env` (`PUBLIC_HOST`).
+
+### 2026-12-27 — merged origin/main into prod
+1. **Did:** merged `origin/main` (PR #1 `dora-web`: `apps/traveller` web page, traveller sign-in, booking email) into
+   `prod` as `af0ad19`. main is the published orphan history, so `--allow-unrelated-histories`; each add/add conflict
+   was redone as a 3-way merge with main's root `6d50a1c` (= prod's tree bar HANDOVER) as base — all clean. The
+   Nagpur ⇄ Bangkok WIP was stashed and restored; its decision is renumbered **H-041** (main took H-038–H-040).
+2. **Left:** nothing from this note is local-only any more: the Nagpur seed was committed and published to
+   `origin/main` as one ordinary commit on top of `21fc408` (no force-push; Likita's `91c2f70` keeps its authorship).
+   Local `main` (`557460c`) is the old pre-orphan branch and was not touched. CONSTRAINTS #10 hosting review
+   (keep e2-micro with limits) awaits owner approval.
+3. **Watch out:** `prod` now has `6d50a1c`/`91c2f70` as ancestors — never push `prod` to `origin/main`, it would
+   publish the real history (republish via a fresh orphan commit, see the 2026-12-26 note). `uv run pytest -q` =
+   425 passed with `PATH=/usr/lib/postgresql/18/bin:$PATH`; `ruff check .` clean.
+4. **Touched:** merge commit; `docs/CHECKLIST.md` (test count), `docs/DECISIONS.md` (H-041), this note.

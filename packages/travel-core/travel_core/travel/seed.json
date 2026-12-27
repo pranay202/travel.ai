@@ -5,7 +5,7 @@
       "name": "Skyline Airways",
       "currency": "INR",
       "grants": [{"seller": "platform", "kind": "flight"}],
-      "airports": {"JFK": {"city": "New York", "tz": "America/New_York"}, "CDG": {"city": "Paris", "tz": "Europe/Paris"}, "FCO": {"city": "Rome", "tz": "Europe/Rome"}},
+      "airports": {"JFK": {"city": "New York", "tz": "America/New_York"}, "CDG": {"city": "Paris", "tz": "Europe/Paris"}, "FCO": {"city": "Rome", "tz": "Europe/Rome"}, "NAG": {"city": "Nagpur", "tz": "Asia/Kolkata"}, "DEL": {"city": "Delhi", "tz": "Asia/Kolkata"}, "BKK": {"city": "Bangkok", "tz": "Asia/Bangkok"}},
       "fare_rules": [
         {"fare_class": "Basic", "changeable": false, "change_fee": 0, "refundable": false, "cancel_fee": 0, "free_if_disrupted": true, "supplement": 0, "baggage": "One 8 kg cabin bag. No checked bag."},
         {"fare_class": "Standard", "changeable": true, "change_fee": 400000, "refundable": true, "cancel_fee": 700000, "free_if_disrupted": true, "supplement": 0, "baggage": "One 8 kg cabin bag and one 23 kg checked bag."},
@@ -21,6 +21,16 @@
         {"number": "SK301", "origin": "FCO", "destination": "JFK", "departs": "10:15", "minutes": 560, "fare": 4750000, "seats": 8, "from_day": 1, "to_day": 60},
         {"number": "SK303", "origin": "FCO", "destination": "JFK", "departs": "13:30", "minutes": 560, "fare": 4500000, "seats": 6, "from_day": 1, "to_day": 60},
         {"number": "SK305", "origin": "FCO", "destination": "JFK", "departs": "16:45", "minutes": 560, "fare": 4300000, "seats": 4, "from_day": 1, "to_day": 60},
+        {"number": "SK401", "origin": "NAG", "destination": "DEL", "departs": "05:40", "minutes": 110, "fare": 540000, "seats": 9, "from_day": 1, "to_day": 60},
+        {"number": "SK403", "origin": "NAG", "destination": "DEL", "departs": "12:15", "minutes": 110, "fare": 620000, "seats": 6, "from_day": 1, "to_day": 60},
+        {"number": "SK405", "origin": "NAG", "destination": "DEL", "departs": "18:30", "minutes": 110, "fare": 490000, "seats": 7, "from_day": 1, "to_day": 60},
+        {"number": "SK411", "origin": "DEL", "destination": "BKK", "departs": "09:35", "minutes": 260, "fare": 2150000, "seats": 9, "from_day": 1, "to_day": 60},
+        {"number": "SK413", "origin": "DEL", "destination": "BKK", "departs": "16:20", "minutes": 260, "fare": 2480000, "seats": 5, "seats_on": {"22": 2}, "from_day": 1, "to_day": 60},
+        {"number": "SK415", "origin": "DEL", "destination": "BKK", "departs": "23:45", "minutes": 260, "fare": 1940000, "seats": 7, "from_day": 1, "to_day": 60},
+        {"number": "SK412", "origin": "BKK", "destination": "DEL", "departs": "08:10", "minutes": 275, "fare": 2230000, "seats": 8, "from_day": 1, "to_day": 60},
+        {"number": "SK414", "origin": "BKK", "destination": "DEL", "departs": "17:45", "minutes": 275, "fare": 2060000, "seats": 6, "from_day": 1, "to_day": 60},
+        {"number": "SK402", "origin": "DEL", "destination": "NAG", "departs": "14:25", "minutes": 110, "fare": 560000, "seats": 9, "from_day": 1, "to_day": 60},
+        {"number": "SK404", "origin": "DEL", "destination": "NAG", "departs": "22:50", "minutes": 110, "fare": 510000, "seats": 7, "from_day": 1, "to_day": 60},
         {"number": "SK101", "origin": "JFK", "destination": "CDG", "departs": "09:00", "minutes": 445, "fare": 4400000, "seats": 0, "from_day": -1, "to_day": -1}
       ],
       "disruptions": [{"number": "SK205", "day": 9, "status": "cancelled", "reason": "a technical issue with the aircraft"}, {"number": "SK303", "day": 1, "status": "delayed", "reason": "late arrival of the inbound aircraft"}],
@@ -28,7 +38,7 @@
         "Checked and cabin baggage": "Every fare includes one 8 kilo cabin bag. Basic has no checked bag, Standard includes one 23 kilo bag and Flex includes two. Extra bags are sold at the airport counter.",
         "Check-in times": "Online check-in opens 24 hours before departure and closes 90 minutes before. Airport counters close 60 minutes before every departure.",
         "Cancelled or disrupted flights": "If we cancel a flight, travellers can move to another Skyline flight on the same route at no charge, or cancel for a full refund, on any fare.",
-        "Passports and visas": "Travellers need a passport valid for the whole trip and any visa their nationality needs for France, Italy or the United States. Check-in staff will refuse boarding without them.",
+        "Passports and visas": "Travellers need a passport valid for the whole trip and any visa their nationality needs for France, Italy or the United States. Check-in staff will refuse boarding without them. Indian passport holders flying to Thailand may enter without a visa for stays of up to 30 days, with a passport valid for at least six months.",
         "Travelling with infants and children": "Infants under two travel on an adult's lap. Children under twelve must travel with an adult.",
         "Pets": "Pets are not carried in the cabin. Assistance dogs travel free with 48 hours notice.",
         "Name corrections": "Small spelling corrections to a passenger name are free up to 24 hours before departure. A booking cannot be transferred to a different person.",
@@ -53,11 +63,15 @@
         {"hotel_id": "PAR-5", "name": "Lumen Palais Vendôme", "city": "Paris", "tz": "Europe/Paris", "stars": 5, "nightly_rate": 3800000, "rooms": 2},
         {"hotel_id": "ROM-3", "name": "Lumen Trastevere", "city": "Rome", "tz": "Europe/Rome", "stars": 3, "nightly_rate": 950000, "rooms": 6},
         {"hotel_id": "ROM-4", "name": "Lumen Spagna", "city": "Rome", "tz": "Europe/Rome", "stars": 4, "nightly_rate": 1700000, "rooms": 4},
-        {"hotel_id": "ROM-5", "name": "Lumen Villa Borghese", "city": "Rome", "tz": "Europe/Rome", "stars": 5, "nightly_rate": 3400000, "rooms": 2}
+        {"hotel_id": "ROM-5", "name": "Lumen Villa Borghese", "city": "Rome", "tz": "Europe/Rome", "stars": 5, "nightly_rate": 3400000, "rooms": 2},
+        {"hotel_id": "BKK-3", "name": "Lumen Silom", "city": "Bangkok", "tz": "Asia/Bangkok", "stars": 3, "nightly_rate": 430000, "rooms": 8},
+        {"hotel_id": "BKK-4", "name": "Lumen Sukhumvit", "city": "Bangkok", "tz": "Asia/Bangkok", "stars": 4, "nightly_rate": 720000, "rooms": 6},
+        {"hotel_id": "BKK-5", "name": "Lumen Riverside", "city": "Bangkok", "tz": "Asia/Bangkok", "stars": 5, "nightly_rate": 1240000, "rooms": 4},
+        {"hotel_id": "DEL-4", "name": "Lumen Aerocity", "city": "Delhi", "tz": "Asia/Kolkata", "stars": 4, "nightly_rate": 680000, "rooms": 6}
       ],
       "policies": {
         "Check-in and check-out times": "Check-in is from 3 pm and check-out is by 11 am, local time. Early check-in depends on availability.",
-        "City tax": "Paris and Rome charge a city tax per guest per night, paid at the hotel on arrival. It is not included in the room price.",
+        "City tax": "Paris and Rome charge a city tax per guest per night, paid at the hotel on arrival. It is not included in the room price. Bangkok hotels charge a service charge and VAT on the room rate, shown on the folio at check-out.",
         "Room occupancy": "Every room takes one or two guests. A party of three or more needs a second room.",
         "Breakfast": "Breakfast is served from 7 to 10:30 and can be added at the hotel."
       },
@@ -78,10 +92,15 @@
         {"car_id": "PAR-SUV", "brand": "Roadway", "city": "Paris", "tz": "Europe/Paris", "category": "SUV", "daily_rate": 890000, "fleet": 2},
         {"car_id": "ROM-ECO", "brand": "Roadway", "city": "Rome", "tz": "Europe/Rome", "category": "Economy", "daily_rate": 350000, "fleet": 5},
         {"car_id": "ROM-MID", "brand": "Roadway", "city": "Rome", "tz": "Europe/Rome", "category": "Midsize", "daily_rate": 520000, "fleet": 3},
-        {"car_id": "ROM-SUV", "brand": "Roadway", "city": "Rome", "tz": "Europe/Rome", "category": "SUV", "daily_rate": 840000, "fleet": 2}
+        {"car_id": "ROM-SUV", "brand": "Roadway", "city": "Rome", "tz": "Europe/Rome", "category": "SUV", "daily_rate": 840000, "fleet": 2},
+        {"car_id": "BKK-ECO", "brand": "Roadway", "city": "Bangkok", "tz": "Asia/Bangkok", "category": "Economy", "daily_rate": 260000, "fleet": 5},
+        {"car_id": "BKK-MID", "brand": "Roadway", "city": "Bangkok", "tz": "Asia/Bangkok", "category": "Midsize", "daily_rate": 390000, "fleet": 4},
+        {"car_id": "BKK-SUV", "brand": "Roadway", "city": "Bangkok", "tz": "Asia/Bangkok", "category": "SUV", "daily_rate": 610000, "fleet": 3},
+        {"car_id": "NAG-ECO", "brand": "Roadway", "city": "Nagpur", "tz": "Asia/Kolkata", "category": "Economy", "daily_rate": 220000, "fleet": 5},
+        {"car_id": "NAG-MID", "brand": "Roadway", "city": "Nagpur", "tz": "Asia/Kolkata", "category": "Midsize", "daily_rate": 310000, "fleet": 4}
       ],
       "policies": {
-        "Driving licence": "The driver needs a full licence held for at least a year, plus an International Driving Permit for a licence from outside the EU.",
+        "Driving licence": "The driver needs a full licence held for at least a year, plus an International Driving Permit for a licence from outside the EU. Thailand requires an International Driving Permit alongside an Indian licence, and the car is driven on the left.",
         "Deposit": "A refundable deposit is held on a credit card in the driver's name at pickup.",
         "Fuel": "Cars are collected with a full tank and must come back full, or the missing fuel is charged.",
         "Pickup times": "Cars are collected from 10 am local time on the pickup date at the city-centre desk."

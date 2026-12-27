@@ -21,4 +21,4 @@ async def test_a_tenant_cannot_read_another_tenants_hotels(backend, pool):
     async with tenant_tx(pool, "platform") as conn:
         assert await conn.fetchval("SELECT count(*) FROM travel_hotels") == 0
     async with tenant_tx(pool, "lumen") as conn:
-        assert await conn.fetchval("SELECT count(*) FROM travel_hotels") == 6
+        assert await conn.fetchval("SELECT count(*) FROM travel_hotels") == 10  # every seeded Lumen property

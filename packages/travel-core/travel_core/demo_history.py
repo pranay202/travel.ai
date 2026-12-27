@@ -112,6 +112,11 @@ ROUTES = [
     ("FCO", "CDG", 125, 920000, 2),
     ("FCO", "JFK", 560, 4450000, 2),
     ("JFK", "FCO", 540, 4600000, 1),
+    # Nagpur ⇄ Bangkok through Delhi: the feeders carry three a day, the long legs two (seed.json SK4xx).
+    ("NAG", "DEL", 110, 520000, 3),
+    ("DEL", "BKK", 260, 2100000, 2),
+    ("BKK", "DEL", 275, 2180000, 2),
+    ("DEL", "NAG", 110, 540000, 3),
 ]
 HOURS = [6, 7, 9, 11, 14, 17, 19, 21]
 INTENTS = [("status", 30), ("new_booking", 22), ("change", 18), ("policy", 12), ("cancel", 10), ("other", 8)]

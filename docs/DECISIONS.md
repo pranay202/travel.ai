@@ -449,3 +449,15 @@ never turns a made booking into an error. New tool `send_trip_email` sends it ag
 version). The traveller app runs its own email-only courier: web confirmations do not depend on voice-gateway, the outbox
 lease keeps the two apart, and Telegram stays with the one process that polls it. Web conversations send no transcript
 email, because the traveller reads the transcript on the page.
+
+### H-041 · 2026-12-26 · Nagpur ⇄ Bangkok sells as two legs each way through Delhi
+Owner asked for a bookable Nagpur → Bangkok trip and chose "via Delhi" over direct flights. Nagpur has no direct
+Bangkok service, so the seed carries feeders NAG ⇄ DEL (SK401/403/405, SK402/404) and long legs DEL ⇄ BKK
+(SK411/413/415, SK412/414), every connection in Delhi over two hours, so all four legs sell inside one trip on the
+same multi-item path the New York → Paris → Rome demo uses. Inventory only: `seed.json` rows (three airports, ten
+flights, four hotels, five cars) plus a Thailand line in three existing policies and the route in
+`demo_history.ROUTES`. No code, no new tenant, no new fare class or rate plan; the ₹999 service fee is charged once
+per traveller as everywhere else. Reference call (day 21 out, day 25 back, Standard, Lumen Sukhumvit 4 nights
+Flexible, Roadway Economy 4 days Flexible) reads back **94,999 INR**, pinned by
+`test_scenario_new_traveller_books_nagpur_to_bangkok_via_delhi`. Design:
+`docs/specs/2026-12-26-nagpur-bangkok-via-delhi-seed-design.md`.

@@ -34,7 +34,7 @@ or set `TEST_DATABASE_URL` to an empty database.
 |---|---|---|
 | Install | `uv sync` | exits 0; one `.venv` and `uv.lock` at the root |
 | Config | `cp .env.example .env` (once), fill in | one `.env` at the root; no `.env` inside `apps/*` |
-| All tests | `uv run pytest -q` | `423 passed` (2026-12-26: travel-core 270, voice-gateway 14, console 92, traveller 47); one Starlette `httpx` deprecation warning. Every danger in the RBAC/delivery spec §4 has a test in `test_rbac.py`, `test_access.py` or `test_delivery.py` |
+| All tests | `uv run pytest -q` | `425 passed` (2026-12-27, traveller web page + the Nagpur ⇄ Bangkok seed: travel-core 272, voice-gateway 14, console 92, traveller 47); one Starlette `httpx` deprecation warning. Every danger in the RBAC/delivery spec §4 has a test in `test_rbac.py`, `test_access.py` or `test_delivery.py` |
 | Lint | `uv run ruff check .` | `All checks passed!` |
 | Format | `uv run ruff format --check packages apps` | `N files already formatted` |
 | Console JS | `for f in apps/console/src/travel_console/admin_static/js/*.js apps/console/src/travel_console/admin_static/js/views/*.js; do node --check $f; done` | no output |
