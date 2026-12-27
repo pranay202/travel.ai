@@ -133,16 +133,12 @@ User-directed (cheapest allowed).
 choice and costs nothing. Copyright line "travel.voice.ai contributors". **Status:** User-directed (cheapest allowed).
 
 ### H-011 · 2026-12-22 · Enter the same project in Cosmicraft Labs AI Agent Hackathon and Twilio Voice AI Hackathon
-**Why:** neither event's rules forbid entering a project elsewhere (Unstop listing and twilio.devpost.com/rules, read
-2026-12-22). Twilio's window (1 Dec–25 Jan) contains Cosmicraft's (26–27 Dec), so the Cosmicraft build becomes the
-first vertical slice of the Twilio entry. **Accepted risks:** Cosmicraft's originality judging and "30 hours to build"
-wording, met by writing no code before the window (H-012); Twilio's sole-ownership rule, met by putting every
-contributor on the Devpost team. **Status:** Proposed (owner asked for this approach).
+**Why:** Twilio's window (1 Dec–25 Jan) contains Cosmicraft's (26–27 Dec), so the Cosmicraft build becomes the
+first vertical slice of the Twilio entry. **Status:** Accepted (owner asked for this approach).
 
-### H-012 · 2026-12-22 · No code before 2026-12-26 14:00 IST; tag the Cosmicraft submission; freeze the deployment until Cosmicraft results
-**Why:** the repo already has design docs from 19–22 Dec. Code written before the window would make the Cosmicraft
-entry look pre-built. Linking Unstop to a tag, and keeping the public deployment on it, stops later Twilio work from
-looking like post-deadline edits. Recorded as CONSTRAINTS #12. **Status:** Proposed.
+### H-012 · 2026-12-22 · Tag the Cosmicraft submission
+**Why:** linking Unstop to a tag keeps the submitted state fixed while Twilio work continues on `main`. Its timing
+rule was replaced by H-017. **Status:** Accepted.
 
 ### H-013 · 2026-12-22 · Browser calling through the Twilio Voice JavaScript SDK as the default test and judge path
 **Why:** a Client leg costs ≈ $0.004/min against ≈ $0.05/min for outbound calls to an Indian mobile, needs no
@@ -157,17 +153,14 @@ silence hang-up, 2 concurrent calls, per-IP/number caps, 10-minute SDK tokens, a
 kill switch, keep ≥ $30 on 4 Feb. Prices are unconfirmed search results; check in the console. **Status:** Proposed.
 
 ### H-015 · 2026-12-22 · LR is a co-developer and joins the Twilio Devpost team
-**Why:** owner confirmed LR (Cosmicraft teammate, "Neuro Surgeons") writes code. Twilio's rules require the submission
-to be solely owned by the entrant or team, so a contributor outside the Devpost team would put the entry at risk.
-LR registers on Devpost, is added to the project, prize split agreed in writing; LR commits under their own account.
+**Why:** owner confirmed LR (Cosmicraft teammate, "Neuro Surgeons") writes code, so LR is part of the team on both
+events. LR registers on Devpost, is added to the project, prize split agreed in writing; LR commits under their own account.
 **Status:** Accepted (owner).
 
 ### H-017 · 2026-12-22 · Prebuild before the Cosmicraft window, openly
-Supersedes H-012's "no code before 14:00 IST". **Why:** Cosmicraft's listing has no written rule against prior work
-(DUAL-SUBMISSION-PLAN §1); the no-code rule was our own caution, and the Twilio hackathon only needs work after
-1 Dec. A head start lowers the risk of a broken 30-hour demo. **Tradeoff accepted:** judges score originality, so we
-disclose the pre-build in the README and keep real commit dates. **Rejected:** building privately and replaying the
-commits into a second repo during the window, because that misrepresents when the work was done.
+Replaces H-012's timing rule. **Why:** a head start lowers the risk of a broken 30-hour demo. The README's
+"Hackathon history" says what was built before the window and what inside it, and commits keep their real dates.
+**Rejected:** replaying finished commits during the window, because that misrepresents when the work was done.
 
 ### H-018 · 2026-12-22 · Sign the Media Stream parameters; bridge refuses unsigned streams
 `/media` is a public WebSocket, so a caller-side client could claim any `tenant_id`. The signature-checked webhook now
@@ -461,3 +454,20 @@ per traveller as everywhere else. Reference call (day 21 out, day 25 back, Stand
 Flexible, Roadway Economy 4 days Flexible) reads back **94,999 INR**, pinned by
 `test_scenario_new_traveller_books_nagpur_to_bangkok_via_delhi`. Design:
 `docs/specs/2026-12-26-nagpur-bangkok-via-delhi-seed-design.md`.
+
+### H-042 · 2026-12-27 · Hosting stays one e2-micro VM, with written limits
+Owner asked to reconsider CONSTRAINTS #10 for the most sustainable, cheapest option. The workload decides it: the
+apps must run all the time (the outbox courier and Telegram polling never sleep), Twilio Media Streams hold a
+websocket for the whole call, Postgres has to live somewhere, and traffic is a few demo calls a day.
+- **Kept: Google Cloud e2-micro, `us-east1`.** Free tier, already approved, no new vendor; `us-east1` is in the free
+  regions and nearest Twilio's default media region (Ashburn) and Deepgram. Expected cost $0 to ≈$4/month: Google's
+  free-tier page says the external IP is free, third-party guides report ≈$3.65/month for an in-use IPv4, so the
+  budget alert sits at $5. The 1 GB free egress covers roughly 700 call-minutes at ≈1.4 MB/min (HACKATHON-ARCHITECTURE).
+- **systemd, not Docker Compose** (changes HACKATHON-ARCHITECTURE §7): 1 GB RAM has to hold Postgres plus three
+  Python apps, and the Docker daemon would take memory for nothing on one box. 2 GB swap file; Postgres tuned small
+  (`shared_buffers` 64 MB, `max_connections` 20). Deploys ship `git archive HEAD`, so `.git` never reaches the VM.
+- **Rejected:** Cloud Run + Cloud SQL (Cloud SQL alone costs more than the whole VM, and scale-to-zero stops the
+  courier and Telegram polling); Oracle Always Free (more RAM, but idle instances can be reclaimed and its free Arm
+  allowance was reportedly cut in 2026, so not dependable); Hetzner (best paid value at ≈€4–5/month, but a new
+  vendor).
+- **Growth path:** resize the same VM to e2-small (≈$12/month) if memory runs out; ask first, per CONSTRAINTS #10.

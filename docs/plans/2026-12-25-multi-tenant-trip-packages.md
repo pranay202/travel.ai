@@ -99,8 +99,8 @@ FastAPI console with vanilla-JS views. No new dependencies.
 - Create: `packages/travel-core/tests/test_schema_rls.py`
 - Modify: `docs/CONSTRAINTS.md` (#2 amendment, verbatim from the spec's "Proposed CONSTRAINTS #2 amendment"),
   `docs/BUSINESS.md` (rules 1–10 from the spec's "Business rules", owner decision 2026-12-25), `docs/DECISIONS.md`
-  (supplier hop, INR, service fee, delete-and-rebuild seed), `docs/ROLLBACK.md` (revert to
-  commit `5ba06a4`, drop the 003 tables, re-seed), `.env.example` (`ADMIN_TENANT_ID=harborline`).
+  (supplier hop, INR, service fee, delete-and-rebuild seed), `docs/ROLLBACK.md` (drop the 003 tables,
+  re-seed), `.env.example` (`ADMIN_TENANT_ID=harborline`).
 
 **Interfaces:**
 - Produces tables (all with `tenant_id text NOT NULL`, RLS as in Global Constraints):

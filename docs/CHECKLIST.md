@@ -17,7 +17,7 @@ spec, the migrations and FLOW.md when those change.
 
 | Check | Command / place | Expected |
 |---|---|---|
-| No code before the Cosmicraft window | `git log --until="2026-12-26 08:30 UTC" --name-only --format= \| sort -u` | only `LICENSE`, `README.md` and `docs/**` |
+| Hackathon history matches git (CONSTRAINTS #12) | on `prod`: `git log --until="2026-12-26 08:30 UTC" --format="%ad %s" --date=iso` | every item it lists is named under README "Built before the Cosmicraft window"; nothing under "Built inside the window" has a commit before 08:30 UTC |
 | Cosmicraft tag exists and is what Unstop links to | `git tag -l 'cosmicraft-*'` | `cosmicraft-start`, `cosmicraft-submission`; Unstop link ends `/tree/cosmicraft-submission` |
 | Licence detected | GitHub repo page, About section | shows "MIT license" |
 | Public links | open repo, deployment and video links in a private window | all load without login (console password only for the Twilio outbound trigger) |

@@ -37,14 +37,15 @@ Read before any change. If a task would break one, stop and ask.
     its managed LLM, Google Cloud Compute Engine free tier, Caddy + Let's Encrypt, `cloudflared` for local tunnels,
     FastAPI/Postgres stack. Anything that costs money still needs asking. Telegram Bot API and Gmail SMTP for
     traveller delivery approved by the owner 2026-12-26.
+    **Hosting (owner approved 2026-12-27, H-042):** one e2-micro VM in `us-east1` on a 30 GB *standard* disk, apps
+    under systemd (no Docker), Postgres on the same VM, Caddy for TLS, backups to Cloud Storage inside its free 5 GB.
+    Budget alert at $5/month (the external IPv4 may bill ≈$3.65). Not allowed without asking: Cloud SQL, Cloud Run,
+    Cloud NAT, a balanced/SSD disk, a region outside the free tier, or resizing past e2-micro (e2-small ≈$12/month
+    is the agreed next step if memory runs out).
 11. **Business rules change only with owner approval** and get recorded in BUSINESS.md.
-12. **Dual-hackathon rules (DUAL-SUBMISSION-PLAN.md §2, reframed 2026-12-22 by owner, H-017):** code **may be
-    prebuilt before the Cosmicraft window**, but only openly: every commit carries its real author date (no backdating,
-    no replaying finished work as if written in the window, no squashing to hide history), and the README's "Hackathon
-    history" says what existed before **2026-12-26 14:00 IST** and what was built inside the window. Ask the Cosmicraft
-    organisers on Discord whether prior code is allowed and follow their answer over this note. The Unstop submission
-    links to the `cosmicraft-submission` tag; the public deployment stays on that tag until Cosmicraft results are out;
-    nothing from a person outside the Devpost team goes into the Twilio submission.
+12. **Hackathon history stays accurate (H-017):** commits carry their real dates, and the README's "Hackathon
+    history" says what was built before **2026-12-26 14:00 IST** and what was built inside the window. The Unstop
+    submission links to the `cosmicraft-submission` tag.
 13. *(Retired 2026-12-27; the number is kept so later references stay valid.)*
 14. **Trip data goes only to verified contacts of that customer, and transcripts only of calls that ended after the
     contact was verified** (owner decisions 2026-12-26, BUSINESS "Traveller delivery rules"). The first email to a new

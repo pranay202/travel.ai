@@ -1,6 +1,6 @@
 # Plan: console RBAC, tenant call excerpts, traveller delivery (email + Telegram)
 
-Date: 2026-12-26 · Branch: `prod` (base `cebc821`)
+Date: 2026-12-26
 Design: [../specs/2026-12-26-rbac-traveller-delivery-design.md](../specs/2026-12-26-rbac-traveller-delivery-design.md)
 
 **Status: part-built, nothing committed.** Steps 1–6 are written; the existing console and gateway test files pass

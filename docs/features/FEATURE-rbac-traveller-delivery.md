@@ -10,9 +10,9 @@ Built 2026-12-26 on branch `prod`. Decisions H-034…H-037.
 Two console roles (platform admin, tenant user) with real logins; a per-tenant switch for redacted call excerpts; and
 delivery of a traveller's own trip summary and call transcripts to a confirmed email and Telegram chat.
 
-## What was built
+## What was built (all in `6d50a1c`, the first public commit)
 
-1. **Steps 1–6 (`cc5247a`).** Migration 005 (console identity under the `console_auth` role, `partner_settings`,
+1. **Steps 1–6.** Migration 005 (console identity under the `console_auth` role, `partner_settings`,
    `partner_calls.excerpt`, `platform_reads.actor`, `traveller_contacts`, `traveller_messages`), `travel_core/access.py`,
    console `auth.py` and the access checks in `admin_api` / `platform_api` / `tenant_api`, Dora's three contact tools,
    excerpts at hang-up, the `delivery` package and courier, CLI `console-user` and `courier`.

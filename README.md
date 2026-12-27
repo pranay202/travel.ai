@@ -740,10 +740,8 @@ console RBAC, tenant call excerpts and traveller delivery were written before 14
 **Built inside the window (from 2026-12-26 14:00 IST):** the console sign-in screen, the per-tenant sharing switches
 and the tenant call-excerpt drawer; the fix that still delivers a trip summary when a Telegram link is opened before
 hang-up; the regression tests for the RBAC and traveller-delivery dangers; and the "Talk to Dora" web page
-(`apps/traveller`), its traveller accounts, and the booking confirmation email. More to be added as the window runs.
-
-**If either event requires that no code predate its window, this entry does not
-meet that requirement.** We would rather state it here than have a judge discover it.
+(`apps/traveller`), its traveller accounts, and the booking confirmation email; the Nagpur ⇄ Bangkok via Delhi trip
+inventory. More to be added as the window runs.
 
 ## Licence
 

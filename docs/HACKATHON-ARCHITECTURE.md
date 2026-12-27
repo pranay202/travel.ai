@@ -5,7 +5,7 @@
 > post-hackathon roadmap. Decisions are logged as H-001… in [DECISIONS.md](DECISIONS.md).
 > **Cost rule (owner, 2026-12-19): use the cheapest or free option that the hackathon allows.** §2 shows the choices.
 > This file doubles as the optional "architecture write-up" for the Devpost submission.
-> **2026-12-22:** the same codebase is also entered in the Cosmicraft Labs AI Agent Hackathon (26–27 Dec). Rules,
+> **2026-12-22:** the same codebase is also entered in the Cosmicraft Labs AI Agent Hackathon (26–27 Dec). Its
 > timeline, the browser-call path and the Twilio credit plan are in [DUAL-SUBMISSION-PLAN.md](DUAL-SUBMISSION-PLAN.md);
 > its §6 replaces §9 below, and its §4 replaces the budget in §2.
 
@@ -75,7 +75,7 @@ thousand tokens per minute) are too low for a live call, where every turn is one
 | Voice minutes | US inbound ≈ $0.0085/min, outbound ≈ $0.014/min | ≈ $5–8 |
 | Human handoff leg | Outbound dial to the handoff phone | < $1 |
 | Speech, LLM, TTS | Deepgram Voice Agent API | $0 (from free credit) |
-| Hosting | Google Cloud **e2-micro, Always Free** (1 VM in a US region, external IP included) | $0. Free egress is about 1 GB/month; bridged audio is ≈1.4 MB/min, so ≈0.85 GB for 600 min; any overage costs cents |
+| Hosting | Google Cloud **e2-micro, Always Free** (1 VM in `us-east1`; the external IPv4 may bill ≈$3.65/month, H-042) | $0 to ≈$4. Free egress is about 1 GB/month; bridged audio is ≈1.4 MB/min, so ≈0.85 GB for 600 min; any overage costs cents |
 | Alternative host | Oracle Cloud Always Free Arm VM (10 TB egress) | $0, but new instances often fail for lack of capacity |
 | TLS + hostname | Caddy with automatic Let's Encrypt certificate on a free `sslip.io` hostname for the VM IP | $0 |
 | Database | Postgres in Docker on the same VM | $0 |
@@ -240,10 +240,10 @@ Tenant-owned tables carry `tenant_id` with an RLS policy (CONSTRAINTS #2), so th
 
 ## 7. Hosting, operations and abuse limits
 
-- **Run:** Docker Compose on a Google Cloud e2-micro Always Free VM (US-East): `caddy` (TLS on `<ip>.sslip.io`),
-  `voice-gateway`, `postgres` (tuned for 1 GB RAM). Local development: same compose file + `cloudflared` quick
-  tunnel; a script points the Twilio number's webhook at the tunnel URL.
-- **Keep alive until 2027-02-16:** Docker restart policies, a free uptime check (Google Cloud uptime check or a cron
+- **Run:** systemd services on a Google Cloud e2-micro Always Free VM (`us-east1`, H-042): `caddy` (TLS on
+  `<ip>.sslip.io`), `voice-gateway`, `console`, `traveller`, `postgres` (tuned for 1 GB RAM, 2 GB swap). Local
+  development: `uv run` + `cloudflared` quick tunnel; a script points the Twilio number's webhook at the tunnel URL.
+- **Keep alive until 2027-02-16:** systemd `Restart=always`, a free uptime check (Google Cloud uptime check or a cron
   on the VM), a Twilio balance alert.
 - **Outbound trigger abuse limits:** per-number and per-IP daily caps, a global concurrency cap (2 calls; also keeps the
   1 GB VM comfortable), Twilio Voice geographic permissions limited to likely judge countries, password on the
@@ -274,8 +274,7 @@ a short scripted checklist of real test calls before each demo or deploy; keep t
 
 ## 9. Five-week plan (today 2026-12-19 → submit by 2027-01-24, one day of buffer)
 
-> **Superseded 2026-12-22** by [DUAL-SUBMISSION-PLAN.md](DUAL-SUBMISSION-PLAN.md) §5–§6 (no code before
-> 26 Dec 14:00 IST; the Cosmicraft 30-hour build becomes the first vertical slice). Kept for history.
+> **Superseded 2026-12-22** by [DUAL-SUBMISSION-PLAN.md](DUAL-SUBMISSION-PLAN.md) §5–§6 (the Cosmicraft 30-hour build becomes the first vertical slice). Kept for history.
 
 | Week | Goal | Done when |
 |---|---|---|

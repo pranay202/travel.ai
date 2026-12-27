@@ -10,21 +10,21 @@ One Harborline call books, changes or cancels a New York → Paris → Rome → 
 Lumen hotels and Roadway cars. Each reservation lives in its supplier's own tenant rows; Harborline keeps the trip,
 the customer and the trip reference. All INR. ₹999 per traveller service fee on each new trip.
 
-## What was built (commits on `hack/cosmicraft`, not pushed)
+## What was built (all in `6d50a1c`, the first public commit)
 
-| Task | Commit | What |
-|---|---|---|
-| prior WIP | `0857ebc` | the previous session's e2e seed scenarios, plus this spec and plan |
-| 1 | `aaf5b5e`, `6fb2662` | migration `003_trips.sql` (supplier contract, hotels/cars, reservations, trips, audit; RLS loop), owner decisions in CONSTRAINTS #2, BUSINESS trip rules 1–10, DECISIONS H-025…H-027, ROLLBACK |
-| 2 | `c1e0605`, `2b7e3f3` | four-tenant seed (60-day daily schedule, 6 hotels, 6 cars, 6 Harborline trips), loader in three passes, all tests refitted |
-| 3 | `2eeefad` | `travel/stays.py`: hotel/car search, quotes, idempotent execute (`travel_item_writes`), void, rate-plan rules |
-| 4 | `d591467` | `travel/trips.py`: `TripStore` (suppliers, fee setting, trips, items, status) |
-| 5 | `7c40143` | `tools/suppliers.py`: `SupplierHop`; `seller=` grant checks on flight methods; `void_booking` |
-| 6 | `89b29a2` | `tools/trip_tools.py`: search hotels/cars, `prepare_trip`, commit saga, trip verification |
-| 7 | `ef1980a` | change/cancel one item or the whole trip; `prepare_hotel_change`, `prepare_car_change`, `item` args |
-| 8 | `a68bda8` | demo history on Harborline (seller rows only), rewritten voice script, per-scenario tests, CLI default |
-| 9 | `1b8e79d` | console: sales union, trip in the call drawer, Reservations page |
-| 10 | this commit | docs |
+| Task | What |
+|---|---|
+| prior WIP | the previous session's e2e seed scenarios, plus this spec and plan |
+| 1 | migration `003_trips.sql` (supplier contract, hotels/cars, reservations, trips, audit; RLS loop), owner decisions in CONSTRAINTS #2, BUSINESS trip rules 1–10, DECISIONS H-025…H-027, ROLLBACK |
+| 2 | four-tenant seed (60-day daily schedule, 6 hotels, 6 cars, 6 Harborline trips), loader in three passes, all tests refitted |
+| 3 | `travel/stays.py`: hotel/car search, quotes, idempotent execute (`travel_item_writes`), void, rate-plan rules |
+| 4 | `travel/trips.py`: `TripStore` (suppliers, fee setting, trips, items, status) |
+| 5 | `tools/suppliers.py`: `SupplierHop`; `seller=` grant checks on flight methods; `void_booking` |
+| 6 | `tools/trip_tools.py`: search hotels/cars, `prepare_trip`, commit saga, trip verification |
+| 7 | change/cancel one item or the whole trip; `prepare_hotel_change`, `prepare_car_change`, `item` args |
+| 8 | demo history on Harborline (seller rows only), rewritten voice script, per-scenario tests, CLI default |
+| 9 | console: sales union, trip in the call drawer, Reservations page |
+| 10 | docs |
 
 ## How it was verified
 

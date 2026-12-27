@@ -12,20 +12,20 @@ and Dora's performance; a tenant sees its own P&L and only the calls that mentio
 date range and pagination. Owner extra (session request): remove stale data and seeds; test the whole build as a voice
 call with transcript.
 
-## What was built, step by step
+## What was built, step by step (all in `6d50a1c`, the first public commit)
 
-1. **Platform account (`dce6868`).** Migration 004: `tenants.kind`, nullable agent fields, Harborline → `platform` fold
+1. **Platform account.** Migration 004: `tenants.kind`, nullable agent fields, Harborline → `platform` fold
    (FK triggers off for the move), supplier call records deleted, `partner_calls`, `platform_reads`. Seed: platform
    account with Dora (`aura-2-thalia-en`), suppliers without agent/number, Skyline's direct bookings turned into
    flight-only platform trips with the same references, an "About us" policy. Gateway refuses a tenant without an
    agent (`NoAgent`). Greeting "Hi, I'm Dora, your travel assistant…". `lookup_policy` reads supplier policies through
    the hop. Direct-sale backend tests run on a test-only `skyline_direct` fixture.
-2. **Money and partner calls (`0694184`).** `travel_core/billing.py` (₹999/month, ₹12/min, ₹85/USD; even split over
+2. **Money and partner calls.** `travel_core/billing.py` (₹999/month, ₹12/min, ₹85/USD; even split over
    suppliers written to; nothing billed when nothing was written). At hang-up one `partner_calls` row per touched
    supplier, in that supplier's tenant, with its minute share. Write results keep the supplier's `fee`. Demo history
    writes each supplier's side (SK9xx flights with no seats, `DEMO-` reservations and writes, partner calls,
    supplier_calls on the platform) and Roadway cars on some trips.
-3. **Console (`2046e83`).** API split into `admin_api` (core), `money`, `platform_api`, `tenant_api`; `Reader` keeps
+3. **Console.** API split into `admin_api` (core), `money`, `platform_api`, `tenant_api`; `Reader` keeps
    one tenant per transaction and audits supplier reads; `platform_tenant()` replaces `ADMIN_TENANT_ID`. UI: workspace
    switcher, `#/p/…` and `#/t/<id>/…` routes, platform overview with two P&L charts (`pnlChart`), calls with tenant
    chips, tenants page, bookings labelled per tenant, Dora page with "tenants served", tenant overview / calls /

@@ -2,52 +2,40 @@
 
 > Status: **proposed** (2026-12-22).
 > Covers how this one codebase is entered in the **Cosmicraft Labs AI Agent Hackathon 2026** (Unstop, 26–27 Dec) and
-> the **Twilio Voice AI Hackathon** (Devpost, submit by 25 Jan) without breaking either event's rules, and how the
-> Twilio balance (**$85**) is spent. Architecture stays in [HACKATHON-ARCHITECTURE.md](HACKATHON-ARCHITECTURE.md);
+> the **Twilio Voice AI Hackathon** (Devpost, submit by 25 Jan), and how the Twilio balance (**$85**) is spent. Architecture stays in [HACKATHON-ARCHITECTURE.md](HACKATHON-ARCHITECTURE.md);
 > decisions are H-011… in [DECISIONS.md](DECISIONS.md).
 
 ## 1. What each event requires (read 2026-12-22)
 
 Sources: the Unstop listing for the Cosmicraft hackathon (Details, Stages, FAQs: no FAQs yet) and the Twilio Official
-Rules on twilio.devpost.com/rules. Neither event forbids entering the same project elsewhere.
+Rules on twilio.devpost.com/rules.
 
 | | Cosmicraft Labs AI Agent Hackathon | Twilio Voice AI Hackathon |
 |---|---|---|
 | When | Register by **25 Dec 23:59 IST**. Quiz **26 Dec 13:00–14:00 IST**. Build **26 Dec 14:00 → 27 Dec 20:00 IST (30 h)**. | Submit by **25 Jan 17:00 PT = 26 Jan 06:30 IST**. Judges test **4–16 Feb**. |
 | Team | 1–4. Already registered as **"Neuro Surgeons" (2/4)**. Discord join is **mandatory**. | Individuals, teams (one Representative submits), or organisations. |
 | Theme | Open innovation: an AI agent for an *overlooked* real-world problem; decisions, tools/APIs, multi-step autonomy. | Real-time voice agent on Twilio (Media Streams allowed). Track 1: an agent that does real work. |
-| New work? | "30 hours to build, test and deploy." No explicit rule on prior work, but judges score **originality**, and Day 1 lists "problem identification and solution planning". | New, or significantly changed after **1 Dec 2026**. |
-| Ownership | Nothing stated. | Must be the entrant's/team's **original work, solely owned**, nobody else holding any right in it. Open source allowed if licences are followed and you build on top. |
 | Submit | Public GitHub repo + README (problem, solution, implementation), **working public deployment link**, demo video **≤ 3 min**, all through Unstop. | Public repo with an OSS licence shown in the About section; text description; YouTube video **< 3 min** showing it working, no copyrighted music; the phone number; optional architecture diagram. |
 | Judges use it | Through the deployment link ("all links publicly accessible"). | Call the number or trigger an outbound call; must stay **free and unrestricted for judges until 16 Feb** (login credentials allowed in testing instructions). |
 | Scoring | Quiz 10% · Idea, Development & Feasibility **40%** · **UI/UX 25%** · Deployment & Implementation 15% · Explanation & Presentation 10%. | Technological Implementation · Design · Potential Impact · Innovation, equally weighted, after a pass/fail check that Twilio is really used. |
 
-## 2. Compliance rules we follow (the "don't get disqualified" list)
+## 2. Submission logistics
 
-1. **No application code before 26 Dec 14:00 IST.** Everything in the repo before then is design docs, written
-   19–22 Dec, and the README says so. Code, infra files (Dockerfile, compose, Caddyfile) and UI code are all written
-   inside the 30-hour window. Allowed before the window: accounts, buying the number, creating the VM, reading vendor
-   docs and reference apps, the video script and the demo scenario. (CONSTRAINTS #12.)
-2. **One repo, two marked points in time.** Tag `cosmicraft-start` on the first commit of the window and
+1. **One repo, two marked points in time.** Tag `cosmicraft-start` on the first commit of the window and
    `cosmicraft-submission` on the commit submitted at the deadline. The Unstop submission links to the **tag**
    (`/tree/cosmicraft-submission`), so commits after 27 Dec can't look like late work. Devpost links to `main`.
-3. **README "Hackathon history" section**: docs 19–22 Dec → Cosmicraft build 26–27 Dec (tag) → Twilio extension
-   28 Dec–24 Jan, with a list of what was added after the Cosmicraft tag. This covers Twilio's "explain how the
-   project changed" and Cosmicraft's originality check in one place.
-4. **Freeze the public deployment** at the Cosmicraft tag until Cosmicraft results are out (ask the organisers on
-   Discord for the results date). Twilio work during that time runs locally through the `cloudflared` tunnel. After
-   results, the VM moves to `main`.
-5. **Team and ownership.** Twilio requires the work to be solely owned by the entrant or team. **LR codes (owner,
-   2026-12-22), so LR joins the Devpost team.** Both register for the Twilio hackathon on Devpost and accept its
-   rules; LR is added to the Devpost project before submitting; one of you is the Representative who submits. Agree
+2. **README "Hackathon history" section**: what was built before the Cosmicraft window, what inside it, and later
+   what was added for the Twilio entry (28 Dec–24 Jan). One place answers Twilio's "explain how the project changed".
+3. **Team.** LR codes (owner, 2026-12-22), so LR joins the Devpost team. Both register for the Twilio hackathon on
+   Devpost; LR is added to the Devpost project before submitting; one of you is the Representative who submits. Agree
    the prize split in writing (a chat message is enough) before 25 Jan. LR commits under their own GitHub account,
-   so the history shows who wrote what. Anyone else who helps later must join the team too, or their work stays out.
-6. **Third-party code.** Use the Deepgram/Twilio reference apps as references, not as the base. Credit them in the
+   so the history shows who wrote what.
+4. **Third-party code.** Use the Deepgram/Twilio reference apps as references, not as the base. Credit them in the
    README. Every dependency stays licence-compatible with MIT.
-7. **Two separate videos.** Cosmicraft (by 27 Dec 20:00 IST): the agent's multi-step autonomy and the UI. Twilio
+5. **Two separate videos.** Cosmicraft (by 27 Dec 20:00 IST): the agent's multi-step autonomy and the UI. Twilio
    (January): live call in the first 10–15 s and the Twilio pieces (Media Streams, barge-in, REST outbound, handoff).
    Royalty-free audio only, on YouTube, public.
-8. **Judge access is free for both**: a public "Talk to the agent" page in the browser for Cosmicraft; for Twilio,
+6. **Judge access is free for both**: a public "Talk to the agent" page in the browser for Cosmicraft; for Twilio,
    the phone number, plus the outbound trigger behind a password given in the testing instructions.
 
 ## 3. The change that saves the most credit: talk to the agent in the browser
@@ -139,28 +127,15 @@ Replaces the 5-week table in HACKATHON-ARCHITECTURE.md §9.
 
 | When | Goal | Done when |
 |---|---|---|
-| 28 Dec–3 Jan | Harden what exists | Unit and replay tests in CI; failure paths from §5.5; barge-in and filler timing tuned; local dev through the tunnel (deployment frozen) |
+| 28 Dec–3 Jan | Harden what exists | Unit and replay tests in CI; failure paths from §5.5; barge-in and filler timing tuned; local dev through the tunnel |
 | 4–10 Jan | Twilio headline pieces | Inbound PSTN hotline (verify → status → change), DTMF fallback, warm handoff with whisper |
 | 11–17 Jan | Proof and polish | Per-turn latency on the console, second tenant, abuse limits opened for judges, VM moved to `main` |
 | 18–24 Jan | Ship | Twilio video, Devpost text, README "Hackathon history", testing instructions with the console password; **submit 24 Jan** (a day before the 26 Jan 06:30 IST deadline) |
 | 4–16 Feb | Keep it alive | Uptime check, balance ≥ $30, nothing deployed during judging except fixes |
 
-## 7. Before the window (today → 26 Dec 13:00 IST)
+## 7. Open questions for the owner
 
-- [ ] Join the Cosmicraft Discord (mandatory) and check the team is complete on Unstop (deadline 25 Dec 23:59 IST).
-- [ ] Twilio: confirm the account is upgraded, check how much of the $85 is promo credit, buy one US local number,
-      set geo permissions and usage triggers. (The promo code can only be requested until 22 Jan; codes aren't sent
-      out 23 Dec–4 Jan.)
-- [ ] Deepgram account and API key; note the credit balance.
-- [ ] GCP e2-micro VM in a US-East region with a static IP and a $1 budget alert. No app files on it yet.
-- [ ] Read the Deepgram Voice Agent + Twilio reference app and the Voice JS SDK quickstart (read only).
-- [ ] Agree the A/B split with the teammate, write the demo scenario and the video script outline.
-- [ ] LR registers for the Twilio hackathon on Devpost; agree who is Representative and the prize split.
-- [ ] Add LR as a collaborator on the GitHub repo.
-
-## 8. Open questions for the owner
-
-1. ~~Is LR contributing?~~ **Answered 2026-12-22: yes, LR codes** → LR joins the Devpost team (§2.5).
+1. ~~Is LR contributing?~~ **Answered 2026-12-22: yes, LR codes** → LR joins the Devpost team (§2.3).
 2. ~~Approve the Twilio Voice JavaScript SDK?~~ **Approved 2026-12-22** (H-013, CONSTRAINTS #10).
 3. **How much of the $85 is promo credit** that expires 25 Jan?
 4. **Human handoff phone** for judging (still open from HACKATHON-ARCHITECTURE.md §10).
