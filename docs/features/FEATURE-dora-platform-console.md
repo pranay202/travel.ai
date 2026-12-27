@@ -12,7 +12,7 @@ and Dora's performance; a tenant sees its own P&L and only the calls that mentio
 date range and pagination. Owner extra (session request): remove stale data and seeds; test the whole build as a voice
 call with transcript.
 
-## What was built, step by step (all in `6d50a1c`, the first public commit)
+## What was built, step by step (all in `8d18784`, the first public commit)
 
 1. **Platform account.** Migration 004: `tenants.kind`, nullable agent fields, Harborline → `platform` fold
    (FK triggers off for the move), supplier call records deleted, `partner_calls`, `platform_reads`. Seed: platform

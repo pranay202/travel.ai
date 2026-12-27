@@ -30,7 +30,7 @@ Browser → `GET /admin/` (index.html) → `js/app.js` (loads workspace, then ro
 - `.menu-btn { display:none }` lost to `.btn` in the cascade; fixed with `.btn.menu-btn`.
 - First reseed attempt hit a Postgres error ("see server log"), second run passed; cause not confirmed (likely a
   concurrent write from the running services). Re-run if it happens.
-- Headless Chrome cannot reach localhost from the build sandbox, so the taste-skill checker scripts were not run.
+- Headless Chrome cannot reach localhost from the build sandbox, so the design checker scripts were not run.
 
 ## Verified
 - `cd apps/travel-mcp && uv run pytest -q` → 14 passed (3 tool tests + 11 admin API tests incl. password gate).

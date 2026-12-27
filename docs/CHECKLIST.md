@@ -49,6 +49,10 @@ or set `TEST_DATABASE_URL` to an empty database.
 | Console sign-in (RBAC) | signed out: `/admin/` shows only the sign-in form; wrong password → "Email or password not accepted."; platform admin → System → Sharing switches (off asks first, toast says how many excerpts were deleted); tenant user → only its own workspace, `#/p/overview` and `#/t/<other>/…` land on its own overview, a call row opens a drawer with the excerpt only while sharing is on; Sign out → `/admin/api/auth/me` 401 | as described; light, dark and 375 px; console errors only from deliberate 401/403/404 probes |
 | Console as a tenant | switch the workspace to Lumen (then Roadway, Skyline) | Overview: own income / platform fees / profit; Calls: partner rows with no phone, email or transcript; Reservations: each sold by the platform; Flights only for Skyline |
 | Live agent E2E | `uv run travel-core chat` (uses Deepgram credit), book a 3-part trip, then `seed` to reset | greeting "Hi, I'm Dora, your travel assistant…"; read-back with the ₹999 × travellers fee; a 6-character trip reference; one billable `partner_calls` row per tenant (see E2E-RUN-2026-12-26-DORA.md) |
+| Deploy (VM) | `infra/deploy.sh deploy` | ends `health :8010 ok`, `health :8765 ok`, `health :8020 ok`, `== deployed <sha>` |
+| VM services | on the VM: `systemctl is-active travel-voice-gateway travel-console travel-traveller caddy postgresql` | 5× `active` |
+| Public health | `for h in dora console voice; do curl -s -o /dev/null -w "$h %{http_code}\n" https://$h.34-75-118-95.sslip.io/health; done` | `dora 200`, `console 200`, `voice 200` |
+| Public webhook guard | `curl -s -o /dev/null -w %{http_code} -X POST https://voice.34-75-118-95.sslip.io/twiml/inbound` | `403` |
 
 - Before a demo: `uv run travel-core seed --history` (dates are relative to today).
 - Simulator text-mode suite in CI must pass before merge (not built yet).

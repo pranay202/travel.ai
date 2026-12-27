@@ -1,14 +1,43 @@
 # Rollback
 
-How to undo changes, newest first. Git steps use the public commits on `main`. The first public commit, `6d50a1c`,
+How to undo changes, newest first. Git steps use the public commits on `main`. The first public commit, `8d18784`,
 holds all the work up to 2026-12-26, so that part is undone per database below, not commit by commit.
+
+## Public history rewritten for a docs clean-up (2026-12-27)
+
+All five public commits were rewritten (docs and code comments only; authors and dates kept) and force-pushed;
+specs and plans moved into `docs/specs/` and `docs/plans/`. New → old: `8d18784`←`6d50a1c`,
+`c98f1d9`←`91c2f70`, `3b7a36a`←`21fc408`, `712a930`←`b3e3c05`, `276b423`←`01ce9a4`; the `deploy` tag moved with
+`main` and is no longer GPG-signed.
+- **Undo:** the old tips are kept locally only, as branches `backup/github-before-rewrite` (`01ce9a4`) and
+  `backup/dora-web-before-rewrite` (`91c2f70`). `git push --force origin backup/github-before-rewrite:main
+  backup/dora-web-before-rewrite:dora-web`, then re-point `deploy`.
+- **Re-check after:** `git ls-remote origin` shows the expected tips; `uv run pytest -q` passes (code is unchanged
+  apart from comments).
+
+## Hosting: the GCP VM (H-043, 2026-12-27)
+
+Project `travel-ai-519006`, VM `travel-voice` (e2-micro, `us-east1-b`), static IP `travel-voice-ip`, firewall rule
+`allow-web`. Files in `infra/`; record in [features/FEATURE-gcp-deployment.md](features/FEATURE-gcp-deployment.md).
+- **Bad release:** `infra/deploy.sh <older-ref>`; or on the VM
+  `sudo ln -sfn /opt/travel-voice/releases/<old-sha> /opt/travel-voice/current && sudo systemctl restart travel-voice-gateway travel-console travel-traveller`
+  (the last three releases are kept). A migration is not undone by this: restore a dump as below.
+- **Bad data:** `sudo -u travel pg_restore --clean --if-exists -d travel_voice /opt/travel-voice/shared/backups/<file>.dump`
+  (nightly, newest 7).
+- **Take the phone off the VM:** point the Twilio number's Voice webhook back at the local tunnel
+  (`https://<tunnel-host>/twiml/inbound`), or set `CALLS_ENABLED=false` in `shared/.env` and restart the gateway.
+- **Remove everything (stops all cost):** `gcloud compute instances delete travel-voice --zone us-east1-b`,
+  `gcloud compute addresses delete travel-voice-ip --region us-east1`, `gcloud compute firewall-rules delete allow-web`,
+  then delete the uptime checks and the budget in the console. The `deploy` tag can stay (it is only a pointer).
+- **Re-check after any of these:** `curl -fsS https://{dora,console,voice}.<ip>.sslip.io/health`, or for a full removal
+  `gcloud compute instances list` and `gcloud compute addresses list` show nothing.
 
 ## Code
 
-- **Nagpur ⇄ Bangkok seed (`b3e3c05`, H-041):** `git revert b3e3c05`, then `uv run travel-core seed --history`.
+- **Nagpur ⇄ Bangkok seed (`712a930`, H-041):** `git revert 712a930`, then `uv run travel-core seed --history`.
   Seed rows and docs only; no schema change.
-- **Traveller web page, accounts and booking email (PR #1, merge `21fc408`, H-038…H-040):**
-  `git revert -m 1 21fc408`, then undo migration 006 below. `apps/voice-gateway` and the console keep working without
+- **Traveller web page, accounts and booking email (PR #1, merge `3b7a36a`, H-038…H-040):**
+  `git revert -m 1 3b7a36a`, then undo migration 006 below. `apps/voice-gateway` and the console keep working without
   it; the phone path never depended on `apps/traveller`.
 - **Re-check after either:** `uv run pytest -q` and `uv run ruff check .` (CHECKLIST.md has the expected counts).
 

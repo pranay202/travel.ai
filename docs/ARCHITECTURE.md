@@ -56,6 +56,13 @@ a refused item voids the items already made (free, 30 minutes). Detail: FLOW.md 
   transcripts; the courier runs inside the voice-gateway process (or `travel-core courier`) and never on the audio path.
   New outside services: Gmail SMTP and the Telegram Bot API (owner-approved, CONSTRAINTS #10).
 
+## Hosting (2026-12-27, H-042, H-043)
+
+One Google Cloud e2-micro VM (`travel-voice`, `us-east1-b`, free tier) runs Caddy → the three apps under systemd →
+Postgres 18 on the same box. One `sslip.io` host per app: `dora.` (traveller), `console.`, `voice.` (Twilio
+webhooks + `wss /media`). Code arrives by `git archive` (`infra/deploy.sh`), never as a git checkout. Detail:
+[features/FEATURE-gcp-deployment.md](features/FEATURE-gcp-deployment.md).
+
 ## Diagrams
 
 Rebuilt 2026-12-26 for the Dora platform design (`docs/specs/2026-12-26-dora-platform-console-design.md`).

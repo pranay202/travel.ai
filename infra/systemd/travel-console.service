@@ -1,0 +1,27 @@
+# admin console (:8765) (H-042/H-043). Installed by infra/bootstrap.sh; started and restarted by infra/deploy.sh.
+# Runs the console script from the active release. The app binds 127.0.0.1 itself; Caddy is the only public door.
+# The working directory matters: travel_core.env.load_env() finds .env (a symlink to shared/.env) from it.
+[Unit]
+Description=travel.voice.ai admin console (:8765)
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=travel
+Group=travel
+WorkingDirectory=/opt/travel-voice/current
+ExecStart=/opt/travel-voice/current/.venv/bin/console
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+Restart=always
+RestartSec=3
+MemoryHigh=220M
+MemoryMax=300M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

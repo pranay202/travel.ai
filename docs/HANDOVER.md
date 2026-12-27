@@ -2,7 +2,16 @@
 
 ## Where things stand (2026-12-27)
 
-The work below is committed and public on `main` (`b3e3c05`); `prod` holds the same files plus the working history.
+- **Live on GCP since 2026-12-27 (H-043):** `https://dora.34-75-118-95.sslip.io` (traveller page),
+  `https://console.34-75-118-95.sslip.io`, `https://voice.34-75-118-95.sslip.io` (Twilio; +15708322674 now points
+  here, no tunnel needed). VM `travel-voice` runs the `deploy` tag (`276b423`) on a fresh DB with plain `seed`.
+  `infra/` is **not committed yet**. **Owner, still to do:** create the console login on the VM
+  (FEATURE-gcp-deployment.md "Operating it"), rotate the Gmail app password and update `shared/.env`, try sign-in +
+  a call, and check the billing report on 2026-12-28 for the IPv4 SKU. **Lifetime: a day, a week at most**; the IPv4 is the only
+  cost (≈₹10/day, H-043), so delete the VM, IP and firewall rule when done (ROLLBACK.md "Remove everything"). Local phone testing now needs the Twilio
+  webhook switched back (ROLLBACK.md "Hosting").
+
+The work below is committed and public on `main` (`712a930`); `prod` holds the same files plus the working history.
 The 2026-12-27 doc edits (H-042, this condensing) are not committed yet.
 
 - **Built 2026-12-26 (H-039, H-040): traveller accounts and the booking email.** Sign-in by emailed code on
@@ -191,14 +200,13 @@ are in the working history.
    history; authors are the two real humans. Moved
    `backups/`, `*.dump` and `.ua/` from the local-only `.git/info/exclude` into
    `.gitignore`, so the pre-005 dump (traveller PII, CONSTRAINTS #4/#14) cannot be committed from another checkout.
-   Published to `pranay202/travel.ai` (public, MIT) as one commit, `6d50a1c`, dated 2026-12-26. Rewrote the README's
+   Published to `pranay202/travel.ai` (public, MIT) as one commit, `8d18784`, dated 2026-12-26. Rewrote the README's
    "Hackathon history" to stand on its own: the repo starts at one commit and the before/inside-window split. Read the Unstop listing:
    no tech-stack rule; agents are expected to "interact with tools, APIs and external systems" (Twilio fits).
 2. **Left:** `cosmicraft-start` tag not created (DUAL-SUBMISSION-PLAN §2.1); plan step 11 Telegram bot + Gmail
    password rotation; plan step 12 live E2E. No public deployment yet.
 3. **Watch out:** the working history exists only on the local `prod` branch. Publish by putting `prod`'s files on top
    of GitHub's `main` (`git commit-tree prod^{tree} -p origin/main`, then a plain push); never push `prod` itself.
-   DECISIONS/HANDOVER model attribution is kept (CONSTRAINTS #13).
 4. **Touched:** `.gitignore`, `README.md` (Hackathon history), `docs/HANDOVER.md`,
    `apps/console/.../admin_static/index.html`.
 
@@ -235,14 +243,14 @@ are in the working history.
 ### 2026-12-27 — merged origin/main into prod
 1. **Did:** merged `origin/main` (PR #1 `dora-web`: `apps/traveller` web page, traveller sign-in, booking email) into
    `prod`. GitHub's `main` has its own history, so `--allow-unrelated-histories`; each add/add conflict was redone as
-   a 3-way merge with `6d50a1c` (= prod's files bar HANDOVER) as base — all clean. The
+   a 3-way merge with `8d18784` (= prod's files bar HANDOVER) as base — all clean. The
    Nagpur ⇄ Bangkok WIP was stashed and restored; its decision is renumbered **H-041** (main took H-038–H-040).
 2. **Left:** nothing from this note is local-only any more: the Nagpur seed was committed and published to
-   `origin/main` as one ordinary commit on top of `21fc408` (no force-push; Likita's `91c2f70` keeps its authorship).
+   `origin/main` as one ordinary commit on top of `3b7a36a` (no force-push; Likita's `c98f1d9` keeps its authorship).
    The local `main` branch is an old branch and was not touched. Hosting decided (H-042, CONSTRAINTS
    #10): one e2-micro in `us-east1`, systemd not Docker, $5 budget alert; the VM itself is not created yet and the
    H-042 doc edits are uncommitted.
-3. **Watch out:** `prod` now has `6d50a1c`/`91c2f70` as ancestors — never push `prod` to `origin/main`; publish as
+3. **Watch out:** `prod` has the pre-2026-12-27 public commits as ancestors — never push `prod` to `origin/main`; publish as
    in the 2026-12-26 note. `uv run pytest -q` =
    425 passed with `PATH=/usr/lib/postgresql/18/bin:$PATH`; `ruff check .` clean.
 4. **Touched:** merge commit; `docs/CHECKLIST.md` (test count), `docs/DECISIONS.md` (H-041), this note.
@@ -251,9 +259,31 @@ are in the working history.
 1. **Did:** condensed the 19–25 Dec session notes into one section; removed the hackathon rule and violation text from
    README, CONSTRAINTS #12, DECISIONS H-011/H-012/H-015/H-016/H-017, DUAL-SUBMISSION-PLAN (§2 is now logistics, old
    §7 checklist gone) and HACKATHON-ARCHITECTURE; replaced every unpublished commit hash: ROLLBACK now undoes code via
-   public commits (`b3e3c05`, `21fc408`) and databases via dumps/SQL, and the feature files point at `6d50a1c`.
+   public commits (`712a930`, `3b7a36a`) and databases via dumps/SQL, and the feature files point at `8d18784`.
 2. **Left:** these edits are uncommitted and unpublished; README "Hackathon history" keeps the before/inside-window
    lists, and the Nagpur seed is now listed under "inside".
 3. **Watch out:** finer-grained rollback than the public commits needs the local `prod` history.
 4. **Touched:** README.md, docs/{CONSTRAINTS,DECISIONS,DUAL-SUBMISSION-PLAN,HACKATHON-ARCHITECTURE,ROLLBACK,HANDOVER,
    CHECKLIST}.md, three feature files, two plans.
+
+### 2026-12-27 — first GCP deployment
+1. **Did:** tagged `deploy` → `276b423` (pushed); wrote `infra/` (bootstrap, deploy, Caddyfile, systemd, backup);
+   created static IP, `allow-web` firewall and e2-micro `travel-voice`; migrated + seeded (no history); all three
+   hosts 200 over Let's Encrypt; Twilio webhook repointed; uptime checks + email alert; ₹85 budget (INR account).
+2. **Left:** owner console login, Gmail password rotation, sign-in/talk test, real phone call, billing check after
+   24 h; commit `infra/` + these docs when the owner says.
+3. **Watch out:** traveller `WEB_ALLOWED_HOSTS` must keep `127.0.0.1` or deploy health checks fail; DB login is a
+   superuser over peer auth (H-043); 413 MB RAM free at idle, so watch memory during calls.
+4. **Touched:** `infra/**`, docs (DECISIONS H-043, ROLLBACK, CHECKLIST, ARCHITECTURE, HANDOVER,
+   features/FEATURE-gcp-deployment.md); GCP project `travel-ai-519006`; Twilio number webhook; git tag `deploy`.
+
+### 2026-12-27 — public history docs clean-up
+1. **Did:** rewrote the five public commits (docs and code comments only; authors and dates kept) and force-pushed
+   `main`, `dora-web` and the `deploy` tag; moved specs/plans to `docs/specs/` and `docs/plans/`; applied the same
+   clean-up to this working tree and mapped old public SHAs to new ones (table in ROLLBACK.md).
+2. **Left:** commit this working tree when the owner says; the VM still runs the release built from the old `deploy`
+   commit (same code, only comments differ), so redeploying is optional.
+3. **Watch out:** never push `prod`, `submission` or `backup/*`: they carry the pre-rewrite history. PR #1 on GitHub
+   still points at the old `dora-web` commit until GitHub Support purges it. `deploy` is no longer GPG-signed.
+4. **Touched:** README.md, docs/**, `.gitignore`, comments in `travel_core/delivery/__init__.py` and migrations
+   003–005; GitHub `main`, `dora-web`, tag `deploy`.

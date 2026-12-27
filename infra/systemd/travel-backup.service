@@ -1,0 +1,11 @@
+# Nightly pg_dump of travel_voice into /opt/travel-voice/shared/backups (keeps 7). Triggered by travel-backup.timer.
+[Unit]
+Description=travel.voice.ai nightly database backup
+Requires=postgresql.service
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=travel
+Group=travel
+ExecStart=/usr/local/bin/travel-backup

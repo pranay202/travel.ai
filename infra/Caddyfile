@@ -1,0 +1,22 @@
+# TLS front door for the travel.voice.ai VM. bootstrap.sh replaces __SSLIP__ with <ip-with-dashes>.sslip.io and
+# installs this as /etc/caddy/Caddyfile. Caddy gets a Let's Encrypt certificate per host on first request.
+# Each app listens on 127.0.0.1 only (see each app's main()); Caddy adds X-Forwarded-For, which uvicorn trusts from
+# 127.0.0.1 by default, so per-client caps see the real caller address. WebSockets (/talk, /media) pass through as-is.
+
+# Traveller "Talk to Dora" page (apps/traveller). WEB_ALLOWED_HOSTS must name this host.
+dora.__SSLIP__ {
+	encode gzip
+	reverse_proxy 127.0.0.1:8020
+}
+
+# Admin console (apps/console). CONSOLE_SECURE_COOKIES=1 because the app sees plain http from Caddy.
+console.__SSLIP__ {
+	encode gzip
+	reverse_proxy 127.0.0.1:8765
+}
+
+# Twilio edge (apps/voice-gateway): /twiml/* webhooks and the wss /media stream. PUBLIC_HOST must equal this host,
+# because webhook signatures and stream URLs are built from it.
+voice.__SSLIP__ {
+	reverse_proxy 127.0.0.1:8010
+}

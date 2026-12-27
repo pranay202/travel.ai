@@ -323,7 +323,7 @@ and make the type readable to architecture-diagram norms. The old files used 7�
 per archify page. New type scale: 28 px title, 17 px node titles, 14 px minimum for body and edge labels, dark text on
 light tints (contrast > 9:1), system fonts only; the HTML never scales below 86 % of native width, so text stays ≥ 12 px.
 The script estimates every label's width and warns when one may overflow its box. **Rejected:** keeping archify /
-diagram-design (branding, tiny type, regeneration depends on globally installed skills); Graphviz or Mermaid
+diagram-design (branding, tiny type, regeneration depends on globally installed tools); Graphviz or Mermaid
 (new dependency or CDN script, less control over label placement). **Supersedes:** D-013.
 
 ### H-029 · 2026-12-26 · Dora is the platform's agent; Harborline folds into it
@@ -471,3 +471,30 @@ websocket for the whole call, Postgres has to live somewhere, and traffic is a f
   allowance was reportedly cut in 2026, so not dependable); Hetzner (best paid value at ≈€4–5/month, but a new
   vendor).
 - **Growth path:** resize the same VM to e2-small (≈$12/month) if memory runs out; ask first, per CONSTRAINTS #10.
+
+### H-043 · 2026-12-27 · First GCP deployment: `deploy` tag, plain seed, peer-auth Postgres
+Carries out H-042. Owner choices: deploy the `deploy` tag (annotated, on `main` @ `276b423`); a fresh database with
+`travel-core migrate` + `travel-core seed` only (supplier inventory and 15 trips, **no** `--history`, nothing copied
+from local); point +15708322674 at the VM; keep a static IP and accept a possible ≈$3.65/month IPv4 charge.
+- **Budget alert ₹85 (≈$1 at BUSINESS's ₹85/USD), not H-042's $5:** the owner asked for $1; the billing account is in
+  INR, which is why `--budget-amount=1USD` was refused.
+- **Hosts:** `dora.` / `console.` / `voice.34-75-118-95.sslip.io`, one per app, so no path rewriting and each app keeps
+  its own `/health` and `/static`.
+- **DB login `travel` is a Postgres superuser, reachable only over the unix socket by the OS user `travel` (peer
+  auth, no password anywhere).** Same as local dev: migration 004 sets `session_replication_role`, and migrations
+  grant the roles they create to `current_user`. Tenant queries still run as `travel_app` etc. via `SET LOCAL ROLE`.
+  **Accepted cost:** a bug in app code holds a superuser connection; splitting a migration login from a
+  non-superuser app login is the follow-up if this host outlives the hackathons.
+- **`WEB_ALLOWED_HOSTS` also names `127.0.0.1`** so `deploy.sh` can check `/health` on the VM; the port is bound
+  to localhost, so only processes on the VM can use that name.
+- **Postgres 18 from PGDG** (matches local 18.7 that the tests run on), not Ubuntu's 16; **Caddy from Ubuntu's
+  repository** (no extra apt source); uv pinned to 0.12.23 (the lockfile's version).
+- **Infra files are not in the `deploy` tag.** `infra/` lives in the working tree until the owner says to commit.
+- **Cost settled 2026-12-27 (owner: "everything no cost"; lives a day, a week at most).** Google's VPC pricing bills
+  an in-use external IPv4 at $0.005/h and the Free Tier page does not waive it; everything else here is inside the
+  Free Tier (only e2-micro on the billing account, 30 GB pd-standard, <1 GB egress). No $0 way round it on GCP: no
+  public IP means no outbound internet, and Cloud NAT costs more. A week ≈ $0.84 ≈ ₹71, under the ₹85 alert, so the
+  VM stays and is **deleted when the owner is done** (ROLLBACK.md "Remove everything"). Never detach the static IP
+  while keeping it reserved: unattached it bills at $0.01/h. Oracle Always Free (true $0) was not worth a new vendor
+  for one week.
+
