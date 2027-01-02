@@ -9,10 +9,10 @@ The companies on the platform (**tenants**) supply the services: in the demo, **
 the platform ₹999 a month plus ₹12 per call minute on calls that booked its services, and sees its own P&L and the
 calls that mentioned it in the console; the platform sees everything.
 
-> **Model change (2026-12-26):** sections further down that still describe Skyline owning the number, agents
-> "Maya" and "Theo", or `ADMIN_TENANT_ID` predate the platform model. The current design is
-> [docs/specs/2026-12-26-dora-platform-console-design.md](docs/specs/2026-12-26-dora-platform-console-design.md);
-> a recorded live run is [docs/E2E-RUN-2026-12-26-DORA.md](docs/E2E-RUN-2026-12-26-DORA.md).
+> **Model change (2026-12-26):** the platform owns the number and the one agent, Dora; the suppliers have none.
+> Design: [docs/specs/2026-12-26-dora-platform-console-design.md](docs/specs/2026-12-26-dora-platform-console-design.md);
+> a recorded live run: [docs/E2E-RUN-2026-12-26-DORA.md](docs/E2E-RUN-2026-12-26-DORA.md). The diagrams in
+> [docs/diagrams/](docs/diagrams/) were redrawn against the code on 2026-12-27.
 
 This README explains in plain language how the system works: which part does what, how the AI "thinks", which
 language model it uses and why, and how a phone call goes from a ringing phone to a booking in the database.
@@ -43,7 +43,6 @@ language model it uses and why, and how a phone call goes from a ringing phone t
 13. [What is built and what is not](#what-is-built-and-what-is-not)
 14. [Glossary](#glossary)
 15. [Further reading](#further-reading)
-16. [Hackathon history](#hackathon-history)
 
 ---
 
@@ -55,7 +54,7 @@ Think of a small call centre with four workers:
 - **The relay desk (our `voice-gateway`)** passes those packets back and forth between the switchboard and the
   agent, and makes sure only genuine calls get through.
 - **The agent (Deepgram Voice Agent)** listens to you, thinks with a language model, and speaks back.
-- **The back office (our `travel-core` tool gateway + mock airline + Postgres)** holds the real data: flights,
+- **The back office (our `travel-core` tool gateway + mock suppliers + Postgres)** holds the real data: flights,
   bookings, prices and policies. The agent cannot touch that data directly. It has to ask the back office through a
   fixed set of forms ("tools"), and the back office checks every request.
 
@@ -76,9 +75,9 @@ and the **admin console** shows it to the travel company.
 | **Language model (LLM)** | Claude Haiku 5.5, with GPT-5.4-mini as backup, hosted by Deepgram | Decides what to say next and which tool to use | external (inside Deepgram) |
 | **VoiceAgentSession** | Our client for Deepgram | Sends the agent's instructions, forwards audio, answers tool requests, says "one moment" while a tool runs | [`session.py`](packages/travel-core/travel_core/voice/session.py) |
 | **Tool gateway / Conversation** | Our rule-keeper, one Conversation per call | The only door from the AI to travel data. Validates every tool call, checks the caller is verified, holds quotes until the caller says yes, writes an audit row | [`gateway.py`](packages/travel-core/travel_core/tools/gateway.py) |
-| **Mock airline** | A pretend airline on Postgres tables | Searches flights, quotes prices and fees, makes bookings, changes and cancellations | [`mock.py`](packages/travel-core/travel_core/travel/mock.py) |
+| **Mock suppliers** | A pretend airline, hotel chain and car rental firm on Postgres tables, each its own tenant | Search, quote prices and fees, make, change and cancel reservations | [`mock.py`](packages/travel-core/travel_core/travel/mock.py) |
 | **Postgres** | The one database | Stores companies, flights, bookings, calls, transcripts, tool calls. Row-level security keeps each company's rows apart | [`migrations/`](packages/travel-core/travel_core/migrations) |
-| **Admin console** | Read-only web dashboard | Shows calls, transcripts, KPIs, bookings, customers and the agent's setup to the travel company | [`apps/console`](apps/console) |
+| **Admin console** | Web dashboard with a sign-in per user | Shows the platform calls, transcripts, KPIs, P&L, bookings, customers and Dora's setup; each supplier sees only its own workspace | [`apps/console`](apps/console) |
 | **travel-core CLI** | Command-line tool | Creates the tables, loads demo data, cancels a flight for a demo, lets you type to the agent | [`cli.py`](packages/travel-core/travel_core/cli.py) |
 
 ---
@@ -87,7 +86,8 @@ and the **admin console** shows it to the travel company.
 
 ```mermaid
 flowchart TB
-    caller(["📞 Caller"])
+    caller(["📞 Phone caller"])
+    web(["💻 Web traveller<br/>(signed in by emailed code)"])
 
     subgraph twilio["Twilio (cloud)"]
         num["Phone number"]
@@ -99,6 +99,10 @@ flowchart TB
         bridge["Bridge<br/>(one per call)"]
     end
 
+    subgraph tw["traveller web page (our server)"]
+        talk["Talk<br/>WS /talk, speech or text"]
+    end
+
     subgraph dg["Deepgram Voice Agent (cloud)"]
         ears["👂 Listen<br/>Flux speech-to-text"]
         brain["🧠 Think<br/>LLM: Claude Haiku 5.5<br/>backup: GPT-5.4-mini"]
@@ -108,28 +112,37 @@ flowchart TB
     subgraph core["travel-core (our library)"]
         session["VoiceAgentSession"]
         tools["Tool gateway<br/>(rules + audit)"]
-        airline["Mock airline"]
+        hop["Supplier hop<br/>(grant check)"]
+        suppliers["Mock flights, hotels, cars<br/>(supplier tenants)"]
+        courier["Courier<br/>(outbox sender)"]
     end
 
     db[("Postgres<br/>one database,<br/>rows split by company")]
-    console["Admin console<br/>(read-only)"]
+    console["Admin console<br/>(sign-in per user)"]
+    mail["Gmail SMTP ·<br/>Telegram"]
 
     caller <--> num
     num -->|"step 1: call arrives"| hook
     hook -->|"step 2: stream the audio to /media"| ms
     ms <-->|"step 3: audio both ways"| bridge
+    web <-->|"audio or text"| talk
     bridge <--> session
+    talk <--> session
     session <-->|"audio + events"| ears
     ears --> brain --> mouth
     brain -->|"tool request"| session
-    session --> tools --> airline --> db
-    tools -->|"call record, audit"| db
+    session --> tools --> hop --> suppliers --> db
+    tools -->|"call record, audit, outbox"| db
+    db --> courier --> mail
     db --> console
+```
+
 ```
 
 Two things to notice:
 
-- **The audio never stops for the database.** Audio flows Twilio ⇄ Bridge ⇄ Deepgram on its own path. Tool calls
+- **The audio never stops for the database.** Audio flows Twilio ⇄ Bridge ⇄ Deepgram (or browser ⇄ Talk ⇄
+  Deepgram) on its own path. Tool calls
   and record-keeping run as separate background tasks, so a slow database query can't make the caller hear silence
   or stutter.
 - **The AI never talks to the database.** The LLM can only *ask* for a tool. Our code decides whether to run it.
@@ -162,14 +175,14 @@ sequenceDiagram
     B->>DB: insert live call row (conversations)
     B->>D: connect, send Settings (prompt, tools, voice, greeting)
     D-->>B: SettingsApplied
-    D-->>C: "Hi, this is Maya from Skyline Airways. How can I help with your trip?"
+    D-->>C: "Hi, I'm Dora, your travel assistant. How can I help with your trip?"
 ```
 
 What each step protects:
 
 - **Signature check (step 3):** only Twilio can call the webhook. A stranger posting fake data gets a 403.
 - **Tenant from the dialled number (steps 5–6):** the company is decided by *which number was called*, never by
-  anything the caller says. Saying "I'm calling Harborline" on Skyline's line changes nothing.
+  anything the caller says. Saying "I'm calling Skyline" changes nothing: the platform number is the platform.
 - **Signed token (steps 7–9):** the `/media` WebSocket is public. The webhook signs `(conversation_id, tenant_id)`
   with a secret, and the Bridge refuses any stream whose token doesn't match or is older than two minutes. So nobody
   can open a stream and claim to be another company. ([`stream_auth.py`](apps/voice-gateway/src/voice_gateway/stream_auth.py))
@@ -223,9 +236,9 @@ flowchart TB
     think{"🧠 THINK · LLM<br/>reads: rules + persona +<br/>conversation so far +<br/>list of 22 tools"}
     think -->|"just answer"| speak
     think -->|"needs data"| fc["FunctionCallRequest<br/>e.g. find_booking(...)"]
-    fc --> ours["Our code runs the tool<br/>(tool gateway → mock airline)"]
+    fc --> ours["Our code runs the tool<br/>(tool gateway → mock suppliers)"]
     ours -->|"FunctionCallResponse (JSON result)"| think
-    speak["🗣️ SPEAK · Deepgram Aura-2<br/>turns the reply into a voice<br/>(Maya = thalia, Theo = orion)"]
+    speak["🗣️ SPEAK · Deepgram Aura-2<br/>turns the reply into a voice<br/>(Dora = thalia)"]
     speak --> out["Agent's voice back<br/>to the caller"]
 ```
 
@@ -234,8 +247,8 @@ flowchart TB
 At the start of each call our code sends a **Settings** message ([`settings.py`](packages/travel-core/travel_core/voice/settings.py)).
 It contains:
 
-1. **Who it is.** "You are Maya, the voice agent for Skyline Airways", plus the company's persona ("warm, calm and
-   efficient…").
+1. **Who it is.** "You are Dora, the travel assistant of travel.voice.ai, a travel platform…", plus the persona
+   ("warm, calm and resourceful…").
 2. **How to talk on a phone.** Short sentences, one question at a time, no lists or symbols, say times and amounts the
    way people do, spell booking references with the phonetic alphabet (Bravo, Romeo, Victor…).
 3. **Rules it must never break.** Verify the caller before discussing a booking. Only state prices and policies a
@@ -243,8 +256,8 @@ It contains:
    commit. Never take card numbers. Offer a person if the caller is upset or asks twice.
 4. **The tools** it may use, each with a description and the exact fields it needs (generated from Python classes,
    see [§7](#7-the-agents-tools)).
-5. **The greeting** to speak first, and **key terms** that help the speech-to-text recognise names like "Skyline"
-   and "Maya" and words like "rebook" and "Flex".
+5. **The greeting** to speak first, and **key terms** that help the speech-to-text recognise names like
+   "travel.voice.ai" and "Dora" and words like "rebook" and "Flex".
 
 ### Little things that make it feel natural
 
@@ -264,7 +277,7 @@ It contains:
 |---|---|---|
 | Speech-to-text (ears) | **Deepgram Flux** (`flux-general-en`) | `VoiceConfig.listen_model` |
 | Language model (brain) | **Claude Haiku 5.5** (`claude-haiku-5-5`, by Anthropic), with **GPT-5.4-mini** (by OpenAI) as the backup, both run by Deepgram | `VoiceConfig.think_models` |
-| Text-to-speech (mouth) | **Deepgram Aura-2**, voice chosen per company: `aura-2-thalia-en` (Skyline/Maya), `aura-2-orion-en` (Harborline/Theo) | `tenants.voice` in the database |
+| Text-to-speech (mouth) | **Deepgram Aura-2**, voice set on the agent's account: `aura-2-thalia-en` (Dora) | `tenants.voice` in the database |
 
 ### Why a *small, fast* language model
 
@@ -342,7 +355,7 @@ sequenceDiagram
     participant D as Deepgram (LLM)
     participant S as VoiceAgentSession
     participant G as Conversation<br/>(tool gateway)
-    participant A as Mock airline
+    participant A as Mock supplier<br/>(via the hop)
     participant DB as Postgres
 
     D->>S: FunctionCallRequest: search_flights {origin: "Delhi", destination: "Bengaluru"}
@@ -402,7 +415,7 @@ stateDiagram-v2
   agreement to a price the caller hasn't heard.
 - "Yes" means yes, yeah, sure, correct, confirm, go ahead… with **no** hedge word (no, not, wait, actually, but,
   maybe, which…). The *latest* words win, so "yes… no, wait" is a no.
-- At commit, the mock airline refuses if the price, seats or booking changed since the quote. **The caller pays what
+- At commit, the mock supplier refuses if the price, seats or booking changed since the quote. **The caller pays what
   was read out.**
 - **Writes happen once.** The confirmation id is the idempotency key, so a retry after a timeout returns the first
   result instead of booking twice.
@@ -427,21 +440,30 @@ See [§9](#9-many-companies-one-system).
 
 ```mermaid
 flowchart LR
-    n1["📞 Skyline's number"] --> r["resolve_tenant()<br/>the only lookup allowed<br/>across companies"]
-    n2["📞 Harborline's number"] --> r
-    r --> t1["tenant = skyline<br/>Maya · thalia voice · INR"]
-    r --> t2["tenant = harborline<br/>Theo · orion voice · USD"]
-    t1 --> tx["tenant_tx(tenant)<br/>SET ROLE travel_app<br/>app.tenant_id = …"]
-    t2 --> tx
-    tx --> rls[("Postgres row-level security:<br/>every table has tenant_id,<br/>every query sees only<br/>that company's rows")]
+    n1["📞 the platform number"] --> r["resolve_tenant()<br/>the only lookup allowed<br/>before a company is known"]
+    w["💻 web page"] --> pt["platform_tenant()"]
+    r --> t1["tenant = platform<br/>Dora · thalia voice · INR"]
+    pt --> t1
+    t1 --> tx["tenant_tx(platform)<br/>SET ROLE travel_app<br/>app.tenant_id = …"]
+    t1 --> hop["Supplier hop<br/>both sides must grant<br/>the pair + item kind"]
+    hop --> sx["tenant_tx(skyline / lumen / roadway)<br/>audit row: supplier_calls"]
+    tx --> rls[("Postgres row-level security:<br/>every tenant table has tenant_id,<br/>every query sees only<br/>one company's rows")]
+    sx --> rls
 ```
 
-- The company is decided **only** from the dialled number on a signature-checked Twilio request (or, later, from a
-  server-side outbound job), never from caller input.
-- Every database query in the app goes through `tenant_tx()` ([`db.py`](packages/travel-core/travel_core/db.py)). It
-  switches to a restricted database role and sets the current company. Postgres **row-level security** then hides
-  every other company's rows, on every table. Even a buggy query can't leak across companies.
-- The same rule applies to the admin console: it shows one company (`ADMIN_TENANT_ID`).
+- One platform account (travel.voice.ai) owns the phone number, the one agent **Dora**, the calls, customers and
+  trips. Skyline Airways, Lumen Hotels and Roadway Rentals are **suppliers**: they hold their own flights, rooms, cars
+  and reservations, and have no agent.
+- The company is decided **only** from the dialled number on a signature-checked Twilio request (the web page is
+  always the platform), never from caller input.
+- Every database query goes through `tenant_tx()` ([`db.py`](packages/travel-core/travel_core/db.py)). It switches to
+  a restricted database role and sets the current company. Postgres **row-level security** then hides every other
+  company's rows. The supplier hop ([`suppliers.py`](packages/travel-core/travel_core/tools/suppliers.py)) is the only
+  code that opens a supplier's transaction during a call, and only when both sides granted it.
+- The admin console follows the same rule: each read is one tenant's transaction; the Platform pages read the
+  platform and each supplier in turn and leave an audit row (`platform_reads`) in each supplier they read.
+- Logins (console users and web travellers) live under their own database roles; the role the agent's code uses
+  cannot read them.
 
 ---
 
@@ -457,11 +479,18 @@ erDiagram
     conversations ||--o{ call_turns : "transcript"
     conversations ||--o{ tool_calls : "audit"
     conversations ||--o{ pending_confirmations : "quotes"
-    tenants ||--o{ travel_flights : "sells"
-    tenants ||--o{ travel_bookings : "holds"
-    travel_bookings ||--o{ travel_passengers : "has"
-    travel_customers ||--o{ travel_bookings : "makes"
     conversations }o--o| travel_customers : "caller"
+    travel_customers ||--o{ travel_trips : "books"
+    travel_trips ||--o{ travel_trip_items : "flight / stay / car"
+    travel_trips ||--o{ travel_trip_travellers : "who travels"
+    travel_customers ||--o{ traveller_contacts : "verified email / Telegram"
+    traveller_contacts ||--o{ traveller_messages : "outbox"
+    conversations ||--o{ partner_calls : "supplier's copy (in its tenant)"
+    travel_customers |o--o| traveller_accounts : "web sign-in"
+```
+
+The full model, with every column, is [docs/diagrams/06-erd.html](docs/diagrams/06-erd.html).
+
 ```
 
 | What | Where | Example |
@@ -481,12 +510,15 @@ is the excerpt switch below. Its pages:
 
 | Page | Shows |
 |---|---|
-| **Overview** | KPIs and charts for the last N days |
-| **Calls** | every call, live ones marked; a side drawer with the transcript and tool timeline |
-| **Customers / Bookings / Flights** | the company's travel data |
-| **Agent performance** | agent name, voice, speech model, LLM chain and greeting (read from the same code the gateway runs, not a copy); tool usage and errors; reply-delay histogram; intent × outcome; interruptions |
+| **Overview** | platform income, cost, profit and margin; charts per day |
+| **Calls** | every call (phone or web), live ones marked; a side drawer with the transcript, tool timeline, per-supplier panel, web account and email status |
+| **Tenants** | each supplier's plan fee, billed minutes, income and profit; a row opens that supplier's workspace |
+| **Bookings / Customers** | every trip with each item's supplier and confirmation and whether it was emailed; customers with calls, trips and web account |
+| **Dora** | agent name, voice, speech model, LLM chain and greeting (read from the same code the gateway runs, not a copy); tool usage and errors; reply-delay histogram; intent × outcome; interruptions |
 | **Write actions** | every quote the agent read back (prepare) and what became of it (committed, superseded, expired) |
-| **System health** | whether the voice-gateway is up, and its call caps |
+| **System health** | whether the voice-gateway is up, its call caps, row counts per tenant |
+| **Sharing** | the per-supplier call-excerpt switch (below) |
+| **Tenant workspace** | one supplier as it sees itself: its money, its calls (`partner_calls`), its reservations, its flights |
 
 ### Signing in to the console
 
@@ -537,7 +569,11 @@ travel.voice.ai/
 │   ├── console/                    admin console (FastAPI, port 8765)
 │   │   └── src/travel_console/
 │   │       ├── server.py           serves /admin/ and its static files
-│   │       ├── admin_api.py        read-only JSON API (/admin/api/*)
+│   │       ├── auth.py             sign-in, sessions, platform_admin / tenant_user checks, CSRF
+│   │       ├── admin_api.py        shared API pieces: period, pager, one-tenant reader
+│   │       ├── platform_api.py     /admin/api/platform/* (every tenant, merged; audited)
+│   │       ├── tenant_api.py       /admin/api/tenant/{id}/* (one supplier)
+│   │       ├── money.py            P&L rules in SQL
 │   │       └── admin_static/       the browser UI (vanilla JS, charts, views)
 │   └── traveller/                  "Talk to Dora" web page for travellers (FastAPI, port 8020, no Twilio)
 │       └── src/traveller_web/
@@ -553,16 +589,24 @@ travel.voice.ai/
 │           ├── voice/settings.py   prompt, rules, models, voice, greeting
 │           ├── tools/definitions.py  the 22 tools and their fields
 │           ├── tools/gateway.py    the rule-keeper: verification, prepare/commit, audit, call record
+│           ├── tools/trip_tools.py  search / prepare / commit a trip of flights, stays and cars
+│           ├── tools/suppliers.py  the supplier hop: grant checks, audit, partner_calls at hang-up
 │           ├── tools/text.py       spoken-reference parsing, yes-detection, redaction
 │           ├── travel/backend.py   the contract any airline system must meet
-│           ├── travel/mock.py      the mock airline on Postgres
+│           ├── travel/mock.py      the mock suppliers on Postgres (flights, hotels, cars)
+│           ├── travel/trips.py     the platform's trips (TripStore)
 │           ├── travel/seed.json    demo companies, flights, bookings, policies
 │           ├── calls.py            the call record: intent, outcome, latency, cost
+│           ├── billing.py          plan fee, per-minute charge, USD→INR
+│           ├── access.py           console passwords, lockout, sessions
+│           ├── travellers.py       web sign-in codes, accounts, sessions
+│           ├── delivery/           traveller contacts, the outbox, the courier (SMTP + Telegram)
 │           ├── db.py               connection pool, tenant_tx (row-level security), migrations
 │           ├── migrations/*.sql    the one database schema
 │           ├── demo_history.py     60 days of fake calls for the console
-│           └── cli.py              migrate / seed / cancel-flight / chat
-├── docs/                           plans, decisions, flows, constraints, test scenarios
+│           └── cli.py              migrate / seed / console-user / courier / cancel-flight / chat
+├── docs/                           plans, decisions, flows, constraints, diagrams, test scenarios
+├── infra/                          the GCP VM: bootstrap, deploy, Caddyfile, systemd units, backups
 ├── postman/                        request collection for the gateway endpoints
 └── pyproject.toml                  uv workspace: one lockfile, one virtualenv
 ```
@@ -574,7 +618,7 @@ replacing one side.
 
 Inside travel-core the same idea repeats: the tool gateway only knows the `TravelBackend` *contract*
 ([`backend.py`](packages/travel-core/travel_core/travel/backend.py): "search flights", "quote a change", "execute
-this quote with this idempotency key"…). The voice-gateway's `main.py` is what plugs the mock airline into it. A real
+this quote with this idempotency key"…). The voice-gateway's and the traveller page's `main.py` are what plug the mock suppliers into it. A real
 booking system (a GDS) would be a second implementation of that contract, with no change to the tools or the rules.
 
 Who imports whom (from the knowledge graph):
@@ -589,7 +633,12 @@ flowchart LR
     mock["travel/mock.py"] -.->|implements| backend
     gateway --> calls["calls.py"] & db["db.py"]
     mock --> db
-    console["console admin_api.py"] --> db & settings
+    console["console platform_api.py / tenant_api.py"] --> db & settings
+    traveller["traveller main.py"] --> talk["talk.py"]
+    talk --> session
+    traveller --> mock
+    gateway --> hop["tools/suppliers.py"] --> mock
+    gateway --> delivery["delivery/store.py"] --> db
 ```
 
 ---
@@ -669,7 +718,7 @@ uv run pytest -q
 | Inbound phone call: webhook, signed stream, audio bridge, barge-in, caps | ✅ built, tested with a fake Deepgram; a real call on the new bridge is not yet verified |
 | Deepgram session: prompt, tools, filler, cancelled tool calls, keep-alive | ✅ built |
 | Tool gateway: verification, prepare/commit consent, idempotent writes, redaction, audit | ✅ built |
-| Mock airline, two demo companies, seed data | ✅ built |
+| Mock suppliers (flights, hotels, cars), the platform account, seed data | ✅ built |
 | Call records and admin console | ✅ built |
 | Type-to-the-agent CLI (`travel-core chat`) | ✅ built |
 | Outbound "your flight was cancelled" call | 🟡 prompt and `cancel-flight` command exist; placing the Twilio call is not built |
@@ -720,28 +769,6 @@ Known limits: one flight per booking, one-way, all passengers move together; the
 | [packages/travel-core/README.md](packages/travel-core/README.md) | The core library: rules it enforces, how to connect a bridge |
 
 ---
-
-## Hackathon history
-
-This project is entered in the **Cosmicraft Labs AI Agent Hackathon** (build window 2026-12-26 14:00 IST to
-2026-12-27 20:00 IST) and the **Twilio Voice AI Hackathon**.
-
-**This repository begins at a single commit made on 2026-12-26.** The work inside it is older than that commit, so
-the git history is not a record of when anything was written — this section is. Nothing is backdated: the commit
-carries its real date, and so do the dates below.
-
-**Built before the Cosmicraft window (2026-12-19 to 2026-12-26 14:00 IST):** the architecture plan and decision log,
-the voice-gateway (signed Twilio webhook, Media Streams ⇄ Deepgram bridge), the `travel-core` library (Deepgram
-session, tool gateway with verification and prepare/commit consent, mock airline, call records, CLI), the admin
-console, multi-tenant trips with supplier reservations, Dora as the platform agent, the platform console (tenant
-workspaces, P&L, billing rules, date ranges), the seed data and test scenarios. The design and the first six steps of
-console RBAC, tenant call excerpts and traveller delivery were written before 14:00 IST as well.
-
-**Built inside the window (from 2026-12-26 14:00 IST):** the console sign-in screen, the per-tenant sharing switches
-and the tenant call-excerpt drawer; the fix that still delivers a trip summary when a Telegram link is opened before
-hang-up; the regression tests for the RBAC and traveller-delivery dangers; and the "Talk to Dora" web page
-(`apps/traveller`), its traveller accounts, and the booking confirmation email; the Nagpur ⇄ Bangkok via Delhi trip
-inventory. More to be added as the window runs.
 
 ## Licence
 

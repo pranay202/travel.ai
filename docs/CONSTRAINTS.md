@@ -43,9 +43,7 @@ Read before any change. If a task would break one, stop and ask.
     Cloud NAT, a balanced/SSD disk, a region outside the free tier, or resizing past e2-micro (e2-small ≈$12/month
     is the agreed next step if memory runs out).
 11. **Business rules change only with owner approval** and get recorded in BUSINESS.md.
-12. **Hackathon history stays accurate (H-017):** commits carry their real dates, and the README's "Hackathon
-    history" says what was built before **2026-12-26 14:00 IST** and what was built inside the window. The Unstop
-    submission links to the `cosmicraft-submission` tag.
+12. *(Retired 2027-01-02, H-045; the number is kept so later references stay valid.)*
 13. *(Retired 2026-12-27; the number is kept so later references stay valid.)*
 14. **Trip data goes only to verified contacts of that customer, and transcripts only of calls that ended after the
     contact was verified** (owner decisions 2026-12-26, BUSINESS "Traveller delivery rules"). The first email to a new

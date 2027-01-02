@@ -1,38 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 1150" width="1640" height="1150" role="img" aria-labelledby="t-01-system-overview d-01-system-overview">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1500" width="1900" height="1500" role="img" aria-labelledby="t-01-system-overview d-01-system-overview">
 <title id="t-01-system-overview">travel.voice.ai — system overview</title>
-<desc id="d-01-system-overview">One platform agent, Dora, takes the call and books trips from supplier tenants&#x27; flights, hotels and cars.</desc>
+<desc id="d-01-system-overview">One platform agent, Dora, answers the phone and the web page, and books trips from supplier tenants&#x27; flights, hotels and cars.</desc>
 <defs><marker id="ah1E293B" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#1E293B"/></marker></defs>
-<rect width="1640" height="1150" fill="#FFFFFF"/>
+<rect width="1900" height="1500" fill="#FFFFFF"/>
 <text x="40.0" y="56.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="28" font-weight="700" fill="#0F172A" text-anchor="start">travel.voice.ai — system overview</text>
-<text x="40.0" y="86.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="16" fill="#334155" text-anchor="start">One platform agent, Dora, takes the call and books trips from supplier tenants&#x27; flights, hotels and cars.</text>
-<rect x="40" y="160" width="240" height="250" rx="12" fill="#F1F5F9" fill-opacity="0.35" stroke="#475569" stroke-width="1.5" stroke-dasharray="7 5"/>
-<text x="56.0" y="186.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Callers</text>
+<text x="40.0" y="86.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="16" fill="#334155" text-anchor="start">One platform agent, Dora, answers the phone and the web page, and books trips from supplier tenants&#x27; flights, hotels and cars.</text>
+<rect x="40" y="160" width="240" height="480" rx="12" fill="#F1F5F9" fill-opacity="0.35" stroke="#475569" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="56.0" y="186.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Travellers</text>
 <rect x="670" y="160" width="400" height="250" rx="12" fill="#E0F2FE" fill-opacity="0.35" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="7 5"/>
 <text x="686.0" y="186.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">apps/voice-gateway — FastAPI</text>
-<rect x="560" y="460" width="1040" height="250" rx="12" fill="#EDE9FE" fill-opacity="0.35" stroke="#6D28D9" stroke-width="1.5" stroke-dasharray="7 5"/>
-<text x="1584.0" y="486.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="end">packages/travel-core — shared Python library</text>
-<rect x="560" y="780" width="1040" height="320" rx="12" fill="#DCFCE7" fill-opacity="0.35" stroke="#15803D" stroke-width="1.5" stroke-dasharray="7 5"/>
-<text x="576.0" y="1086.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Postgres 16 — one database, row-level security on tenant_id</text>
-<rect x="40" y="580" width="460" height="460" rx="12" fill="#E0F2FE" fill-opacity="0.35" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="7 5"/>
-<text x="56.0" y="606.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">apps/console — FastAPI + static SPA</text>
-<path d="M260.0,242.0 L340.0,262.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M260.0,347.0 L340.0,330.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<rect x="340" y="440" width="730" height="210" rx="12" fill="#E0F2FE" fill-opacity="0.35" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="356.0" y="466.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">apps/traveller — FastAPI · “Talk to Dora” page</text>
+<rect x="540" y="700" width="1060" height="260" rx="12" fill="#EDE9FE" fill-opacity="0.35" stroke="#6D28D9" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="556.0" y="726.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">packages/travel-core — shared library (+ CLI: migrate · seed · courier)</text>
+<rect x="540" y="1010" width="1060" height="330" rx="12" fill="#DCFCE7" fill-opacity="0.35" stroke="#15803D" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="556.0" y="1326.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Postgres 18 — one database, row-level security on tenant_id</text>
+<rect x="40" y="820" width="460" height="520" rx="12" fill="#E0F2FE" fill-opacity="0.35" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="56.0" y="846.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">apps/console — FastAPI + static SPA</text>
+<path d="M260.0,282.0 L340.0,282.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
 <path d="M560.0,250.0 L690.0,250.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M560.0,340.0 L690.0,340.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" marker-start="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M560.0,330.0 L690.0,330.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" marker-start="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M260.0,550.0 L340.0,550.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
 <path d="M1050.0,340.0 L1180.0,340.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" marker-start="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M810.0,542.0 L836.0,542.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M1066.0,542.0 L1092.0,542.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M1322.0,542.0 L1348.0,542.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M951.0,584.0 L951.0,616.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M1207.0,584.0 L1207.0,616.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M730.0,399.0 L730.0,500.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" marker-start="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M695.0,710.0 L695.0,825.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M1207.0,710.0 L1207.0,825.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M440.0,536.0 L440.0,620.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M270.0,732.0 L270.0,755.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M80.0,700.0 L58.0,700.0 L58.0,958.0 L80.0,958.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M480.0,840.0 L580.0,840.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M480.0,940.0 L580.0,940.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M1050.0,380.0 L1120.0,380.0 L1120.0,665.0 L1460.0,665.0 L1460.0,740.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M1050.0,610.0 L1120.0,610.0" fill="none" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1056,530 L1174,530" stroke="#FFFFFF" stroke-width="10"/>
+<path d="M1050.0,530.0 L1180.0,530.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" marker-start="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M820.0,782.0 L800.0,782.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M1080.0,782.0 L1060.0,782.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M1340.0,782.0 L1320.0,782.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M940.0,824.0 L940.0,856.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M1200.0,824.0 L1200.0,856.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M1460.0,824.0 L1460.0,856.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M1580.0,898.0 L1680.0,898.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M680.0,960.0 L680.0,1055.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M940.0,960.0 L940.0,1055.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M440.0,784.0 L440.0,860.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M270.0,972.0 L270.0,995.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M80.0,930.0 L58.0,930.0 L58.0,1198.0 L80.0,1198.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M480.0,1080.0 L560.0,1080.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M480.0,1220.0 L540.0,1220.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
 <rect x="40" y="110" width="30" height="20" rx="4" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
 <text x="80.0" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">External service / person</text>
 <rect x="302.5" y="110" width="30" height="20" rx="4" fill="#E0F2FE" stroke="#0369A1" stroke-width="2"/>
@@ -42,23 +49,22 @@
 <rect x="696.5999999999999" y="110" width="30" height="20" rx="4" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
 <text x="736.6" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">Database</text>
 <rect x="828.1999999999999" y="110" width="30" height="20" rx="4" fill="#FFFFFF" stroke="#C2410C" stroke-width="2.5"/>
-<text x="868.2" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">New in the Dora build</text>
-<rect x="60" y="200" width="200" height="84" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
-<text x="160.0" y="224.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Phone caller</text>
-<text x="160.0" y="248.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">dials the platform</text>
-<text x="160.0" y="268.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">number</text>
-<rect x="60" y="305" width="200" height="84" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
-<text x="160.0" y="339.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Browser caller</text>
-<text x="160.0" y="363.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">Twilio Voice JS SDK</text>
-<rect x="340" y="235" width="220" height="124" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
-<text x="450.0" y="269.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Twilio Voice</text>
-<text x="450.0" y="293.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">Programmable Voice</text>
-<text x="450.0" y="313.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">Media Streams</text>
-<text x="450.0" y="333.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">signed webhooks</text>
-<rect x="277.6" y="221.0" width="40.8" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
-<text x="298.0" y="237.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">PSTN</text>
-<rect x="268.4" y="311.0" width="59.3" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
-<text x="298.0" y="327.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">WebRTC</text>
+<text x="868.2" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">New since 2026-12-26</text>
+<rect x="60" y="240" width="200" height="84" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+<text x="160.0" y="264.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Phone caller</text>
+<text x="160.0" y="288.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">dials the platform</text>
+<text x="160.0" y="308.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">number</text>
+<rect x="60" y="500" width="200" height="100" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+<text x="160.0" y="532.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Web traveller</text>
+<text x="160.0" y="556.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">browser · speech</text>
+<text x="160.0" y="576.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">or text · signed in</text>
+<rect x="340" y="220" width="220" height="124" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+<text x="450.0" y="254.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Twilio Voice</text>
+<text x="450.0" y="278.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">Programmable Voice</text>
+<text x="450.0" y="298.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">Media Streams</text>
+<text x="450.0" y="318.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">signed webhooks</text>
+<rect x="279.6" y="257.0" width="40.8" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="300.0" y="273.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">PSTN</text>
 <rect x="690" y="200" width="360" height="94" rx="8" fill="#E0F2FE" stroke="#0369A1" stroke-width="2"/>
 <text x="870.0" y="229.4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">POST /twiml/inbound</text>
 <text x="870.0" y="253.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">signature · kill switch · call cap</text>
@@ -69,113 +75,143 @@
 <text x="870.0" y="378.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">barge-in → Twilio clear</text>
 <rect x="591.5" y="225.0" width="67.0" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
 <text x="625.0" y="241.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">webhook</text>
-<rect x="574.6" y="315.0" width="100.9" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
-<text x="625.0" y="331.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">media (WSS)</text>
-<rect x="1180" y="225" width="420" height="144" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
-<text x="1390.0" y="269.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Deepgram Voice Agent API</text>
-<text x="1390.0" y="293.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">speech-to-text · managed LLM · Aura TTS</text>
-<text x="1390.0" y="313.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#C2410C" text-anchor="middle">agent Dora · voice aura-2-thalia-en</text>
-<text x="1390.0" y="333.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">tool calls → travel-core</text>
+<rect x="574.6" y="305.0" width="100.9" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="625.0" y="321.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">media (WSS)</text>
+<rect x="360" y="480" width="330" height="150" rx="8" fill="#E0F2FE" stroke="#C2410C" stroke-width="2.5"/>
+<text x="525.0" y="527.4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">/api/auth · /api/trips</text>
+<text x="525.0" y="551.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">sign-in by emailed code</text>
+<text x="525.0" y="571.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">own trips · “Email me”</text>
+<text x="525.0" y="591.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">open sign-in · hourly caps</text>
+<rect x="636" y="469" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="659.0" y="485.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<rect x="710" y="480" width="340" height="150" rx="8" fill="#E0F2FE" stroke="#C2410C" stroke-width="2.5"/>
+<text x="880.0" y="527.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">WS /talk — Talk</text>
+<text x="880.0" y="551.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">origin · sign-in · session caps</text>
+<text x="880.0" y="571.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">speech or text · kill switch</text>
+<text x="880.0" y="591.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">start_conversation(“browser”)</text>
+<rect x="996" y="469" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="1019.0" y="485.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<rect x="275.8" y="525.0" width="48.5" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="300.0" y="541.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">HTTPS</text>
+<rect x="1180" y="225" width="420" height="360" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+<text x="1390.0" y="357.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Deepgram Voice Agent API</text>
+<text x="1390.0" y="381.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">speech-to-text · managed LLM · Aura TTS</text>
+<text x="1390.0" y="401.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#C2410C" text-anchor="middle">agent Dora · voice aura-2-thalia-en</text>
+<text x="1390.0" y="421.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">same agent settings for phone and web</text>
+<text x="1390.0" y="441.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">tool calls come back as</text>
+<text x="1390.0" y="461.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">FunctionCallRequest</text>
 <rect x="1056.1" y="315.0" width="117.8" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
 <text x="1115.0" y="331.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">audio + events</text>
-<rect x="580" y="500" width="230" height="84" rx="8" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
-<text x="695.0" y="524.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Conversation</text>
-<text x="695.0" y="548.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">ToolGateway · consent</text>
-<text x="695.0" y="568.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">redaction · call record</text>
-<rect x="836" y="500" width="230" height="84" rx="8" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
-<text x="951.0" y="524.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">TripTools</text>
-<text x="951.0" y="548.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">search · prepare</text>
-<text x="951.0" y="568.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">commit · change · cancel</text>
-<rect x="1092" y="500" width="230" height="84" rx="8" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
-<text x="1207.0" y="524.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">SupplierHop</text>
-<text x="1207.0" y="548.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">checks supplier list</text>
-<text x="1207.0" y="568.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">and partner grant</text>
-<rect x="1348" y="500" width="230" height="84" rx="8" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
-<text x="1463.0" y="534.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">MockTravelBackend</text>
-<text x="1463.0" y="558.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">flights · stays · cars</text>
-<rect x="580" y="616" width="230" height="80" rx="8" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
-<text x="695.0" y="648.4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">travel-core seed</text>
-<text x="695.0" y="672.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">60 days of demo data</text>
-<rect x="836" y="616" width="230" height="80" rx="8" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
-<text x="951.0" y="648.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">TripStore</text>
-<text x="951.0" y="672.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">trips · fees · references</text>
-<rect x="1092" y="616" width="230" height="80" rx="8" fill="#EDE9FE" stroke="#C2410C" stroke-width="2.5"/>
-<text x="1207.0" y="638.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">partner_calls</text>
-<text x="1207.0" y="662.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">written at call close</text>
-<text x="1207.0" y="682.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">fire-and-forget</text>
-<rect x="1268" y="605" width="46" height="22" rx="11" fill="#C2410C"/>
-<text x="1291.0" y="621.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
-<rect x="1348" y="616" width="230" height="80" rx="8" fill="#EDE9FE" stroke="#C2410C" stroke-width="2.5"/>
-<text x="1463.0" y="638.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">billing.py</text>
-<text x="1463.0" y="662.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">₹999/month · ₹12/minute</text>
-<text x="1463.0" y="682.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">₹85 per USD</text>
-<rect x="1524" y="605" width="46" height="22" rx="11" fill="#C2410C"/>
-<text x="1547.0" y="621.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
-<rect x="740.0" y="425.0" width="325.7" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
-<text x="745.0" y="441.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">FunctionCallRequest → Conversation.call()</text>
-<rect x="580" y="825" width="230" height="132" rx="8" fill="#DCFCE7" stroke="#C2410C" stroke-width="2.5"/>
-<text x="695.0" y="853.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">travel.voice.ai</text>
-<text x="695.0" y="877.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">tenant platform</text>
-<text x="695.0" y="897.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">(was harborline)</text>
-<text x="695.0" y="917.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">agent Dora · phone number</text>
-<text x="695.0" y="937.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">calls · customers · trips</text>
-<rect x="756" y="814" width="46" height="22" rx="11" fill="#C2410C"/>
-<text x="779.0" y="830.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
-<rect x="836" y="825" width="230" height="132" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
-<text x="951.0" y="853.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Skyline Airways</text>
-<text x="951.0" y="877.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">supplier · flights</text>
-<text x="951.0" y="897.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">own reservations</text>
-<text x="951.0" y="917.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#C2410C" text-anchor="middle">+ partner_calls</text>
-<text x="951.0" y="937.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#C2410C" text-anchor="middle">+ platform_reads</text>
-<rect x="1092" y="825" width="230" height="132" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
-<text x="1207.0" y="853.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Lumen Hotels</text>
-<text x="1207.0" y="877.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">supplier · hotel stays</text>
-<text x="1207.0" y="897.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">own reservations</text>
-<text x="1207.0" y="917.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#C2410C" text-anchor="middle">+ partner_calls</text>
-<text x="1207.0" y="937.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#C2410C" text-anchor="middle">+ platform_reads</text>
-<rect x="1348" y="825" width="230" height="132" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
-<text x="1463.0" y="853.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Roadway Rentals</text>
-<text x="1463.0" y="877.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">supplier · car rentals</text>
-<text x="1463.0" y="897.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">own reservations</text>
-<text x="1463.0" y="917.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#C2410C" text-anchor="middle">+ partner_calls</text>
-<text x="1463.0" y="937.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#C2410C" text-anchor="middle">+ platform_reads</text>
-<rect x="580" y="975" width="1000" height="88" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/><rect x="580" y="975" width="5" height="88" rx="2" fill="#64748B"/>
-<text x="598.0" y="1001.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">Every query runs inside one tenant&#x27;s transaction: tenant_tx(tenant_id), role travel_app.</text>
-<text x="598.0" y="1023.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">Cross-tenant access only through SupplierHop (audit: supplier_calls) and the console&#x27;s</text>
-<text x="598.0" y="1045.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">platform read loop (audit: platform_reads in each supplier read).</text>
-<rect x="702.0" y="737.0" width="159.4" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
-<text x="707.0" y="753.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">tenant_tx(platform)</text>
-<rect x="1214.0" y="737.0" width="156.3" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
-<text x="1219.0" y="753.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">tenant_tx(supplier)</text>
-<rect x="40" y="460" width="460" height="76" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
-<text x="270.0" y="490.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Platform operator</text>
-<text x="270.0" y="514.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">browser · one shared password</text>
-<rect x="80" y="620" width="400" height="112" rx="8" fill="#E0F2FE" stroke="#C2410C" stroke-width="2.5"/>
-<text x="280.0" y="648.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Console SPA</text>
-<text x="280.0" y="672.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">switcher: Platform | each supplier</text>
-<text x="280.0" y="692.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">date range from–to on every page</text>
-<text x="280.0" y="712.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">pager 25 / 50 / 100 with total</text>
-<rect x="426" y="609" width="46" height="22" rx="11" fill="#C2410C"/>
-<text x="449.0" y="625.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
-<rect x="80" y="755" width="400" height="120" rx="8" fill="#E0F2FE" stroke="#C2410C" stroke-width="2.5"/>
-<text x="280.0" y="787.4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">/admin/api/platform/*</text>
-<text x="280.0" y="811.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">one tenant_tx per tenant, merged</text>
-<text x="280.0" y="831.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">in Python · uses billing.py</text>
-<text x="280.0" y="851.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">writes platform_reads per supplier</text>
-<rect x="426" y="744" width="46" height="22" rx="11" fill="#C2410C"/>
-<text x="449.0" y="760.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
-<rect x="80" y="898" width="400" height="120" rx="8" fill="#E0F2FE" stroke="#C2410C" stroke-width="2.5"/>
-<text x="280.0" y="930.4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">/admin/api/tenant/{id}/*</text>
-<text x="280.0" y="954.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">id must be a platform supplier,</text>
-<text x="280.0" y="974.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">else 404 · one tenant_tx(id)</text>
-<text x="280.0" y="994.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">no caller phone, email, transcript</text>
-<rect x="426" y="887" width="46" height="22" rx="11" fill="#C2410C"/>
-<text x="449.0" y="903.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
-<rect x="284.4" y="547.0" width="148.6" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
-<text x="428.0" y="563.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="end">HTTPS · Basic auth</text>
-<rect x="482.6" y="815.0" width="94.7" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
-<text x="530.0" y="831.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">each tenant</text>
-<rect x="486.5" y="915.0" width="87.0" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
-<text x="530.0" y="931.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">one tenant</text>
-<text x="40.0" y="1132.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#334155" text-anchor="start">Source plan: docs/specs/2026-12-26-dora-platform-console-design.md · updated 2026-12-26</text>
+<rect x="1127.2" y="640.0" width="325.7" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="1290.0" y="656.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">FunctionCallRequest → Conversation.call()</text>
+<rect x="1127.8" y="505.0" width="48.5" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="1152.0" y="521.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">audio</text>
+<rect x="1340" y="740" width="240" height="84" rx="8" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+<text x="1460.0" y="764.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Conversation</text>
+<text x="1460.0" y="788.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">ToolGateway · consent</text>
+<text x="1460.0" y="808.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">redaction · call record</text>
+<rect x="1080" y="740" width="240" height="84" rx="8" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+<text x="1200.0" y="764.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">TripTools</text>
+<text x="1200.0" y="788.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">search · prepare</text>
+<text x="1200.0" y="808.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">commit · change · cancel</text>
+<rect x="820" y="740" width="240" height="84" rx="8" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+<text x="940.0" y="764.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">SupplierHop</text>
+<text x="940.0" y="788.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">checks supplier list</text>
+<text x="940.0" y="808.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">and partner grant</text>
+<rect x="560" y="740" width="240" height="84" rx="8" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+<text x="680.0" y="774.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">MockTravelBackend</text>
+<text x="680.0" y="798.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">flights · stays · cars</text>
+<rect x="560" y="856" width="240" height="84" rx="8" fill="#EDE9FE" stroke="#C2410C" stroke-width="2.5"/>
+<text x="680.0" y="880.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">billing.py</text>
+<text x="680.0" y="904.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">₹999/month · ₹12/minute</text>
+<text x="680.0" y="924.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">₹85 per USD</text>
+<rect x="746" y="845" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="769.0" y="861.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<rect x="820" y="856" width="240" height="84" rx="8" fill="#EDE9FE" stroke="#C2410C" stroke-width="2.5"/>
+<text x="940.0" y="880.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">partner_calls</text>
+<text x="940.0" y="904.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">written at call close</text>
+<text x="940.0" y="924.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">+ excerpt if switched on</text>
+<rect x="1006" y="845" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="1029.0" y="861.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<rect x="1080" y="856" width="240" height="84" rx="8" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+<text x="1200.0" y="890.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">TripStore</text>
+<text x="1200.0" y="914.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">trips · fees · references</text>
+<rect x="1340" y="856" width="240" height="84" rx="8" fill="#EDE9FE" stroke="#C2410C" stroke-width="2.5"/>
+<text x="1460.0" y="880.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">delivery</text>
+<text x="1460.0" y="904.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">contacts · outbox · courier</text>
+<text x="1460.0" y="924.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">in voice-gateway + web app</text>
+<rect x="1526" y="845" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="1549.0" y="861.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<rect x="1680" y="856" width="180" height="84" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+<text x="1770.0" y="890.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Gmail SMTP</text>
+<text x="1770.0" y="914.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">Telegram Bot API</text>
+<rect x="1605.8" y="873.0" width="48.5" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="1630.0" y="889.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">async</text>
+<rect x="560" y="1055" width="240" height="136" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+<text x="680.0" y="1085.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">travel.voice.ai</text>
+<text x="680.0" y="1109.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">agent Dora · phone number</text>
+<text x="680.0" y="1129.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">calls · customers · trips</text>
+<text x="680.0" y="1149.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#C2410C" text-anchor="middle">+ contacts · outbox</text>
+<text x="680.0" y="1169.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#C2410C" text-anchor="middle">+ web accounts</text>
+<rect x="820" y="1055" width="240" height="136" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+<text x="940.0" y="1085.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Skyline Airways</text>
+<text x="940.0" y="1109.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">supplier · flights</text>
+<text x="940.0" y="1129.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">own reservations</text>
+<text x="940.0" y="1149.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#C2410C" text-anchor="middle">+ partner_calls</text>
+<text x="940.0" y="1169.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#C2410C" text-anchor="middle">+ platform_reads</text>
+<rect x="1080" y="1055" width="240" height="136" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+<text x="1200.0" y="1085.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Lumen Hotels</text>
+<text x="1200.0" y="1109.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">supplier · hotel stays</text>
+<text x="1200.0" y="1129.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">own reservations</text>
+<text x="1200.0" y="1149.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#C2410C" text-anchor="middle">+ partner_calls</text>
+<text x="1200.0" y="1169.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#C2410C" text-anchor="middle">+ platform_reads</text>
+<rect x="1340" y="1055" width="240" height="136" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+<text x="1460.0" y="1085.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Roadway Rentals</text>
+<text x="1460.0" y="1109.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">supplier · car rentals</text>
+<text x="1460.0" y="1129.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">own reservations</text>
+<text x="1460.0" y="1149.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#C2410C" text-anchor="middle">+ partner_calls</text>
+<text x="1460.0" y="1169.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#C2410C" text-anchor="middle">+ platform_reads</text>
+<rect x="560" y="1205" width="1020" height="88" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/><rect x="560" y="1205" width="5" height="88" rx="2" fill="#64748B"/>
+<text x="578.0" y="1231.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">Every tenant query runs in one tenant&#x27;s transaction: tenant_tx(tenant_id), role travel_app.</text>
+<text x="578.0" y="1253.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">Cross-tenant only through SupplierHop (audit: supplier_calls) and the console&#x27;s platform read loop</text>
+<text x="578.0" y="1275.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">(audit: platform_reads). Logins live under roles console_auth and traveller_auth (no travel_app grant).</text>
+<rect x="687.0" y="985.0" width="159.4" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="692.0" y="1001.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">tenant_tx(platform)</text>
+<rect x="947.0" y="985.0" width="156.3" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="952.0" y="1001.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">tenant_tx(supplier)</text>
+<rect x="40" y="700" width="460" height="84" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+<text x="270.0" y="724.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Console user</text>
+<text x="270.0" y="748.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">platform admin, or tenant user of one supplier</text>
+<text x="270.0" y="768.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">email + password · session cookie</text>
+<rect x="80" y="860" width="400" height="112" rx="8" fill="#E0F2FE" stroke="#C2410C" stroke-width="2.5"/>
+<text x="280.0" y="888.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Console SPA</text>
+<text x="280.0" y="912.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">sign-in screen · CSRF on writes</text>
+<text x="280.0" y="932.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">switcher: Platform | each supplier</text>
+<text x="280.0" y="952.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">tenant user pinned to its own tenant</text>
+<rect x="426" y="849" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="449.0" y="865.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<rect x="80" y="995" width="400" height="120" rx="8" fill="#E0F2FE" stroke="#C2410C" stroke-width="2.5"/>
+<text x="280.0" y="1027.4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">/admin/api/platform/*</text>
+<text x="280.0" y="1051.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">platform admin only · one tenant_tx</text>
+<text x="280.0" y="1071.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">per tenant, merged in Python</text>
+<text x="280.0" y="1091.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">writes platform_reads per supplier</text>
+<rect x="426" y="984" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="449.0" y="1000.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<rect x="80" y="1138" width="400" height="120" rx="8" fill="#E0F2FE" stroke="#C2410C" stroke-width="2.5"/>
+<text x="280.0" y="1170.4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">/admin/api/tenant/{id}/*</text>
+<text x="280.0" y="1194.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">a platform supplier the login may</text>
+<text x="280.0" y="1214.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">see, else 404 · one tenant_tx(id)</text>
+<text x="280.0" y="1234.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">no caller phone or email</text>
+<rect x="426" y="1127" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="449.0" y="1143.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<rect x="307.5" y="811.0" width="125.5" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="428.0" y="827.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="end">HTTPS · session</text>
+<rect x="472.6" y="1055.0" width="94.7" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="520.0" y="1071.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">each tenant</text>
+<rect x="493.4" y="1195.0" width="33.1" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="510.0" y="1211.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">one</text>
+<rect x="40" y="1370" width="1820" height="66" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/><rect x="40" y="1370" width="5" height="66" rx="2" fill="#64748B"/>
+<text x="58.0" y="1396.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">Hosting: one Google Cloud e2-micro VM. Caddy (TLS) routes three sslip.io host names: dora → apps/traveller, console → apps/console, voice → apps/voice-gateway (Twilio webhooks + wss /media);</text>
+<text x="58.0" y="1418.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">the three apps run under systemd, Postgres 18 on the same VM. Detail: docs/features/FEATURE-gcp-deployment.md.</text>
+<text x="40.0" y="1482.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#334155" text-anchor="start">Drawn from: the code (apps/, migrations 001–006) and docs/specs/2026-12-26-* · updated 2026-12-27</text>
 </svg>

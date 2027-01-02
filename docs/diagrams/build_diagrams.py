@@ -10,9 +10,10 @@ arrows on a fixed canvas; `Diagram` turns them into SVG and checks, at build
 time, that every label fits its box (estimated text width). A warning is
 printed for any label that may overflow; the script exits non-zero if any.
 
-Source of truth for what is drawn: the Dora platform design
-(docs/specs/2026-12-26-dora-platform-console-design.md), the
-migrations in packages/travel-core/travel_core/migrations/, and FLOW.md H6-H8.
+Source of truth for what is drawn: the code (apps/voice-gateway, apps/traveller,
+apps/console, packages/travel-core), the migrations in
+packages/travel-core/travel_core/migrations/ (001-006), FLOW.md, and the
+2026-12-26 specs (Dora platform console, RBAC + traveller delivery).
 
 Type scale (px at 1:1): title 28, subtitle 16, group label 15, node title 17,
 body / edge labels 14 (minimum). The HTML wrapper never scales a diagram below
@@ -25,8 +26,11 @@ import pathlib
 import sys
 
 OUT = pathlib.Path(__file__).resolve().parent
-PLAN = "docs/specs/2026-12-26-dora-platform-console-design.md"
-UPDATED = "2026-12-26"
+PLAN = "the code (apps/, migrations 001–006) and docs/specs/2026-12-26-*"
+UPDATED = "2026-12-27"
+# Orange "NEW" marks what was added on top of the first hackathon cut (2026-12-26/27: Dora, console logins,
+# traveller delivery, the web page). The ERD uses it for migrations 005–006 only.
+NEW_LABEL = "New since 2026-12-26"
 
 SANS = "Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif"
 MONO = "'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace"
@@ -259,7 +263,7 @@ class Diagram:
         self.text(40, 86, self.subtitle, size=T_SUB, color=MUTED, layer=hdr)
         self.check(self.subtitle, T_SUB, self.w - 80)
         foot: list[str] = []
-        self.text(40, self.h - 18, f"Source plan: {PLAN} · updated {UPDATED}", size=13,
+        self.text(40, self.h - 18, f"Drawn from: {PLAN} · updated {UPDATED}", size=13,
                   color=MUTED, layer=foot)
         return "\n".join(head + hdr + self.back + self.mid + self.front + foot + ["</svg>"])
 
@@ -301,94 +305,119 @@ Regenerate with <code>python3 docs/diagrams/build_diagrams.py</code>.</p>
 # 01 System overview
 # =====================================================================================
 def d01():
-    d = Diagram("01-system-overview", "System Overview", 1640, 1150,
+    d = Diagram("01-system-overview", "System Overview", 1900, 1500,
                 "travel.voice.ai — system overview",
-                "One platform agent, Dora, takes the call and books trips from supplier tenants' "
-                "flights, hotels and cars.")
+                "One platform agent, Dora, answers the phone and the web page, and books trips from supplier "
+                "tenants' flights, hotels and cars.")
     d.legend([("box", "ext", LEGEND_NAMES["ext"]), ("box", "app", LEGEND_NAMES["app"]),
               ("box", "core", LEGEND_NAMES["core"]), ("box", "data", "Database"),
-              ("new", "New in the Dora build")])
+              ("new", NEW_LABEL)])
 
-    # Callers and Twilio
-    d.group(40, 160, 240, 250, "Callers", "ext")
-    d.box(60, 200, 200, 84, "Phone caller", ["dials the platform", "number"], "ext")
-    d.box(60, 305, 200, 84, "Browser caller", ["Twilio Voice JS SDK"], "ext")
-    d.box(340, 235, 220, 124, "Twilio Voice", ["Programmable Voice", "Media Streams", "signed webhooks"],
+    # Row A: phone caller -> Twilio -> voice-gateway
+    d.group(40, 160, 240, 480, "Travellers", "ext")
+    d.box(60, 240, 200, 84, "Phone caller", ["dials the platform", "number"], "ext")
+    d.box(60, 500, 200, 100, "Web traveller", ["browser · speech", "or text · signed in"], "ext")
+    d.box(340, 220, 220, 124, "Twilio Voice", ["Programmable Voice", "Media Streams", "signed webhooks"],
           "ext")
-    d.edge([(260, 242), (340, 262)], "PSTN", lab=(298, 236))
-    d.edge([(260, 347), (340, 330)], "WebRTC", lab=(298, 326))
+    d.edge([(260, 282), (340, 282)], "PSTN", lab=(300, 272))
 
-    # voice-gateway
     d.group(670, 160, 400, 250, "apps/voice-gateway — FastAPI", "app")
     d.box(690, 200, 360, 94, "POST /twiml/inbound",
           ["signature · kill switch · call cap", "resolve_tenant(To) → platform"], "app", tmono=True)
     d.box(690, 305, 360, 94, "WS /media — Bridge",
           ["one per call · audio both ways", "barge-in → Twilio clear"], "app")
     d.edge([(560, 250), (690, 250)], "webhook", lab=(625, 240))
-    d.edge([(560, 340), (690, 340)], "media (WSS)", lab=(625, 330), both=True)
+    d.edge([(560, 330), (690, 330)], "media (WSS)", lab=(625, 320), both=True)
 
-    # Deepgram
-    d.box(1180, 225, 420, 144, "Deepgram Voice Agent API",
+    # Row B: web traveller -> apps/traveller (no Twilio)
+    d.group(340, 440, 730, 210, "apps/traveller — FastAPI · “Talk to Dora” page", "app")
+    d.box(360, 480, 330, 150, "/api/auth · /api/trips",
+          ["sign-in by emailed code", "own trips · “Email me”", "open sign-in · hourly caps"], "app",
+          tmono=True, new=True)
+    d.box(710, 480, 340, 150, "WS /talk — Talk",
+          ["origin · sign-in · session caps", "speech or text · kill switch",
+           "start_conversation(“browser”)"], "app", new=True)
+    d.edge([(260, 550), (340, 550)], "HTTPS", lab=(300, 540))
+
+    # Deepgram: the same agent for both entry points
+    d.box(1180, 225, 420, 360, "Deepgram Voice Agent API",
           ["speech-to-text · managed LLM · Aura TTS", ("agent Dora · voice aura-2-thalia-en",
                                                        {"color": NEW}),
-           "tool calls → travel-core"], "ext")
+           "same agent settings for phone and web", "tool calls come back as", "FunctionCallRequest"], "ext")
     d.edge([(1050, 340), (1180, 340)], "audio + events", lab=(1115, 330), both=True)
 
+    # Function calls from Bridge and Talk go to Conversation (in-process). Drawn first so the
+    # Talk <-> Deepgram edge can jump over it.
+    d.edge([(1050, 380), (1120, 380), (1120, 665), (1460, 665), (1460, 740)])
+    d.edge([(1050, 610), (1120, 610)], head=False)
+    d.label(1290, 655, "FunctionCallRequest → Conversation.call()")
+    d.mid.append('<path d="M1056,530 L1174,530" stroke="#FFFFFF" stroke-width="10"/>')
+    d.edge([(1050, 530), (1180, 530)], "audio", lab=(1152, 520), both=True)
+
     # travel-core
-    d.group(560, 460, 1040, 250, "packages/travel-core — shared Python library", "core",
-            label_at="top-right")
-    xs = [580, 836, 1092, 1348]
-    d.box(xs[0], 500, 230, 84, "Conversation", ["ToolGateway · consent", "redaction · call record"],
+    d.group(540, 700, 1060, 260, "packages/travel-core — shared library (+ CLI: migrate · seed · courier)",
+            "core")
+    xs = [560, 820, 1080, 1340]
+    d.box(xs[3], 740, 240, 84, "Conversation", ["ToolGateway · consent", "redaction · call record"],
           "core")
-    d.box(xs[1], 500, 230, 84, "TripTools", ["search · prepare", "commit · change · cancel"], "core")
-    d.box(xs[2], 500, 230, 84, "SupplierHop", ["checks supplier list", "and partner grant"], "core")
-    d.box(xs[3], 500, 230, 84, "MockTravelBackend", ["flights · stays · cars"], "core")
-    d.box(xs[0], 616, 230, 80, "travel-core seed", ["60 days of demo data"], "core", tmono=True)
-    d.box(xs[1], 616, 230, 80, "TripStore", ["trips · fees · references"], "core")
-    d.box(xs[2], 616, 230, 80, "partner_calls", ["written at call close", "fire-and-forget"], "core",
+    d.box(xs[2], 740, 240, 84, "TripTools", ["search · prepare", "commit · change · cancel"], "core")
+    d.box(xs[1], 740, 240, 84, "SupplierHop", ["checks supplier list", "and partner grant"], "core")
+    d.box(xs[0], 740, 240, 84, "MockTravelBackend", ["flights · stays · cars"], "core")
+    d.box(xs[0], 856, 240, 84, "billing.py", ["₹999/month · ₹12/minute", "₹85 per USD"], "core", new=True)
+    d.box(xs[1], 856, 240, 84, "partner_calls", ["written at call close", "+ excerpt if switched on"],
+          "core", new=True)
+    d.box(xs[2], 856, 240, 84, "TripStore", ["trips · fees · references"], "core")
+    d.box(xs[3], 856, 240, 84, "delivery", ["contacts · outbox · courier", "in voice-gateway + web app"], "core",
           new=True)
-    d.box(xs[3], 616, 230, 80, "billing.py", ["₹999/month · ₹12/minute", "₹85 per USD"], "core", new=True)
-    for a, b in zip(xs, xs[1:]):
-        d.edge([(a + 230, 542), (b, 542)])
-    d.edge([(xs[1] + 115, 584), (xs[1] + 115, 616)])
-    d.edge([(xs[2] + 115, 584), (xs[2] + 115, 616)])
-    d.edge([(730, 399), (730, 500)], "FunctionCallRequest → Conversation.call()", lab=(745, 440),
-           anchor="start", both=True)
+    for a, b in zip(xs[1:], xs):
+        d.edge([(a, 782), (b + 240, 782)])
+    for i in (1, 2, 3):
+        d.edge([(xs[i] + 120, 824), (xs[i] + 120, 856)])
+
+    d.box(1680, 856, 180, 84, "Gmail SMTP", ["Telegram Bot API"], "ext")
+    d.edge([(1580, 898), (1680, 898)], "async", lab=(1630, 888))
 
     # Postgres
-    d.group(560, 780, 1040, 320, "Postgres 16 — one database, row-level security on tenant_id", "data",
+    d.group(540, 1010, 1060, 330, "Postgres 18 — one database, row-level security on tenant_id", "data",
             label_at="bottom")
-    d.box(xs[0], 825, 230, 132, "travel.voice.ai",
-          ["tenant platform", "(was harborline)", "agent Dora · phone number", "calls · customers · trips"],
-          "data", new=True)
+    d.box(xs[0], 1055, 240, 136, "travel.voice.ai",
+          ["agent Dora · phone number", "calls · customers · trips",
+           ("+ contacts · outbox", {"color": NEW}), ("+ web accounts", {"color": NEW})], "data")
     for x, name, what in [(xs[1], "Skyline Airways", "flights"), (xs[2], "Lumen Hotels", "hotel stays"),
                           (xs[3], "Roadway Rentals", "car rentals")]:
-        d.box(x, 825, 230, 132, name, [f"supplier · {what}", "own reservations",
-                                       ("+ partner_calls", {"color": NEW}),
-                                       ("+ platform_reads", {"color": NEW})], "tenant")
-    d.note(580, 975, 1000, ["Every query runs inside one tenant's transaction: tenant_tx(tenant_id), role travel_app.",
-                            "Cross-tenant access only through SupplierHop (audit: supplier_calls) and the console's",
-                            "platform read loop (audit: platform_reads in each supplier read)."], h=88)
-    d.edge([(695, 710), (695, 825)], "tenant_tx(platform)", lab=(707, 752), anchor="start")
-    d.edge([(1207, 710), (1207, 825)], "tenant_tx(supplier)", lab=(1219, 752), anchor="start")
+        d.box(x, 1055, 240, 136, name, [f"supplier · {what}", "own reservations",
+                                        ("+ partner_calls", {"color": NEW}),
+                                        ("+ platform_reads", {"color": NEW})], "tenant")
+    d.note(560, 1205, 1020, ["Every tenant query runs in one tenant's transaction: tenant_tx(tenant_id), role travel_app.",
+                             "Cross-tenant only through SupplierHop (audit: supplier_calls) and the console's platform read loop",
+                             "(audit: platform_reads). Logins live under roles console_auth and traveller_auth (no travel_app grant)."],
+           h=88)
+    d.edge([(680, 960), (680, 1055)], "tenant_tx(platform)", lab=(692, 1000), anchor="start")
+    d.edge([(940, 960), (940, 1055)], "tenant_tx(supplier)", lab=(952, 1000), anchor="start")
 
     # Console
-    d.box(40, 460, 460, 76, "Platform operator", ["browser · one shared password"], "ext")
-    d.group(40, 580, 460, 460, "apps/console — FastAPI + static SPA", "app")
-    d.box(80, 620, 400, 112, "Console SPA",
-          ["switcher: Platform | each supplier", "date range from–to on every page",
-           "pager 25 / 50 / 100 with total"], "app", new=True)
-    d.box(80, 755, 400, 120, "/admin/api/platform/*",
-          ["one tenant_tx per tenant, merged", "in Python · uses billing.py",
+    d.box(40, 700, 460, 84, "Console user",
+          ["platform admin, or tenant user of one supplier", "email + password · session cookie"], "ext")
+    d.group(40, 820, 460, 520, "apps/console — FastAPI + static SPA", "app")
+    d.box(80, 860, 400, 112, "Console SPA",
+          ["sign-in screen · CSRF on writes", "switcher: Platform | each supplier",
+           "tenant user pinned to its own tenant"], "app", new=True)
+    d.box(80, 995, 400, 120, "/admin/api/platform/*",
+          ["platform admin only · one tenant_tx", "per tenant, merged in Python",
            "writes platform_reads per supplier"], "app", tmono=True, new=True)
-    d.box(80, 898, 400, 120, "/admin/api/tenant/{id}/*",
-          ["id must be a platform supplier,", "else 404 · one tenant_tx(id)",
-           "no caller phone, email, transcript"], "app", tmono=True, new=True)
-    d.edge([(440, 536), (440, 620)], "HTTPS · Basic auth", lab=(428, 562), anchor="end")
-    d.edge([(270, 732), (270, 755)])
-    d.edge([(80, 700), (58, 700), (58, 958), (80, 958)])
-    d.edge([(480, 840), (580, 840)], "each tenant", lab=(530, 830))
-    d.edge([(480, 940), (580, 940)], "one tenant", lab=(530, 930))
+    d.box(80, 1138, 400, 120, "/admin/api/tenant/{id}/*",
+          ["a platform supplier the login may", "see, else 404 · one tenant_tx(id)",
+           "no caller phone or email"], "app", tmono=True, new=True)
+    d.edge([(440, 784), (440, 860)], "HTTPS · session", lab=(428, 826), anchor="end")
+    d.edge([(270, 972), (270, 995)])
+    d.edge([(80, 930), (58, 930), (58, 1198), (80, 1198)])
+    d.edge([(480, 1080), (560, 1080)], "each tenant", lab=(520, 1070))
+    d.edge([(480, 1220), (540, 1220)], "one", lab=(510, 1210))
+
+    d.note(40, 1370, 1820, ["Hosting: one Google Cloud e2-micro VM. Caddy (TLS) routes three sslip.io host names: dora → apps/traveller, "
+                            "console → apps/console, voice → apps/voice-gateway (Twilio webhooks + wss /media);",
+                            "the three apps run under systemd, Postgres 18 on the same VM. Detail: docs/features/FEATURE-gcp-deployment.md."],
+           h=66)
     return d
 
 
@@ -396,7 +425,7 @@ def d01():
 # 02 Inbound call sequence
 # =====================================================================================
 def d02():
-    lanes = [("Caller", "phone / browser", "ext"), ("Twilio", "Voice · Media Streams", "ext"),
+    lanes = [("Caller", "phone (or web page)", "ext"), ("Twilio", "Voice · Media Streams", "ext"),
              ("voice-gateway", "twiml.py · Bridge", "app"), ("Deepgram", "Voice Agent · Dora", "ext"),
              ("Conversation", "travel-core tools", "core"), ("SupplierHop", "travel-core", "core"),
              ("Supplier rows", "3 supplier tenants", "tenant"),
@@ -430,24 +459,26 @@ def d02():
             (4, 5, "20  hop: execute", ""),
             (5, 6, "21  INSERT reservation", ""),
             (4, 7, "22  TripStore.create_trip (last)", ""),
+            (4, 7, "23  email_trip → traveller_messages (booking confirmation)", "n"),
         ]),
         ("Hang-up and call record", [
-            (1, 2, "23  stop", ""),
-            (2, 4, "24  Conversation.close()", ""),
-            (4, 7, "25  UPDATE conversations, INSERT call_turns", ""),
-            (4, 6, "26  partner_calls row per supplier (async)", "an"),
+            (1, 2, "24  stop", ""),
+            (2, 4, "25  Conversation.close()", ""),
+            (4, 7, "26  UPDATE conversations, INSERT call_turns", ""),
+            (4, 6, "27  partner_calls per supplier, + excerpt if on", "an"),
+            (4, 7, "28  after_call: transcript + trip summary queued", "an"),
         ]),
     ]
     row, band = 44, 46
     y0 = 250
     total = y0 + sum(band + row * len(m) for _, m in phases) + 24
-    h = total + 120
+    h = total + 170
     d = Diagram("02-inbound-call-sequence", "Inbound Call Sequence", 1760, h,
                 "Inbound call with Dora — sequence",
                 "A caller books a trip: setup, supplier search through the hop, read-back and "
-                "confirmation, then the call record.")
+                "confirmation, the booking email, then the call record.")
     d.legend([("line", False, EDGE, "call / write"), ("line", True, EDGE, "reply or async (fire-and-forget)"),
-              ("line", False, NEW, "new in the Dora build")])
+              ("line", False, NEW, NEW_LABEL.lower())])
     for (name, sub, kind), x in zip(lanes, X):
         d.box(x - 102, 150, 204, 70, name, [sub], kind)
         d.back.append(f'<path d="M{x},220 L{x},{total}" stroke="{LIFELINE}" stroke-width="1.5" '
@@ -470,7 +501,11 @@ def d02():
     d.note(40, total + 12, d.w - 80,
            ["Write tools are idempotent (key per conversation + item) and run only after the spoken “yes”.",
             "If a supplier refuses an item at commit, the items already made are voided and no trip is written. "
-            "Steps 14 and 26 never block the audio loop."], h=66)
+            "Steps 14, 27 and 28 never block the audio loop.",
+            "Queued traveller_messages go only to the customer's verified contacts; a courier task sends them "
+            "(voice-gateway: email + Telegram; apps/traveller: email only).",
+            "Web page (apps/traveller): the same steps 6–28 with WS /talk + Talk in place of Twilio and the Bridge; "
+            "direction = browser, and no transcript email."], h=110)
     return d
 
 
@@ -478,29 +513,31 @@ def d02():
 # 03 Tenancy and data isolation
 # =====================================================================================
 def d03():
-    d = Diagram("03-tenancy-isolation", "Tenancy and Isolation", 1560, 1150,
+    d = Diagram("03-tenancy-isolation", "Tenancy and Isolation", 1560, 1560,
                 "Tenancy and data isolation — who may read which rows",
                 "Each tenant's rows sit behind row-level security; only two audited paths cross a "
-                "tenant boundary.")
+                "tenant boundary, and logins sit under roles the agent cannot use.")
     d.legend([("box", "core", LEGEND_NAMES["core"]), ("box", "app", "Console API"),
               ("box", "data", "Platform tenant"), ("box", "tenant", "Supplier tenant"),
-              ("line", True, EDGE, "audit write (async)"), ("new", "New in the Dora build")])
+              ("line", True, EDGE, "audit write (async)"), ("new", NEW_LABEL)])
 
-    d.box(60, 150, 400, 96, "Dora call — Conversation", ["TripTools · TripStore",
-                                                         "runs as tenant platform"], "core")
+    d.box(60, 150, 400, 96, "Phone or web call — Conversation",
+          ["TripTools · TripStore · delivery", "runs as tenant platform"], "core")
     d.box(540, 150, 940, 96, "SupplierHop",
           ["passes only if the platform's travel_suppliers row AND the supplier's partner_grants row name the pair + kind",
            ("at call close: one partner_calls row per supplier touched (in that supplier's tenant)",
             {"color": NEW})], "core")
     d.edge([(460, 198), (540, 198)], "hop", lab=(500, 188))
 
-    d.group(40, 330, 1460, 530, "Postgres 16 · role travel_app · RLS", "white", label_at="bottom",
-            label_dx=170)
+    top, bottom = 360, 940
+    d.group(40, 330, 1460, bottom - 330 + 40, "Postgres 18 · role travel_app · RLS", "white",
+            label_at="bottom", label_dx=170)
     cols = [
         (60, 400, "travel.voice.ai", "platform", "data", [
             "tenants (kind platform, Dora)", "tenant_numbers", "conversations", "call_turns", "tool_calls",
             "pending_confirmations", "travel_customers", "travel_trips", "travel_trip_items",
-            "travel_trip_travellers", "travel_suppliers", "supplier_calls (hop audit)"]),
+            "travel_trip_travellers", "travel_suppliers", "supplier_calls (hop audit)",
+            "+traveller_contacts", "+traveller_messages", "+partner_settings", "+traveller_accounts (read)"]),
         (540, 280, "Skyline Airways", "skyline", "tenant", [
             "tenants (kind supplier)", "partner_grants", "travel_flights", "travel_fare_rules",
             "travel_bookings", "travel_passengers", "travel_writes", "travel_policies",
@@ -512,7 +549,6 @@ def d03():
             "tenants (kind supplier)", "partner_grants", "travel_cars", "travel_rate_plans",
             "travel_car_rentals", "travel_item_writes", "+partner_calls", "+platform_reads"]),
     ]
-    top, bottom = 360, 820
     for x, w, name, tid, kind, tables in cols:
         fill, stroke = PALETTE[kind]
         d.front.append(f'<rect x="{x}" y="{top}" width="{w}" height="{bottom - top}" rx="10" '
@@ -535,21 +571,36 @@ def d03():
     d.edge([(560, 246), (560, 280), (420, 280), (420, top)], "supplier_calls audit (async)",
            lab=(490, 272), dashed=True)
 
-    # Console paths
-    d.box(60, 960, 560, 120, "Console — Platform workspace",
+    # Console paths (who is asking comes from the console_auth session, never from the URL)
+    cy = 1080
+    d.box(60, cy, 560, 120, "Console — Platform workspace (platform_admin)",
           ["/admin/api/platform/*: one tenant_tx per tenant,", "same single-tenant SQL, merged in Python;",
            "writes platform_reads in each supplier it read"], "app", new=True)
-    d.box(700, 960, 780, 120, "Console — Tenant workspace (example: Skyline)",
-          ["/admin/api/tenant/{id}/*: id must be one of the platform's suppliers, else 404",
-           "one tenant_tx(id) · own rows only, including partner_calls",
-           "never the caller's phone, email or transcript"], "app", new=True)
-    d.edge([(340, 960), (340, 905)], head=False)
+    d.box(700, cy, 780, 120, "Console — Tenant workspace (example: Skyline)",
+          ["/admin/api/tenant/{id}/*: a platform supplier; a tenant_user only its own, else 404",
+           "one tenant_tx(id) · own rows only, including partner_calls (+ excerpt if switched on)",
+           "never the caller's phone or email"], "app", new=True)
+    d.edge([(340, cy), (340, cy - 55)], head=False)
     drops = [x + w / 2 - 50 for x, w, *_ in cols]
-    d.edge([(drops[0], 905), (drops[-1], 905)], head=False)
+    d.edge([(drops[0], cy - 55), (drops[-1], cy - 55)], head=False)
     for c in drops:
-        d.edge([(c, 905), (c, bottom)])
-    d.label(380, 930, "tenant_tx(t) for each tenant t, one at a time", anchor="start")
-    d.edge([(760, 960), (760, bottom)], "tenant_tx(skyline)", lab=(772, 944), anchor="start")
+        d.edge([(c, cy - 55), (c, bottom)])
+    d.label(380, cy - 30, "tenant_tx(t) for each tenant t, one at a time", anchor="start")
+    d.edge([(760, cy), (760, bottom)], "tenant_tx(skyline)", lab=(772, cy - 16), anchor="start")
+
+    # Login roles: travel_app (the agent, the gateway, every tenant query) has no grant here.
+    gy = 1260
+    d.group(40, gy, 1460, 248, "Postgres 18 · login roles — travel_app has no grant, so nothing the agent "
+            "reaches can read or forge a session", "white", label_at="bottom")
+    d.box(60, gy + 50, 680, 150, "role console_auth",
+          ["console_users: platform_admin (platform) or tenant_user (one supplier)",
+           "console_sessions (token hashes) · console_audit (logins, lockouts)",
+           "used only by apps/console auth.py"], "app", new=True)
+    d.box(800, gy + 50, 680, 150, "role traveller_auth",
+          ["traveller_accounts (travel_app may only read)",
+           "traveller_login_codes · traveller_sessions (hashes only)",
+           "used only by apps/traveller account.py"], "app", new=True)
+    d.edge([(340, gy + 50), (340, cy + 120)], "who is asking (session → login)", lab=(352, gy - 15), anchor="start")
     return d
 
 
@@ -557,73 +608,79 @@ def d03():
 # 04 Console user flow
 # =====================================================================================
 def d04():
-    d = Diagram("04-console-user-flow", "Console User Flow", 1640, 1100,
-                "Admin console — operator flow",
-                "The operator lands on the Platform workspace and can view the console as any "
-                "supplier tenant would see it.")
-    d.legend([("box", "ext", "Operator step"), ("box", "app", "Platform workspace"),
-              ("box", "tenant", "Tenant workspace"), ("new", "New in the Dora build")])
+    d = Diagram("04-console-user-flow", "Console User Flow", 1640, 1290,
+                "Admin console — sign-in and operator flow",
+                "A platform admin lands on the Platform workspace and can open any supplier's workspace; "
+                "a tenant user sees only its own.")
+    d.legend([("box", "ext", "User step"), ("box", "app", "Platform workspace"),
+              ("box", "tenant", "Tenant workspace"), ("new", NEW_LABEL)])
 
-    d.box(40, 154, 240, 76, "Operator", ["opens /admin/"], "ext", pill=True)
-    d.box(40, 262, 240, 72, "Basic auth", ["one shared password"], "ext")
-    d.box(40, 372, 240, 84, "Platform workspace", ["default · #/p/overview"], "app", new=True)
-    d.edge([(160, 224), (160, 262)])
-    d.edge([(160, 334), (160, 372)])
-    d.edge([(280, 414), (330, 414)])
+    d.box(40, 154, 240, 76, "Console user", ["opens /admin/"], "ext", pill=True)
+    d.box(40, 262, 240, 84, "Sign in", ["email + password", "lockout · session cookie"], "ext", new=True)
+    d.box(40, 380, 240, 84, "platform_admin", ["→ #/p/overview"], "app", new=True)
+    d.edge([(160, 230), (160, 262)])
+    d.edge([(160, 346), (160, 380)], "role?", lab=(172, 368), anchor="start")
+    d.edge([(280, 422), (330, 422)])
 
-    d.group(330, 150, 760, 510, "Platform workspace — #/p/…", "app")
+    d.group(330, 150, 760, 625, "Platform workspace — #/p/… (platform_admin only)", "app")
     L, R, W, H = 350, 720, 350, 104
     pages = [
         (L, 190, "Overview", ["income · cost · profit · margin", "chart: platform income vs cost",
                              "chart: average tenant P&L"]),
-        (R, 190, "Calls", ["services mentioned / booked", "per tenant · duration · customer",
+        (R, 190, "Calls", ["services mentioned / booked", "per tenant · channel phone / web",
                           "from a chart day: from = to = day"]),
-        (L, 305, "Bookings", ["every trip; each item's tenant", "and confirmation"]),
+        (L, 305, "Bookings", ["every trip; each item's tenant", "and confirmation · emailed?"]),
         (R, 305, "Customers", ["contact · past calls · trips", "lifetime value"]),
         (L, 420, "Dora", ["containment · conversion · latency", "tool reliability · by tenant"]),
         (R, 420, "Write actions", ["book / change / cancel log"]),
-        (L, 535, "Tenants", ["plan fee · billed minutes · income", "profit · calls mentioning it"]),
-        (R, 535, "System", ["row counts for every tenant"]),
+        (L, 535, "System health", ["row counts for every tenant"]),
+        (R, 535, "Sharing", ["call excerpts on / off", "per supplier · off purges them"]),
+        (L, 650, "Tenants", ["plan fee · billed minutes · income", "profit · calls mentioning it"]),
     ]
     for x, y, t, lines in pages:
-        d.box(x, y, W, H, t, lines, "app", new=t in ("Overview", "Tenants", "Dora"))
+        d.box(x, y, W, H, t, lines, "app", new=t in ("Overview", "Tenants", "Dora", "Sharing"))
 
-    d.box(1150, 170, 450, 160, "Call drawer",
-          ["transcript · tool calls · trip", "per-tenant panel: searched, quoted,",
-           "booked, confirmations, billed share", "customer panel: contact, calls, value"], "app", new=True)
+    d.box(1150, 170, 450, 185, "Call drawer",
+          ["transcript · tool calls · trip", "channel · web account · email status",
+           "per-tenant panel: searched, quoted,", "booked, confirmations, billed share",
+           "customer panel: contact, calls, value"], "app", new=True)
     d.edge([(1070, 242), (1150, 242)], "row click", lab=(1110, 232))
-    d.box(1150, 370, 450, 200, "On every list page",
+    d.box(1150, 395, 450, 200, "On every list page",
           ["date range: Today · 7 · 30 · 90 days ·", "All time · custom from–to",
            "kept in the URL and localStorage", "pager: 25 / 50 / 100 · “1–25 of 312”",
            "changing a filter → back to page 1"], "app", new=True)
-    d.edge([(1150, 470), (1090, 470)], dashed=True)
+    d.edge([(1150, 495), (1090, 495)], dashed=True)
 
-    # Tenant switch
-    d.box(40, 742, 240, 96, "Sidebar switcher", ["Platform | Skyline |", "Lumen | Roadway"], "app",
+    # Tenant switch (platform_admin) and the pinned tenant_user
+    d.box(40, 862, 240, 96, "Sidebar switcher", ["Platform | Skyline |", "Lumen | Roadway"], "app",
           new=True)
-    d.diamond(470, 790, 250, 150, ["tenant_id is one", "of the platform's", "suppliers?"])
-    d.edge([(280, 790), (345, 790)], "pick", lab=(312, 780))
-    d.edge([(L + 120, 639), (L + 120, 715)], "row click opens its workspace", lab=(L + 132, 690),
+    d.diamond(470, 910, 250, 150, ["tenant_id is one", "of the platform's", "suppliers?"])
+    d.edge([(280, 910), (345, 910)], "pick", lab=(312, 900))
+    d.edge([(L + 120, 754), (L + 120, 835)], "row click opens its workspace", lab=(L + 132, 810),
            anchor="start")
-    d.box(390, 930, 160, 60, "404 Not found", [], "white", tsize=16)
-    d.edge([(470, 865), (470, 930)], "no", lab=(486, 902), anchor="start")
-    d.edge([(595, 790), (640, 790)], "yes", lab=(617, 780))
+    d.box(390, 1050, 160, 60, "404 Not found", [], "white", tsize=16)
+    d.edge([(470, 985), (470, 1050)], "no", lab=(486, 1022), anchor="start")
+    d.edge([(595, 910), (640, 910)], "yes", lab=(617, 900))
 
-    d.group(640, 700, 960, 340, "Tenant workspace — #/t/{id}/… (what a tenant login would see later)",
-            "tenant")
+    d.group(640, 820, 960, 340, "Tenant workspace — #/t/{id}/…", "tenant")
     tx = [660, 893, 1126, 1359]
-    d.box(tx[0], 750, 221, 170, "Overview", ["income · platform fees", "(plan + minutes)",
+    d.box(tx[0], 870, 221, 170, "Overview", ["income · platform fees", "(plan + minutes)",
                                              "profit · reservations", "chart: income vs cost"],
           "tenant", new=True)
-    d.box(tx[1], 750, 221, 170, "Calls", ["its partner_calls only", "what Dora did with it",
-                                          "no caller phone,", "email or transcript"],
+    d.box(tx[1], 870, 221, 170, "Calls", ["its partner_calls only", "what Dora did with it",
+                                          "excerpt if switched on", "no caller phone/email"],
           "tenant", new=True)
-    d.box(tx[2], 750, 221, 170, "Reservations", ["its own reservations", "sold by the platform",
+    d.box(tx[2], 870, 221, 170, "Reservations", ["its own reservations", "sold by the platform",
                                                  "or direct"], "tenant")
-    d.box(tx[3], 750, 221, 170, "Flights", ["airline tenants only", "flights · seats · fares"],
+    d.box(tx[3], 870, 221, 170, "Flights", ["airline tenants only", "flights · seats · fares"],
           "tenant")
-    d.text(660, 965, "Every tenant page reads one tenant_tx(id): that tenant's own rows only.", color=MUTED)
-    d.text(660, 990, "The same date range and pager apply here.", color=MUTED)
+    d.text(660, 1085, "Every tenant page reads one tenant_tx(id): that tenant's own rows only.", color=MUTED)
+    d.text(660, 1110, "The same date range and pager apply here.", color=MUTED)
+
+    # tenant_user: straight to its own workspace; any other tenant id answers 404 (server-side).
+    d.edge([(40, 304), (22, 304), (22, 1200), (1120, 1200), (1120, 1160)], dashed=True, color=NEW)
+    d.label(60, 1192, "tenant_user → its own tenant's workspace only (pinned by its login, not the URL; "
+            "any other id → 404)", anchor="start", color=NEW)
     return d
 
 
@@ -636,7 +693,7 @@ def d05():
                 "Owner-approved rules (BUSINESS.md, 2026-12-26). All amounts in ₹ INR; days bucketed "
                 "in ADMIN_TZ; computed on read.")
     d.legend([("box", "data", "Rows read"), ("box", "core", "Rule in billing.py"),
-              ("box", "app", "P&L shown in the console"), ("new", "New in the Dora build")])
+              ("box", "app", "P&L shown in the console"), ("new", NEW_LABEL)])
 
     d.group(40, 150, 380, 690, "Inputs — rows read", "data")
     d.box(60, 190, 340, 84, "travel_trips", ["platform rows · service_fee,", "service_fee_refunded"],
@@ -765,20 +822,20 @@ def link(d: Diagram, pts, logical=False, label=None, lab=None, anchor="middle"):
 
 
 def d06():
-    d = Diagram("06-erd", "Data Model ERD", 1880, 1760,
-                "Data model — tables after migration 004 (Dora build)",
-                "Every table except tenants has tenant_id as its first key column, a foreign key to "
-                "tenants and an RLS policy (not drawn).")
+    d = Diagram("06-erd", "Data Model ERD", 1880, 2320,
+                "Data model — tables after migration 006",
+                "Every tenant-owned table has tenant_id (first key column, foreign key to tenants, not drawn) and an "
+                "RLS policy; console_sessions and console_audit have no tenant_id (they key on the console user).")
     d.legend([("box", "data", "Platform tenant table"), ("box", "tenant", "Supplier tenant table"),
               ("erd", False, EDGE, "foreign key (crow's foot = many)"),
               ("erd", True, "#B45309", "logical link across tenants, no FK"),
-              ("new", "New in migration 004")])
+              ("box", "app", "Login table (own role)"), ("new", "New in migrations 005–006")])
 
     # Tenancy
     d.group(40, 150, 340, 450, "Tenancy", "ext")
     entity(d, 60, 195, 300, "tenants", [
-        ("tenant_id", "PK"), ("name", ""), ("kind", "NEW"), ("agent_name · persona", ""),
-        ("voice", ""), ("(agent cols nullable)", "NEW"), ("handoff_number", ""),
+        ("tenant_id", "PK"), ("name", ""), ("kind", ""), ("agent_name · persona", ""),
+        ("voice", ""), ("(agent cols nullable)", ""), ("handoff_number", ""),
         ("service_fee_per_traveller", "")], kind="ext")
     entity(d, 60, 480, 300, "tenant_numbers", [("e164", "PK"), ("tenant_id", "FK")], kind="ext")
     link(d, [(210, 480), (210, 437)])
@@ -828,9 +885,9 @@ def d06():
     entity(d, 60, 1005, 320, "partner_calls", [
         ("conversation_id", "PK"), ("seller_tenant_id", ""), ("started_at · ended_at", ""),
         ("outcome · intent", ""), ("actions[]", ""), ("confirmations[]", ""), ("travellers[]", ""),
-        ("billable", ""), ("source (live | demo)", "")], kind="tenant", new=True)
-    entity(d, 60, 1300, 320, "platform_reads", [("seq", "PK"), ("at", ""), ("endpoint", "")],
-           kind="tenant", new=True)
+        ("billable", ""), ("source (live | demo)", ""), ("excerpt", "NEW")], kind="tenant")
+    entity(d, 60, 1330, 320, "platform_reads", [("seq", "PK"), ("at", ""), ("endpoint", ""), ("actor", "NEW")],
+           kind="tenant")
     entity(d, 440, 1005, 320, "travel_flights", [
         ("flight_id", "PK"), ("flight_number", ""), ("origin · destination", ""),
         ("departs_at · arrives_at", ""), ("status · status_reason", ""), ("seats_left", ""), ("fare", "")],
@@ -885,6 +942,45 @@ def d06():
          label="supplier_confirmation → reservation in the supplier's tenant", lab=(1288, 920), anchor="end")
     link(d, [(220, 1005), (220, 930), (405, 930), (405, 420), (440, 420)], logical=True)
     d.label(60, 908, "conversation_id → the platform's call", anchor="start", color="#B45309")
+
+    # Migrations 005-006: console logins, traveller contacts + outbox, excerpt switch, web accounts
+    d.group(40, 1770, 1820, 490, "Logins, contacts and delivery — migrations 005–006 (platform tenant, "
+            "except console_* which is platform-wide)", "app")
+    y0 = 1815
+    entity(d, 60, y0, 320, "console_users", [
+        ("user_id", "PK"), ("email · name", ""), ("password_hash", ""), ("role", ""),
+        ("tenant_id", "FK"), ("active · failed_logins", ""), ("locked_until", "")], kind="app", new=True)
+    entity(d, 60, 2065, 320, "console_sessions", [
+        ("token_hash", "PK"), ("user_id", "FK"), ("last_seen · expires_at", ""), ("revoked_at", "")],
+        kind="app", new=True)
+    link(d, [(210, 2065), (210, 2029)])
+    entity(d, 420, y0, 300, "console_audit", [
+        ("seq", "PK"), ("at", ""), ("user_id (no FK)", ""), ("action · detail", "")], kind="app", new=True)
+    entity(d, 420, 1990, 300, "partner_settings", [
+        ("supplier_tenant_id", "PK"), ("share_excerpts", ""), ("updated_at · updated_by", "")],
+        kind="data", new=True)
+    entity(d, 760, y0, 340, "traveller_accounts", [
+        ("account_id", "PK"), ("email (unique)", ""), ("first_name · last_name", ""), ("customer_id", ""),
+        ("last_login_at", "")], kind="app", new=True)
+    entity(d, 760, 2015, 340, "traveller_login_codes", [
+        ("challenge_id", "PK"), ("email · code_hash", ""), ("attempts · expires_at", "")], kind="app",
+        new=True)
+    entity(d, 1140, y0, 320, "traveller_sessions", [
+        ("token_hash", "PK"), ("account_id", "FK"), ("expires_at · revoked_at", "")], kind="app", new=True)
+    link(d, [(1140, 1875), (1100, 1875)])
+    entity(d, 1140, 1965, 320, "traveller_contacts", [
+        ("contact_id", "PK"), ("customer_id", "FK"), ("channel (email | telegram)", ""),
+        ("address · status", ""), ("code / link hashes", ""), ("telegram_chat_id", ""), ("verified_at", "")],
+        kind="data", new=True)
+    entity(d, 1500, y0, 340, "traveller_messages", [
+        ("message_id", "PK"), ("contact_id", "FK"), ("customer_id", ""), ("kind · reference", ""),
+        ("dedupe_key", ""), ("subject · body", ""), ("status · attempts", ""), ("next_attempt_at · sent_at", "")],
+        kind="data", new=True)
+    link(d, [(1500, 2020), (1460, 2020)])
+    d.note(1500, 2090, 340, ["Foreign keys to tables above:", "console_users.tenant_id → tenants",
+                             "traveller_contacts.customer_id →", "    travel_customers",
+                             "Logical, no FK: accounts.customer_id,", "    messages.reference → travel_trips"],
+           h=152)
     return d
 
 

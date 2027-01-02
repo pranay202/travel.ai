@@ -17,28 +17,31 @@
 <body>
 <main>
 <div class="frame">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1150" width="1560" height="1150" role="img" aria-labelledby="t-03-tenancy-isolation d-03-tenancy-isolation">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1560" width="1560" height="1560" role="img" aria-labelledby="t-03-tenancy-isolation d-03-tenancy-isolation">
 <title id="t-03-tenancy-isolation">Tenancy and data isolation — who may read which rows</title>
-<desc id="d-03-tenancy-isolation">Each tenant&#x27;s rows sit behind row-level security; only two audited paths cross a tenant boundary.</desc>
+<desc id="d-03-tenancy-isolation">Each tenant&#x27;s rows sit behind row-level security; only two audited paths cross a tenant boundary, and logins sit under roles the agent cannot use.</desc>
 <defs><marker id="ah1E293B" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#1E293B"/></marker></defs>
-<rect width="1560" height="1150" fill="#FFFFFF"/>
+<rect width="1560" height="1560" fill="#FFFFFF"/>
 <text x="40.0" y="56.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="28" font-weight="700" fill="#0F172A" text-anchor="start">Tenancy and data isolation — who may read which rows</text>
-<text x="40.0" y="86.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="16" fill="#334155" text-anchor="start">Each tenant&#x27;s rows sit behind row-level security; only two audited paths cross a tenant boundary.</text>
-<rect x="40" y="330" width="1460" height="530" rx="12" fill="#FFFFFF" fill-opacity="0.35" stroke="#475569" stroke-width="1.5" stroke-dasharray="7 5"/>
-<text x="226.0" y="846.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Postgres 16 · role travel_app · RLS</text>
+<text x="40.0" y="86.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="16" fill="#334155" text-anchor="start">Each tenant&#x27;s rows sit behind row-level security; only two audited paths cross a tenant boundary, and logins sit under roles the agent cannot use.</text>
+<rect x="40" y="330" width="1460" height="650" rx="12" fill="#FFFFFF" fill-opacity="0.35" stroke="#475569" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="226.0" y="966.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Postgres 18 · role travel_app · RLS</text>
+<rect x="40" y="1260" width="1460" height="248" rx="12" fill="#FFFFFF" fill-opacity="0.35" stroke="#475569" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="56.0" y="1494.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Postgres 18 · login roles — travel_app has no grant, so nothing the agent reaches can read or forge a session</text>
 <path d="M460.0,198.0 L540.0,198.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
 <path d="M260.0,246.0 L260.0,360.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
 <path d="M680.0,246.0 L680.0,360.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
 <path d="M1010.0,246.0 L1010.0,360.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
 <path d="M1340.0,246.0 L1340.0,360.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
 <path d="M560.0,246.0 L560.0,280.0 L420.0,280.0 L420.0,360.0" fill="none" stroke="#1E293B" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M340.0,960.0 L340.0,905.0" fill="none" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
-<path d="M210.0,905.0 L1290.0,905.0" fill="none" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
-<path d="M210.0,905.0 L210.0,820.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M630.0,905.0 L630.0,820.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M960.0,905.0 L960.0,820.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M1290.0,905.0 L1290.0,820.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
-<path d="M760.0,960.0 L760.0,820.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M340.0,1080.0 L340.0,1025.0" fill="none" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+<path d="M210.0,1025.0 L1290.0,1025.0" fill="none" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+<path d="M210.0,1025.0 L210.0,940.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M630.0,1025.0 L630.0,940.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M960.0,1025.0 L960.0,940.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M1290.0,1025.0 L1290.0,940.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M760.0,1080.0 L760.0,940.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
+<path d="M340.0,1310.0 L340.0,1200.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#ah1E293B)" stroke-linejoin="round"/>
 <rect x="40" y="110" width="30" height="20" rx="4" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
 <text x="80.0" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">travel-core library</text>
 <rect x="256.3" y="110" width="30" height="20" rx="4" fill="#E0F2FE" stroke="#0369A1" stroke-width="2"/>
@@ -50,10 +53,10 @@
 <path d="M785.08,120 L829.08,120" stroke="#1E293B" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah1E293B)"/>
 <text x="839.1" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">audit write (async)</text>
 <rect x="1018.46" y="110" width="30" height="20" rx="4" fill="#FFFFFF" stroke="#C2410C" stroke-width="2.5"/>
-<text x="1058.5" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">New in the Dora build</text>
+<text x="1058.5" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">New since 2026-12-26</text>
 <rect x="60" y="150" width="400" height="96" rx="8" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
-<text x="260.0" y="180.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Dora call — Conversation</text>
-<text x="260.0" y="204.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">TripTools · TripStore</text>
+<text x="260.0" y="180.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Phone or web call — Conversation</text>
+<text x="260.0" y="204.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">TripTools · TripStore · delivery</text>
 <text x="260.0" y="224.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">runs as tenant platform</text>
 <rect x="540" y="150" width="940" height="96" rx="8" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
 <text x="1010.0" y="180.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">SupplierHop</text>
@@ -61,7 +64,7 @@
 <text x="1010.0" y="224.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#C2410C" text-anchor="middle">at call close: one partner_calls row per supplier touched (in that supplier&#x27;s tenant)</text>
 <rect x="483.4" y="173.0" width="33.1" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
 <text x="500.0" y="189.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">hop</text>
-<rect x="60" y="360" width="400" height="460" rx="10" fill="#DCFCE7" stroke="#15803D" stroke-width="3"/>
+<rect x="60" y="360" width="400" height="580" rx="10" fill="#DCFCE7" stroke="#15803D" stroke-width="3"/>
 <text x="76.0" y="390.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">travel.voice.ai</text>
 <text x="76.0" y="414.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#334155" text-anchor="start">RLS: tenant_id = &#x27;platform&#x27;</text>
 <path d="M60,430 L460,430" stroke="#15803D" stroke-width="1"/>
@@ -77,7 +80,19 @@
 <text x="80.0" y="719.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">travel_trip_travellers</text>
 <text x="80.0" y="748.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">travel_suppliers</text>
 <text x="80.0" y="777.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#0F172A" text-anchor="start">supplier_calls (hop audit)</text>
-<rect x="540" y="360" width="280" height="460" rx="10" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+<text x="80.0" y="806.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#C2410C" text-anchor="start">traveller_contacts</text>
+<rect x="402" y="790" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="425.0" y="806.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<text x="80.0" y="835.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#C2410C" text-anchor="start">traveller_messages</text>
+<rect x="402" y="819" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="425.0" y="835.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<text x="80.0" y="864.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#C2410C" text-anchor="start">partner_settings</text>
+<rect x="402" y="848" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="425.0" y="864.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<text x="80.0" y="893.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#C2410C" text-anchor="start">traveller_accounts (read)</text>
+<rect x="402" y="877" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="425.0" y="893.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<rect x="540" y="360" width="280" height="580" rx="10" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
 <text x="556.0" y="390.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">Skyline Airways</text>
 <text x="556.0" y="414.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#334155" text-anchor="start">RLS: tenant_id = &#x27;skyline&#x27;</text>
 <path d="M540,430 L820,430" stroke="#B45309" stroke-width="1"/>
@@ -95,7 +110,7 @@
 <text x="560.0" y="719.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#C2410C" text-anchor="start">platform_reads</text>
 <rect x="762" y="703" width="46" height="22" rx="11" fill="#C2410C"/>
 <text x="785.0" y="719.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
-<rect x="870" y="360" width="280" height="460" rx="10" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+<rect x="870" y="360" width="280" height="580" rx="10" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
 <text x="886.0" y="390.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">Lumen Hotels</text>
 <text x="886.0" y="414.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#334155" text-anchor="start">RLS: tenant_id = &#x27;lumen&#x27;</text>
 <path d="M870,430 L1150,430" stroke="#B45309" stroke-width="1"/>
@@ -111,7 +126,7 @@
 <text x="890.0" y="661.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#C2410C" text-anchor="start">platform_reads</text>
 <rect x="1092" y="645" width="46" height="22" rx="11" fill="#C2410C"/>
 <text x="1115.0" y="661.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
-<rect x="1200" y="360" width="280" height="460" rx="10" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+<rect x="1200" y="360" width="280" height="580" rx="10" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
 <text x="1216.0" y="390.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">Roadway Rentals</text>
 <text x="1216.0" y="414.0" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#334155" text-anchor="start">RLS: tenant_id = &#x27;roadway&#x27;</text>
 <path d="M1200,430 L1480,430" stroke="#B45309" stroke-width="1"/>
@@ -137,25 +152,41 @@
 <text x="1352.0" y="301.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">tenant_tx(roadway)</text>
 <rect x="377.2" y="257.0" width="225.6" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
 <text x="490.0" y="273.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="middle">supplier_calls audit (async)</text>
-<rect x="60" y="960" width="560" height="120" rx="8" fill="#E0F2FE" stroke="#C2410C" stroke-width="2.5"/>
-<text x="340.0" y="992.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Console — Platform workspace</text>
-<text x="340.0" y="1016.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">/admin/api/platform/*: one tenant_tx per tenant,</text>
-<text x="340.0" y="1036.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">same single-tenant SQL, merged in Python;</text>
-<text x="340.0" y="1056.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">writes platform_reads in each supplier it read</text>
-<rect x="566" y="949" width="46" height="22" rx="11" fill="#C2410C"/>
-<text x="589.0" y="965.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
-<rect x="700" y="960" width="780" height="120" rx="8" fill="#E0F2FE" stroke="#C2410C" stroke-width="2.5"/>
-<text x="1090.0" y="992.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Console — Tenant workspace (example: Skyline)</text>
-<text x="1090.0" y="1016.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">/admin/api/tenant/{id}/*: id must be one of the platform&#x27;s suppliers, else 404</text>
-<text x="1090.0" y="1036.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">one tenant_tx(id) · own rows only, including partner_calls</text>
-<text x="1090.0" y="1056.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">never the caller&#x27;s phone, email or transcript</text>
-<rect x="1426" y="949" width="46" height="22" rx="11" fill="#C2410C"/>
-<text x="1449.0" y="965.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
-<rect x="375.0" y="915.0" width="359.6" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
-<text x="380.0" y="931.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">tenant_tx(t) for each tenant t, one at a time</text>
-<rect x="767.0" y="929.0" width="148.6" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
-<text x="772.0" y="945.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">tenant_tx(skyline)</text>
-<text x="40.0" y="1132.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#334155" text-anchor="start">Source plan: docs/specs/2026-12-26-dora-platform-console-design.md · updated 2026-12-26</text>
+<rect x="60" y="1080" width="560" height="120" rx="8" fill="#E0F2FE" stroke="#C2410C" stroke-width="2.5"/>
+<text x="340.0" y="1112.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Console — Platform workspace (platform_admin)</text>
+<text x="340.0" y="1136.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">/admin/api/platform/*: one tenant_tx per tenant,</text>
+<text x="340.0" y="1156.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">same single-tenant SQL, merged in Python;</text>
+<text x="340.0" y="1176.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">writes platform_reads in each supplier it read</text>
+<rect x="566" y="1069" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="589.0" y="1085.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<rect x="700" y="1080" width="780" height="120" rx="8" fill="#E0F2FE" stroke="#C2410C" stroke-width="2.5"/>
+<text x="1090.0" y="1112.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">Console — Tenant workspace (example: Skyline)</text>
+<text x="1090.0" y="1136.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">/admin/api/tenant/{id}/*: a platform supplier; a tenant_user only its own, else 404</text>
+<text x="1090.0" y="1156.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">one tenant_tx(id) · own rows only, including partner_calls (+ excerpt if switched on)</text>
+<text x="1090.0" y="1176.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">never the caller&#x27;s phone or email</text>
+<rect x="1426" y="1069" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="1449.0" y="1085.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<rect x="375.0" y="1035.0" width="359.6" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="380.0" y="1051.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">tenant_tx(t) for each tenant t, one at a time</text>
+<rect x="767.0" y="1049.0" width="148.6" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="772.0" y="1065.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">tenant_tx(skyline)</text>
+<rect x="60" y="1310" width="680" height="150" rx="8" fill="#E0F2FE" stroke="#C2410C" stroke-width="2.5"/>
+<text x="400.0" y="1357.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">role console_auth</text>
+<text x="400.0" y="1381.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">console_users: platform_admin (platform) or tenant_user (one supplier)</text>
+<text x="400.0" y="1401.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">console_sessions (token hashes) · console_audit (logins, lockouts)</text>
+<text x="400.0" y="1421.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">used only by apps/console auth.py</text>
+<rect x="686" y="1299" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="709.0" y="1315.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<rect x="800" y="1310" width="680" height="150" rx="8" fill="#E0F2FE" stroke="#C2410C" stroke-width="2.5"/>
+<text x="1140.0" y="1357.4" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">role traveller_auth</text>
+<text x="1140.0" y="1381.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">traveller_accounts (travel_app may only read)</text>
+<text x="1140.0" y="1401.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">traveller_login_codes · traveller_sessions (hashes only)</text>
+<text x="1140.0" y="1421.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">used only by apps/traveller account.py</text>
+<rect x="1426" y="1299" width="46" height="22" rx="11" fill="#C2410C"/>
+<text x="1449.0" y="1315.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NEW</text>
+<rect x="347.0" y="1230.0" width="251.8" height="22" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
+<text x="352.0" y="1246.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">who is asking (session → login)</text>
+<text x="40.0" y="1542.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#334155" text-anchor="start">Drawn from: the code (apps/, migrations 001–006) and docs/specs/2026-12-26-* · updated 2026-12-27</text>
 </svg>
 </div>
 <p>Open <a href="03-tenancy-isolation.svg">03-tenancy-isolation.svg</a> on its own for full-size viewing or printing.

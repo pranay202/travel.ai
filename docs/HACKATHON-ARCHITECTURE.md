@@ -1,6 +1,8 @@
 # travel.voice.ai — Hackathon architecture (Twilio Voice AI Hackathon)
 
-> Status: **proposed, nothing built yet** (2026-12-19).
+> Status: written 2026-12-19 as the plan. **Built and live since 2026-12-27**; where this plan and the code differ
+> (no browser call through Twilio: the web page is `apps/traveller`; Dora is one platform agent), the code,
+> [ARCHITECTURE.md](ARCHITECTURE.md) "Built …" sections and [diagrams/](diagrams/) are current.
 > This is the **current build target**. The full multi-tenant platform in [ARCHITECTURE.md](ARCHITECTURE.md) is the
 > post-hackathon roadmap. Decisions are logged as H-001… in [DECISIONS.md](DECISIONS.md).
 > **Cost rule (owner, 2026-12-19): use the cheapest or free option that the hackathon allows.** §2 shows the choices.

@@ -1,8 +1,9 @@
-# Execution flow (planned)
+# Execution flow
 
-> No code yet. These are the intended call paths.
-> **Currently being modified:** nothing — planning phase. H1, H2 and H5 (browser call) are built first, in the
-> Cosmicraft window from 2026-12-26 14:00 IST; H3 and H4 come in the Twilio phase (DUAL-SUBMISSION-PLAN.md §5–§6).
+> **Built paths are H6–H15** (each heading says when). H1–H5 below are the earlier hackathon plan and F1–F4 the
+> platform roadmap; where a plan differs from the code, the code and H6–H15 win. Diagrams:
+> [diagrams/](diagrams/) (redrawn 2026-12-27 against the code).
+> **Currently being modified:** nothing.
 
 ## Hackathon build (HACKATHON-ARCHITECTURE.md §8 layout, `apps/voice-gateway/app/…`)
 
@@ -31,6 +32,7 @@ url=/twiml/whisper?…>handoff number</Number></Dial>)` → the stream ends, Twi
 the summary via `<Say>`, then the caller is bridged.
 
 ### H5. Browser call (Voice JS SDK approved 2026-12-22; see DUAL-SUBMISSION-PLAN.md §3)
+**Not built.** The browser path that exists is H13 (the traveller page talks to Deepgram directly, no Twilio).
 "Talk to the agent" page → `POST /voice/token` (rate limit checked; returns a 10-minute Twilio access token for a
 TwiML app, tenant fixed server-side) → Voice JS SDK `device.connect()` → Twilio requests the TwiML app's voice URL
 `POST /twiml/browser` (signed) → creates the `conversations` row with `direction=browser` → same Stream TwiML → H1
@@ -160,7 +162,7 @@ Console request:
 4. platform overview / tenants → `money.platform_pnl` (platform rows) + `money.supplier_pnl` per supplier
    (its reservations + partner_calls) → `money.average` → JSON in rupees.
 
-## H10. Console sign-in and access checks (built 2026-12-26, H-034) ← modified this session (login UI)
+## H10. Console sign-in and access checks (built 2026-12-26, H-034)
 1. `index.html` starts as `body[data-auth="pending"]` → `js/app.js boot()` → `GET /admin/api/auth/me`
    (`auth.me` → `principal` → `access.session_principal(cookie)`, as role `console_auth`) → 401: `showLogin()`
    (`data-auth="out"`, only the form shows) | 200: `start(me)`.
@@ -218,7 +220,7 @@ cap) → the hop writes the supplier's `partner_calls` row (with `excerpt`) in t
    `Conversation.close()` → the call shows in the console (H9).
 
 ## H14. Traveller sign-in and the booking email (built 2026-12-26, H-039, H-040)
-1. Email form → `POST /api/auth/code` → `account.send_code()` (allowlist, limits) → `travellers.request_code()` → SMTP.
+1. Email form → `POST /api/auth/code` → `account.send_code()` (`DELIVERY_ALLOWLIST` if set — empty since 2026-12-27, so anyone; limits) → `travellers.request_code()` → SMTP.
 2. Code form → `POST /api/auth/verify` → `travellers.verify_code()` → `_check_code()` → `_provide_customer()` → cookie
    `tv_traveller`. First time: `POST /api/me/name` → `travellers.set_name()` → customer + verified contact.
 3. `/talk` → `account.current()` → `Talk(account, trips)` → `start_conversation(customer_ids=…)`; the prompt names the
@@ -229,3 +231,10 @@ cap) → the hop writes the supplier's `partner_calls` row (with `excerpt`) in t
    `store.confirm_code(just_booked=True)` → the same confirmation.
 6. Dashboard: `/admin/api/platform/bookings` (channel, email status), `/customers` (web account), and the call and
    customer drawers (`messages`, `account`).
+
+## H15. A request on the hosted VM (live since 2026-12-27, H-042, H-043)
+1. Browser or Twilio → `https://{dora|console|voice}.<ip>.sslip.io` → Caddy (`infra/Caddyfile`, TLS from Let's Encrypt).
+2. Caddy → `127.0.0.1:8020` (`travel-traveller`), `:8765` (`travel-console`) or `:8010` (`travel-voice-gateway`,
+   incl. `wss /media`); each is a systemd unit running `/opt/travel-voice/current` with `shared/.env`.
+3. Each app → Postgres 18 on the same VM (localhost). Deploy: `infra/deploy.sh` (`git archive` → `releases/<sha>` →
+   `uv sync` → `travel-core migrate` → switch `current` → restart → `/health`).

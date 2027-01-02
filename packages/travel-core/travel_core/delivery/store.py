@@ -34,7 +34,9 @@ MAX_CODES_PER_DAY = 3
 MAX_SEND_ATTEMPTS = 5
 LEASE = timedelta(minutes=5)  # a claimed message is retried after this if the courier died mid-send
 TZ = ZoneInfo("Asia/Kolkata")
-BRAND = "Dora · travel.voice.ai"
+# Signature at the foot of every plain-text email and Telegram message. Mail clients turn a bare domain into a link,
+# so this carries the full URL of the deployed traveller page rather than the "travel.voice.ai" name.
+BRAND = "Dora · https://dora.34-75-118-95.sslip.io/"
 WRITE_OUTCOMES = ("booked", "changed", "cancelled")
 
 

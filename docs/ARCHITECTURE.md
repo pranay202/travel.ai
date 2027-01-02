@@ -1,8 +1,9 @@
 # travel.voice.ai — Architecture
 
-> Status: **plan only, nothing built yet** (2026-12-19).
-> **Current build target is the hackathon cut in [HACKATHON-ARCHITECTURE.md](HACKATHON-ARCHITECTURE.md)**
-> (Twilio Voice AI Hackathon, submit by 2027-01-25). This document is the post-hackathon platform roadmap.
+> Status (2026-12-27): the **hackathon build is live** (sections below, up to "Diagrams"). From "1. What we are
+> building" on, this document is the post-hackathon platform roadmap (LiveKit etc.), not what runs today.
+> Hackathon design notes: [HACKATHON-ARCHITECTURE.md](HACKATHON-ARCHITECTURE.md) (Twilio Voice AI Hackathon,
+> submit by 2027-01-25).
 > Diagrams live in [`docs/diagrams/`](diagrams/). Decisions and their reasons live in [`DECISIONS.md`](DECISIONS.md).
 
 ## Built in the hackathon cut: multi-tenant trip packages (2026-12-25, H-025…H-028)
@@ -56,6 +57,18 @@ a refused item voids the items already made (free, 30 minutes). Detail: FLOW.md 
   transcripts; the courier runs inside the voice-gateway process (or `travel-core courier`) and never on the audio path.
   New outside services: Gmail SMTP and the Telegram Bot API (owner-approved, CONSTRAINTS #10).
 
+## Built 2026-12-26: the "Talk to Dora" web page and traveller accounts (H-038…H-040)
+
+- **Second way in, no Twilio.** `apps/traveller` serves one page: sign in by an emailed code (`/api/auth/*`), then
+  talk or type to Dora over `WS /talk`. `Talk` opens the same Deepgram agent with browser audio and calls the same
+  `ToolGateway` / `Conversation` as the phone Bridge (`direction = browser`), so verification, consent, tenant
+  isolation and call records are shared. Origin check, sign-in, kill switch and caps guard the Deepgram spend.
+- **Accounts.** `traveller_accounts`, `traveller_login_codes`, `traveller_sessions` (migration 006) belong to the
+  `traveller_auth` role; `travel_app` may only read accounts. Bookings are tied to the account's customer; the booking
+  reference is emailed at commit (`delivery.email_trip`) from web and phone. The web app runs an email-only courier.
+- **Who can sign in:** anyone, while `DELIVERY_ALLOWLIST` is empty (it is, locally and on the VM, since
+  2026-12-27). When set, only those addresses get a code or any email (CONSTRAINTS #14).
+
 ## Hosting (2026-12-27, H-042, H-043)
 
 One Google Cloud e2-micro VM (`travel-voice`, `us-east1-b`, free tier) runs Caddy → the three apps under systemd →
@@ -65,18 +78,18 @@ webhooks + `wss /media`). Code arrives by `git archive` (`infra/deploy.sh`), nev
 
 ## Diagrams
 
-Rebuilt 2026-12-26 for the Dora platform design (`docs/specs/2026-12-26-dora-platform-console-design.md`).
-They show the **built hackathon system plus the Dora changes** (marked NEW), not the LiveKit roadmap below; the
-roadmap diagrams are in git history before 2026-12-26.
+Redrawn 2026-12-27 against the code (apps, migrations 001–006). They show the **built hackathon system**; orange
+NEW marks what was added from 2026-12-26 (Dora, console logins, traveller delivery, the web page; in the ERD only
+migrations 005–006). Not the LiveKit roadmap below; the roadmap diagrams are in git history before 2026-12-26.
 
 | # | Diagram | File |
 |---|---|---|
-| 1 | System overview: Twilio, voice-gateway, Deepgram, travel-core, console, Postgres tenants | [01-system-overview](diagrams/01-system-overview.html) ([svg](diagrams/01-system-overview.svg)) |
-| 2 | Inbound call with Dora, 26 numbered steps from dial to `partner_calls` | [02-inbound-call-sequence](diagrams/02-inbound-call-sequence.html) ([svg](diagrams/02-inbound-call-sequence.svg)) |
-| 3 | Tenancy and isolation: RLS per tenant, the hop, console read paths and their audits | [03-tenancy-isolation](diagrams/03-tenancy-isolation.html) ([svg](diagrams/03-tenancy-isolation.svg)) |
-| 4 | Admin console operator flow: Platform and Tenant workspaces | [04-console-user-flow](diagrams/04-console-user-flow.html) ([svg](diagrams/04-console-user-flow.svg)) |
+| 1 | System overview: phone (Twilio → voice-gateway) and web (apps/traveller) into one Deepgram agent, travel-core incl. delivery, console with logins, Postgres tenants, hosting | [01-system-overview](diagrams/01-system-overview.html) ([svg](diagrams/01-system-overview.svg)) |
+| 2 | Inbound call with Dora, 28 numbered steps from dial to the booking email, `partner_calls` and the queued transcript; how the web path differs | [02-inbound-call-sequence](diagrams/02-inbound-call-sequence.html) ([svg](diagrams/02-inbound-call-sequence.svg)) |
+| 3 | Tenancy and isolation: RLS per tenant, the hop, console read paths and their audits, the `console_auth` / `traveller_auth` login roles | [03-tenancy-isolation](diagrams/03-tenancy-isolation.html) ([svg](diagrams/03-tenancy-isolation.svg)) |
+| 4 | Admin console: sign-in, platform_admin vs tenant_user, Platform and Tenant workspaces, Sharing | [04-console-user-flow](diagrams/04-console-user-flow.html) ([svg](diagrams/04-console-user-flow.svg)) |
 | 5 | Platform and tenant P&L money rules | [05-pnl-money-rules](diagrams/05-pnl-money-rules.html) ([svg](diagrams/05-pnl-money-rules.svg)) |
-| 6 | ERD: all tables after migration 004 | [06-erd](diagrams/06-erd.html) ([svg](diagrams/06-erd.svg)) |
+| 6 | ERD: all tables after migration 006 | [06-erd](diagrams/06-erd.html) ([svg](diagrams/06-erd.svg)) |
 
 All six are generated by [`diagrams/build_diagrams.py`](diagrams/build_diagrams.py) (stdlib Python, plain SVG, system
 fonts, no branding); edit the diagram's function there and rerun it (see CHECKLIST.md).

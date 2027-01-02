@@ -1,11 +1,12 @@
 # Handover
 
-## Where things stand (2026-12-27)
+## Where things stand (2027-01-02)
 
 - **Live on GCP since 2026-12-27 (H-043):** `https://dora.34-75-118-95.sslip.io` (traveller page),
   `https://console.34-75-118-95.sslip.io`, `https://voice.34-75-118-95.sslip.io` (Twilio; +15708322674 now points
   here, no tunnel needed). VM `travel-voice` runs the `deploy` tag (`276b423`) on a fresh DB with plain `seed`.
-  `infra/` is **not committed yet**. **Owner, still to do:** create the console login on the VM
+  `infra/` is committed (`00506cc`). **Sign-in on the live page is open to anyone since 2026-12-27 (H-044).**
+  **Owner, still to do:** create the console login on the VM
   (FEATURE-gcp-deployment.md "Operating it"), rotate the Gmail app password and update `shared/.env`, try sign-in +
   a call, and check the billing report on 2026-12-28 for the IPv4 SKU. **Lifetime: a day, a week at most**; the IPv4 is the only
   cost (≈₹10/day, H-043), so delete the VM, IP and firewall rule when done (ROLLBACK.md "Remove everything"). Local phone testing now needs the Twilio
@@ -19,9 +20,9 @@ The 2026-12-27 doc edits (H-042, this condensing) are not committed yet.
   phone; the console shows channel, web account and email status. Migration 006. Record in
   [features/FEATURE-traveller-accounts-booking-email.md](features/FEATURE-traveller-accounts-booking-email.md). 423
   tests pass, lint clean. `travel_voice` on localhost:5433 is migrated to 006 (before that:
-  `backups/travel_voice-before-006.dump`) and all three servers run on it. `DELIVERY_ALLOWLIST` was emptied on
-  2026-12-26 (owner decision): anyone who can reach the page can sign in, and email goes to any address. The old line is
-  a comment in `.env`.
+  `backups/travel_voice-before-006.dump`) and all three servers run on it. `DELIVERY_ALLOWLIST` is empty (owner decision 2026-12-26; actually
+  applied 2026-12-27, H-044, locally and on the VM): anyone who can reach the page can sign in, and email goes to any
+  address. The old line is a comment in both `.env` files.
 
 - **Built 2026-12-26 (H-038): the "Talk to Dora" web page**, `apps/traveller`, `uv run traveller` → :8020. Speech or text
   to the same agent, no Twilio; the phone path is unchanged. Record in
@@ -67,8 +68,7 @@ The 2026-12-27 doc edits (H-042, this condensing) are not committed yet.
 
 - **Layout (H-022):** a uv workspace with `packages/travel-core` (the one Postgres schema, tool gateway, mock airline,
   Deepgram session, call records, CLI), `apps/voice-gateway` (Twilio edge), `apps/console` (admin UI at
-  `http://127.0.0.1:8765/admin/`) and `apps/traveller` (web page, :8020). Work before the window is disclosed in the
-  README's "Hackathon history" (CONSTRAINTS #12).
+  `http://127.0.0.1:8765/admin/`) and `apps/traveller` (web page, :8020).
 - **Two hackathons, one codebase** ([DUAL-SUBMISSION-PLAN.md](DUAL-SUBMISSION-PLAN.md)):
   - **Cosmicraft Labs AI Agent Hackathon** (Unstop): registered as team "Neuro Surgeons" (2/4). Discord join
     mandatory. Register by 25 Dec 23:59 IST, quiz 26 Dec 13:00 IST, 30-hour build 26 Dec 14:00 → 27 Dec 20:00 IST.
@@ -93,7 +93,7 @@ The 2026-12-27 doc edits (H-042, this condensing) are not committed yet.
   quick tunnel; the host changes on every cloudflared restart, so update `PUBLIC_HOST`, restart the gateway and
   repoint the Twilio number's Voice webhook to `https://<host>/twiml/inbound` each time.
   **Broken:** nothing known. **Not verified:** a real Twilio call on the bridge or on the trip tools.
-- **Team:** LR codes (owner, 2026-12-22) → LR joins the Twilio Devpost team (H-015, DUAL-SUBMISSION-PLAN.md §2.3).
+- **Team:** LR codes (owner, 2026-12-22) → LR joins the Twilio Devpost team (H-015, DUAL-SUBMISSION-PLAN.md §2.2).
 - **Open questions:** DUAL-SUBMISSION-PLAN.md §7 (promo share of balance, handoff phone).
 
 ## Avoid
@@ -103,23 +103,20 @@ The 2026-12-27 doc edits (H-042, this condensing) are not committed yet.
 
 ## Session notes
 
-### 2026-12-19 → 2026-12-25 — before the Cosmicraft window (13 notes condensed 2026-12-27)
-Built before the window opened (2026-12-26 14:00 IST), as the README's "Hackathon history" states. The full notes
-are in the working history.
+### 2026-12-19 → 2026-12-25 (13 notes condensed 2026-12-27)
+The full notes are in the working history.
 - **19–20 Dec, plan** (last commit 00:29 IST on the 20th): ARCHITECTURE + six diagrams (the LiveKit platform, kept for after the hackathons).
   HACKATHON-ARCHITECTURE re-scoped for Twilio: Media Streams + Deepgram Voice Agent on free credit, chosen over
   Conversation Relay and Agent Connect; GCP e2-micro; no SMS or recording; MIT licence (H-001…H-010).
 - **22 Dec, rules + gateway:** DUAL-SUBMISSION-PLAN (Cosmicraft + Twilio, $85 budget, 30-hour schedule). CONSTRAINTS
-  #12 reframed by the owner: prebuild allowed only openly, with real dates and README disclosure (H-017); #13 no AI
-  trailers (H-016). voice-gateway phases 1–4: signed TwiML webhook, mock backend, confirmation guard, Media Streams ⇄
+  #13 no AI trailers (H-016). voice-gateway phases 1–4: signed TwiML webhook, mock backend, confirmation guard, Media Streams ⇄
   Deepgram bridge with signed stream params (H-018).
 - **23 Dec, tools:** `apps/travel-mcp` (FastAPI + MCP over Postgres) wired into the gateway; Deepgram handshake
   verified live.
 - **24 Dec, console + one core:** admin console (calls, transcripts, customers, bookings, performance; H-019/H-020);
   real calls logged to it (H-021, later superseded). PR #2 (Likita's `travel-core`) merged and made the shared core:
   one schema and database, `travel-mcp` became `apps/console`, one uv workspace (H-022); one root `.env` (H-023).
-- **25 Dec, scenarios + trips:** end-to-end seed and 16 phone scenarios pinned by tests; root README with the
-  Hackathon history (H-024); multi-tenant trip packages: four-tenant seed, hotel/car supplier backend, seller trip
+- **25 Dec, scenarios + trips:** end-to-end seed and 16 phone scenarios pinned by tests; root README (H-024); multi-tenant trip packages: four-tenant seed, hotel/car supplier backend, seller trip
   store, audited supplier hop, trip book/change/cancel, console trips and reservations (H-025…H-028; 117 → 193 tests).
 
 **Still true from these notes:**
@@ -200,14 +197,13 @@ are in the working history.
    history; authors are the two real humans. Moved
    `backups/`, `*.dump` and `.ua/` from the local-only `.git/info/exclude` into
    `.gitignore`, so the pre-005 dump (traveller PII, CONSTRAINTS #4/#14) cannot be committed from another checkout.
-   Published to `pranay202/travel.ai` (public, MIT) as one commit, `8d18784`, dated 2026-12-26. Rewrote the README's
-   "Hackathon history" to stand on its own: the repo starts at one commit and the before/inside-window split. Read the Unstop listing:
+   Published to `pranay202/travel.ai` (public, MIT) as one commit, `8d18784`, dated 2026-12-26. Read the Unstop listing:
    no tech-stack rule; agents are expected to "interact with tools, APIs and external systems" (Twilio fits).
 2. **Left:** `cosmicraft-start` tag not created (DUAL-SUBMISSION-PLAN §2.1); plan step 11 Telegram bot + Gmail
    password rotation; plan step 12 live E2E. No public deployment yet.
 3. **Watch out:** the working history exists only on the local `prod` branch. Publish by putting `prod`'s files on top
    of GitHub's `main` (`git commit-tree prod^{tree} -p origin/main`, then a plain push); never push `prod` itself.
-4. **Touched:** `.gitignore`, `README.md` (Hackathon history), `docs/HANDOVER.md`,
+4. **Touched:** `.gitignore`, `README.md`, `docs/HANDOVER.md`,
    `apps/console/.../admin_static/index.html`.
 
 ### 2026-12-26 — "admin sign-in refused with the right password" (not a code bug)
@@ -260,8 +256,7 @@ are in the working history.
    README, CONSTRAINTS #12, DECISIONS H-011/H-012/H-015/H-016/H-017, DUAL-SUBMISSION-PLAN (§2 is now logistics, old
    §7 checklist gone) and HACKATHON-ARCHITECTURE; replaced every unpublished commit hash: ROLLBACK now undoes code via
    public commits (`712a930`, `3b7a36a`) and databases via dumps/SQL, and the feature files point at `8d18784`.
-2. **Left:** these edits are uncommitted and unpublished; README "Hackathon history" keeps the before/inside-window
-   lists, and the Nagpur seed is now listed under "inside".
+2. **Left:** these edits are uncommitted and unpublished.
 3. **Watch out:** finer-grained rollback than the public commits needs the local `prod` history.
 4. **Touched:** README.md, docs/{CONSTRAINTS,DECISIONS,DUAL-SUBMISSION-PLAN,HACKATHON-ARCHITECTURE,ROLLBACK,HANDOVER,
    CHECKLIST}.md, three feature files, two plans.
@@ -287,3 +282,48 @@ are in the working history.
    still points at the old `dora-web` commit until GitHub Support purges it. `deploy` is no longer GPG-signed.
 4. **Touched:** README.md, docs/**, `.gitignore`, comments in `travel_core/delivery/__init__.py` and migrations
    003–005; GitHub `main`, `dora-web`, tag `deploy`.
+
+### 2026-12-27 — browser agent opened to everyone; diagrams and architecture docs redrawn against the code
+1. **Did:** the live "Talk to Dora" page was still invite-only: the VM's `shared/.env` (and local `.env`) had a
+   one-address `DELIVERY_ALLOWLIST`, although the 2026-12-26 note said it was emptied. Emptied it on the VM (backup
+   `shared/.env.bak-20261227-allowlist`, old line kept as a comment), restarted `travel-traveller` and
+   `travel-voice-gateway` (both active; the app's own `Allowlist` now allows any address), same in local `.env`.
+   Then audited the six diagrams against the code and redrew 01–04 and 06 (05 still matched `billing.py`): the web
+   page path, delivery/courier, console logins and the two login roles, Sharing, migrations 005–006, hosting,
+   Postgres 18; dropped the never-built "browser call through Twilio JS SDK". README §3/§9/§10/§11 Mermaid and text,
+   ARCHITECTURE (status, new web-page section, diagram table), FLOW (status, H5 marked not built, new H15 hosting),
+   HACKATHON-ARCHITECTURE status and CHECKLIST's diagram rule updated. H-044.
+2. **Left:** nothing committed. No real sign-in tried on the live page after the change (that sends a real email).
+3. **Watch out:** with the allowlist empty, the live page spends Deepgram credit for anyone who signs in; the caps
+   and `WEB_TALK_ENABLED` kill switch are the only brake. To go back to invite-only, uncomment the old line in
+   `shared/.env` and restart the two units. Diagrams: rebuild with `build_diagrams.py` (0 warnings) after any
+   migration, route, role or hosting change.
+4. **Touched:** VM `shared/.env`, local `.env`, `docs/diagrams/*`, `README.md`, `docs/ARCHITECTURE.md`,
+   `docs/FLOW.md`, `docs/HACKATHON-ARCHITECTURE.md`, `docs/CHECKLIST.md`, `docs/DECISIONS.md`, this file.
+
+### 2026-12-27 — email signature links to the live Dora page; seeded data removed from production
+
+1. **Did:** `BRAND` in `travel_core/delivery/store.py` (the sign-off on every email and Telegram message) changed
+   from "Dora · travel.voice.ai" to "Dora · https://dora.34-75-118-95.sslip.io/" (mail clients auto-linked the bare
+   name to a domain we don't own). Committed locally on `prod` as `ab67569` (not pushed) and deployed: VM REVISION
+   `ab6756984d26`, three units healthy. Then deleted the seeded data from the live DB in one guarded transaction:
+   15 platform trips, 10 Skyline reservations, 5 Lumen stays, 1 Roadway rental, 25 customers. Kept: trip R833XP
+   (the owner's test booking) and its Skyline side XJJCPH, both customers, the verified contact, and all 3 live calls
+   (owner chose to keep the two non-booking calls). Catalog (flights, hotels, cars, rules, policies) untouched.
+2. **Left:** the signature fix is not on `main`/the `deploy` tag yet; P/L page not eyeballed in the console.
+3. **Watch out:** never run `travel-core seed` on the VM now: it wipes the travel rows of every seed tenant,
+   R833XP included, and re-adds the demo trips. Undo the delete with
+   `pg_restore --clean --if-exists -d travel_voice shared/backups/travel_voice-before-cleanup-20261227T125606Z.dump`
+   (the nightly rotation drops it after 7 more dumps). The sslip.io URL follows the VM's IP.
+4. **Touched:** `packages/travel-core/travel_core/delivery/store.py`, this file; VM release + live DB rows.
+
+### 2027-01-02 — hackathon history removed
+1. **Did:** removed the README's "Hackathon history" section and its contents entry, and every "prebuilt" /
+   "built before the window" line in the docs; retired CONSTRAINTS #12 and H-017 (new H-045), dropped the CHECKLIST
+   history row, and removed DUAL-SUBMISSION-PLAN §2 item 2 (later items renumbered, §2.3 references now §2.2).
+2. **Left:** nothing. Committed on `prod` together with the earlier uncommitted 2026-12-27 doc and diagram edits, and
+   published to `main` as `prod`'s tree on top of `origin/main` (that also puts `ab67569`'s signature fix on `main`;
+   the `deploy` tag is unchanged).
+3. **Watch out:** the public repo starts at one commit dated 2026-12-26 and no longer says any work is older; if the
+   Twilio entry needs that explanation, put it in the Devpost text.
+4. **Touched:** README.md, docs/{CONSTRAINTS,CHECKLIST,BUILD-PHASES,DECISIONS,HANDOVER,DUAL-SUBMISSION-PLAN}.md.

@@ -1,7 +1,7 @@
 # Cosmicraft build phases
 
 Derived from DUAL-SUBMISSION-PLAN §5 (the 30-hour schedule), regrouped so each phase ends in something testable and is
-one commit (or a few). Prebuilt openly before the window per H-017. Status updated as phases land.
+one commit (or a few). Status updated as phases land.
 
 | # | Phase | Done when | Status |
 |---|---|---|---|
@@ -15,6 +15,6 @@ one commit (or a few). Prebuilt openly before the window per H-017. Status updat
 | 8 | Console UI: call card, transcript, tool timeline, booking card that changes on commit | Live demo flow visible end to end (UI/UX is 25% of the score) | admin console built 2026-12-24 on demo data; since H-022 it reads the one travel-core database (`apps/console`) (`/admin/` on travel-mcp, FEATURE-admin-console.md); live updates wait on phase 7 |
 | 9 | Outbound disruption call: "Cancel flight" -> `outreach_jobs` -> `calls.create`, allowlist, `time_limit` | Phone rings, agent opens with the cancellation | |
 | 10 | Hardening: caps, silence hangup, failure lines (§5.5), Dockerfile/compose/Caddy, deploy to VM | Public HTTPS link works; kill switch verified | |
-| 11 | README (problem, solution, implementation, Hackathon history), diagram, video script | Submission checklist in CHECKLIST.md passes | |
+| 11 | README (problem, solution, implementation), diagram, video script | Submission checklist in CHECKLIST.md passes | |
 
 Cut first if behind: outbound to a phone, booking-card animation, console filters.

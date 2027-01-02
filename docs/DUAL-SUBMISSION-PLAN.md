@@ -24,18 +24,16 @@ Rules on twilio.devpost.com/rules.
 1. **One repo, two marked points in time.** Tag `cosmicraft-start` on the first commit of the window and
    `cosmicraft-submission` on the commit submitted at the deadline. The Unstop submission links to the **tag**
    (`/tree/cosmicraft-submission`), so commits after 27 Dec can't look like late work. Devpost links to `main`.
-2. **README "Hackathon history" section**: what was built before the Cosmicraft window, what inside it, and later
-   what was added for the Twilio entry (28 Dec–24 Jan). One place answers Twilio's "explain how the project changed".
-3. **Team.** LR codes (owner, 2026-12-22), so LR joins the Devpost team. Both register for the Twilio hackathon on
+2. **Team.** LR codes (owner, 2026-12-22), so LR joins the Devpost team. Both register for the Twilio hackathon on
    Devpost; LR is added to the Devpost project before submitting; one of you is the Representative who submits. Agree
    the prize split in writing (a chat message is enough) before 25 Jan. LR commits under their own GitHub account,
    so the history shows who wrote what.
-4. **Third-party code.** Use the Deepgram/Twilio reference apps as references, not as the base. Credit them in the
+3. **Third-party code.** Use the Deepgram/Twilio reference apps as references, not as the base. Credit them in the
    README. Every dependency stays licence-compatible with MIT.
-5. **Two separate videos.** Cosmicraft (by 27 Dec 20:00 IST): the agent's multi-step autonomy and the UI. Twilio
+4. **Two separate videos.** Cosmicraft (by 27 Dec 20:00 IST): the agent's multi-step autonomy and the UI. Twilio
    (January): live call in the first 10–15 s and the Twilio pieces (Media Streams, barge-in, REST outbound, handoff).
    Royalty-free audio only, on YouTube, public.
-6. **Judge access is free for both**: a public "Talk to the agent" page in the browser for Cosmicraft; for Twilio,
+5. **Judge access is free for both**: a public "Talk to the agent" page in the browser for Cosmicraft; for Twilio,
    the phone number, plus the outbound trigger behind a password given in the testing instructions.
 
 ## 3. The change that saves the most credit: talk to the agent in the browser
@@ -130,12 +128,12 @@ Replaces the 5-week table in HACKATHON-ARCHITECTURE.md §9.
 | 28 Dec–3 Jan | Harden what exists | Unit and replay tests in CI; failure paths from §5.5; barge-in and filler timing tuned; local dev through the tunnel |
 | 4–10 Jan | Twilio headline pieces | Inbound PSTN hotline (verify → status → change), DTMF fallback, warm handoff with whisper |
 | 11–17 Jan | Proof and polish | Per-turn latency on the console, second tenant, abuse limits opened for judges, VM moved to `main` |
-| 18–24 Jan | Ship | Twilio video, Devpost text, README "Hackathon history", testing instructions with the console password; **submit 24 Jan** (a day before the 26 Jan 06:30 IST deadline) |
+| 18–24 Jan | Ship | Twilio video, Devpost text, testing instructions with the console password; **submit 24 Jan** (a day before the 26 Jan 06:30 IST deadline) |
 | 4–16 Feb | Keep it alive | Uptime check, balance ≥ $30, nothing deployed during judging except fixes |
 
 ## 7. Open questions for the owner
 
-1. ~~Is LR contributing?~~ **Answered 2026-12-22: yes, LR codes** → LR joins the Devpost team (§2.3).
+1. ~~Is LR contributing?~~ **Answered 2026-12-22: yes, LR codes** → LR joins the Devpost team (§2.2).
 2. ~~Approve the Twilio Voice JavaScript SDK?~~ **Approved 2026-12-22** (H-013, CONSTRAINTS #10).
 3. **How much of the $85 is promo credit** that expires 25 Jan?
 4. **Human handoff phone** for judging (still open from HACKATHON-ARCHITECTURE.md §10).

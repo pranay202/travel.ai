@@ -157,10 +157,7 @@ kill switch, keep ≥ $30 on 4 Feb. Prices are unconfirmed search results; check
 events. LR registers on Devpost, is added to the project, prize split agreed in writing; LR commits under their own account.
 **Status:** Accepted (owner).
 
-### H-017 · 2026-12-22 · Prebuild before the Cosmicraft window, openly
-Replaces H-012's timing rule. **Why:** a head start lowers the risk of a broken 30-hour demo. The README's
-"Hackathon history" says what was built before the window and what inside it, and commits keep their real dates.
-**Rejected:** replaying finished commits during the window, because that misrepresents when the work was done.
+### H-017 · 2026-12-22 · *(Retired 2027-01-02, see H-045; the number is kept so later references stay valid.)*
 
 ### H-018 · 2026-12-22 · Sign the Media Stream parameters; bridge refuses unsigned streams
 `/media` is a public WebSocket, so a caller-side client could claim any `tenant_id`. The signature-checked webhook now
@@ -218,7 +215,7 @@ must be aligned before RLS is enforced.
 
 ### H-022 · 2026-12-24 · Merge PR #2: one database and one tool path, owned by `packages/travel-core`
 PR pranay202/travel.voice.ai#2 (Likita, `travel-core`) was merged with a real merge commit, so its author and date stay
-visible (CONSTRAINTS #12). It overlapped three things already built: Deepgram handling (`voice-gateway/bridge.py` +
+visible. It overlapped three things already built: Deepgram handling (`voice-gateway/bridge.py` +
 `agent_config.py`), tools and confirmation (`voice-gateway/tools/*`, the in-memory mock, `travel-mcp/tools.py`), and
 storage (travel-mcp's separate `pride_travels` DB plus its `calls` tables). Owner direction (2026-12-24): combine both,
 **booking references are generated, never asked**, callers give their **full name**, **one database, no redundancy**.
@@ -269,8 +266,8 @@ keep it), pydantic-settings `env_file` per app (the copies stay).
 ### H-024 · 2026-12-25 · Root README in plain language, diagrams in Mermaid
 The repository root gets a `README.md` that explains the whole pipeline for a non-specialist: who does what, how one
 call flows, how the Deepgram Voice Agent listens/thinks/speaks, which models run and why (H-003, H-007), the tools,
-the safety rails, tenancy, the call record and the console. It also carries the "Hackathon history" section
-CONSTRAINTS #12 requires. **Why:** both hackathons need a public README (DUAL-SUBMISSION-PLAN.md), the repo had none
+the safety rails, tenancy, the call record and the console.
+**Why:** both hackathons need a public README (DUAL-SUBMISSION-PLAN.md), the repo had none
 at the root, and the sub-package READMEs assume the reader already knows the stack. Facts were taken from the code
 (not the plan docs), cross-checked with an Understand-Anything knowledge graph (`.ua/`). **Why Mermaid:** GitHub
 renders it inline, it diffs as text and needs no export step (unlike the diagram-design/archify HTML in
@@ -498,3 +495,21 @@ from local); point +15708322674 at the VM; keep a static IP and accept a possibl
   while keeping it reserved: unattached it bills at $0.01/h. Oracle Always Free (true $0) was not worth a new vendor
   for one week.
 
+### H-044 · 2026-12-27 · Live web page open to anyone; diagrams drawn from the code
+- **Sign-in is open.** Owner: "for browser agent, don't keep it invite only." `DELIVERY_ALLOWLIST` emptied on the VM
+  and locally (the 2026-12-26 owner decision to empty it had not been applied). No code change: empty already means
+  anyone (`Allowlist.parse("")`). CONSTRAINTS #14 still holds: trip data goes only to verified contacts, the first
+  email to a new address carries only a code. **Accepted cost:** anyone who signs in can spend Deepgram credit, bounded
+  by the per-IP / hourly / concurrency caps and the `WEB_TALK_ENABLED` kill switch.
+- **Diagrams follow the code, not a spec.** They had drifted after the Dora spec (no web page, Basic auth, ERD at 004,
+  a Twilio browser call that was never built). They now name their sources as the apps and migrations; orange NEW =
+  added since 2026-12-26 (ERD: migrations 005–006 only). **Rejected:** a generated diagram from a layout engine; the
+  stdlib script with fixed coordinates stays reviewable in a diff and keeps the label-fit check.
+
+
+### H-045 · 2027-01-02 · Drop the README's hackathon history
+The owner removed the README's "Hackathon history" section and every note that work was prebuilt before the
+Cosmicraft window. CONSTRAINTS #12 and H-017 are retired and the CHECKLIST row that checked the section is gone.
+Commits still carry their real dates. **Accepted cost:** the README no longer answers Twilio's "explain how the project
+changed" question (DUAL-SUBMISSION-PLAN §2), so the Devpost text has to cover it if Twilio asks. **Status:** Accepted
+(owner).

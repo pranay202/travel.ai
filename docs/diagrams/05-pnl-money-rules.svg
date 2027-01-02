@@ -32,7 +32,7 @@
 <rect x="390.98" y="110" width="30" height="20" rx="4" fill="#E0F2FE" stroke="#0369A1" stroke-width="2"/>
 <text x="431.0" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">P&amp;L shown in the console</text>
 <rect x="648.86" y="110" width="30" height="20" rx="4" fill="#FFFFFF" stroke="#C2410C" stroke-width="2.5"/>
-<text x="688.9" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">New in the Dora build</text>
+<text x="688.9" y="125.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#0F172A" text-anchor="start">New since 2026-12-26</text>
 <rect x="60" y="190" width="340" height="84" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
 <text x="230.0" y="214.4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="700" fill="#0F172A" text-anchor="middle">travel_trips</text>
 <text x="230.0" y="238.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="middle">platform rows · service_fee,</text>
@@ -113,5 +113,5 @@
 <text x="40.0" y="904.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">the platform carries their voice cost.</text>
 <text x="40.0" y="936.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">Money collected on a trip for suppliers passes</text>
 <text x="40.0" y="960.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="14" fill="#334155" text-anchor="start">through and is not platform income.</text>
-<text x="40.0" y="992.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#334155" text-anchor="start">Source plan: docs/specs/2026-12-26-dora-platform-console-design.md · updated 2026-12-26</text>
+<text x="40.0" y="992.0" font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="13" fill="#334155" text-anchor="start">Drawn from: the code (apps/, migrations 001–006) and docs/specs/2026-12-26-* · updated 2026-12-27</text>
 </svg>

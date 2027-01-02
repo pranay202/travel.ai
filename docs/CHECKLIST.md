@@ -10,14 +10,16 @@ Run from the repo root. Report real output, not "looks fine".
 | Visual check | open each `docs/diagrams/NN-*.html` in a browser | no arrow crosses a title or label, no clipped text |
 
 All six diagrams are drawn by `build_diagrams.py` (stdlib Python, explicit coordinates). Edit the diagram's
-function there and rebuild; never hand-edit the generated `.svg` / `.html`. Keep them in step with the Dora design
-spec, the migrations and FLOW.md when those change.
+function there and rebuild; never hand-edit the generated `.svg` / `.html`. They are drawn from the code: when a
+migration, an app route, a role or a hosting piece changes, update the matching diagram (01 shape, 02 call steps,
+03 roles/tables, 04 console pages, 05 money, 06 ERD) in the same change. Headless render for a quick look:
+`google-chrome --headless=new --screenshot=out.png --window-size=W,H file://$PWD/docs/diagrams/NN-name.svg`
+(W,H from the SVG's `viewBox`).
 
 ## Before each hackathon submission (DUAL-SUBMISSION-PLAN.md §2)
 
 | Check | Command / place | Expected |
 |---|---|---|
-| Hackathon history matches git (CONSTRAINTS #12) | on `prod`: `git log --until="2026-12-26 08:30 UTC" --format="%ad %s" --date=iso` | every item it lists is named under README "Built before the Cosmicraft window"; nothing under "Built inside the window" has a commit before 08:30 UTC |
 | Cosmicraft tag exists and is what Unstop links to | `git tag -l 'cosmicraft-*'` | `cosmicraft-start`, `cosmicraft-submission`; Unstop link ends `/tree/cosmicraft-submission` |
 | Licence detected | GitHub repo page, About section | shows "MIT license" |
 | Public links | open repo, deployment and video links in a private window | all load without login (console password only for the Twilio outbound trigger) |
